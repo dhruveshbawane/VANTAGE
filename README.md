@@ -2,6 +2,8 @@
 
 **A self-hosted security monitoring lab where every detection rule has to prove that it works.**
 
+**Live dashboard:** [dhruveshbawane.github.io/VANTAGE/dashboard](https://dhruveshbawane.github.io/VANTAGE/dashboard/)
+
 | Detection rules | Tested end to end | Test scenarios run live | Published test runs | Investigations |
 |:-:|:-:|:-:|:-:|:-:|
 | **36** | **36 PASS** | **24** | **18** | **6** |
