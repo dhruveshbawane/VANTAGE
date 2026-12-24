@@ -1,0 +1,12 @@
+step,status,attempts,start,end,events_in_elastic
+Step 0: network IDS on the SIEM,done,1,2026-12-24T05:44:32Z,2026-12-24T05:44:52Z,own test connection seen by the network IDS: 1
+"Steps 1 to 3: DC-A, Ubuntu listener, Windows 11 tests",done,1,2026-12-24T08:06:06Z,2026-12-24T08:07:35Z,domain controller: 7; Windows 11 security log: 7; Windows 11 network connections: 12
+Step 4: temporary web server on Windows 11,done,1,2026-12-24T06:12:52Z,2026-12-24T06:14:10Z,
+Step 4: harmless web requests from the SIEM,done,1,2026-12-24T06:14:26Z,2026-12-24T06:34:55Z,IIS log: 36
+Step 5: remove the web server,done,1,2026-12-24T06:35:22Z,2026-12-24T06:38:01Z,
+Scenario S20: Encoded PowerShell command,done,1,2026-12-24T06:38:14Z,2026-12-24T06:38:36Z,events for windows_powershell_encoded_command: 1
+Scenario S21: Service installation,done,1,2026-12-24T06:39:01Z,2026-12-24T06:39:33Z,events for windows_service_installation: 1
+Scenario S22: Failed SSH password,done,1,2026-12-24T05:45:16Z,2026-12-24T05:45:37Z,events for linux_ssh_auth_failure: 2
+Scenario S24: Slow port scan of one machine,done,1,2026-12-24T05:45:37Z,2026-12-24T05:46:20Z,events for ids_port_scan: 1; events for ids_many_ports: 27; events for ids_service_enumeration: 2
+Step 6a: Kali scans as an unauthorised machine,blocked,0,,,
+Step 6b: Kali scans as an authorised scanner,blocked,0,,,

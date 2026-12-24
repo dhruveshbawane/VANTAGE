@@ -1,0 +1,7 @@
+time,host,data_stream,event_action,file_type,file_path,file_owner,file_mode,file_sha256,alert_id
+2026-12-24T14:11:49.936Z,ENDPOINT-03,logs-fim.event-*,created,file,/etc/systemd/system/vantage-test-ea0d37bc.service,root,0644,c7eba7788f2a286e3cc92a49715bdc230e28ebc550592bd70c2238d732b3098d,bde9f9cf03ef
+2026-12-24T14:11:53.952Z,ENDPOINT-03,logs-fim.event-*,created,dir,/etc/systemd/system/vantage-test-ea0d37bc.service.d,root,0755,,
+2026-12-24T14:11:57.957Z,ENDPOINT-03,logs-fim.event-*,created,file,/etc/systemd/system/vantage-test-ea0d37bc.service.d/override.conf,root,0644,2cfd947f5bfeff00d6444f3ba38f1a0730bf7bebab7e975b52a922d97a14fbed,be430ed311af
+2026-12-24T14:12:06.699Z,ENDPOINT-03,logs-fim.event-*,deleted,,/etc/systemd/system/vantage-test-ea0d37bc.service.d/override.conf,,,,
+2026-12-24T14:12:06.707Z,ENDPOINT-03,logs-fim.event-*,deleted,,/etc/systemd/system/vantage-test-ea0d37bc.service.d,,,,
+2026-12-24T14:12:06.712Z,ENDPOINT-03,logs-fim.event-*,deleted,,/etc/systemd/system/vantage-test-ea0d37bc.service,,,,

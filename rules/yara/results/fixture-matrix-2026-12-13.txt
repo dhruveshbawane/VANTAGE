@@ -1,0 +1,4 @@
+VANTAGE_Simulation_Marker fixtures/yara/synthetic-marker.txt
+VANTAGE_Synthetic_Config_Indicator fixtures/yara/synthetic-config.txt
+VANTAGE_Synthetic_Payload_Strings fixtures/yara/synthetic-payload.txt
+VANTAGE_Synthetic_PowerShell_Demo fixtures/yara/synthetic-powershell.txt

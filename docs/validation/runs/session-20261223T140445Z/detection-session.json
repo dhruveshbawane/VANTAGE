@@ -1,0 +1,187 @@
+{
+  "since": "2026-12-23T13:57:57Z",
+  "generated": "2026-12-23T14:04Z",
+  "scenarios": [
+    {
+      "scenario": "One failed local logon",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "event_code": "4625",
+      "host": "ENDPOINT-02",
+      "events": 0,
+      "alerts": 0,
+      "events_without_alert": 0,
+      "result": "NO EVENTS"
+    },
+    {
+      "scenario": "Failed domain logon seen by the domain controller",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "event_code": "4771",
+      "host": "AD-SERVER-01",
+      "events": 0,
+      "alerts": 0,
+      "events_without_alert": 0,
+      "result": "NO EVENTS"
+    },
+    {
+      "scenario": "Six failed network logons from one source",
+      "rule": "VANTAGE Windows Failed Logons by Source",
+      "event_code": "4625",
+      "host": "ENDPOINT-01",
+      "events": 6,
+      "alerts": 1,
+      "events_without_alert": null,
+      "result": "PASS"
+    },
+    {
+      "scenario": "Six failed domain logons from one source",
+      "rule": "VANTAGE Windows Failed Logons by Source",
+      "event_code": "4771",
+      "host": "AD-SERVER-01",
+      "events": 0,
+      "alerts": 0,
+      "events_without_alert": null,
+      "result": "NO EVENTS"
+    },
+    {
+      "scenario": "Test account added to local Administrators",
+      "rule": "VANTAGE Windows Security Group Membership Changed",
+      "event_code": "4732",
+      "host": "ENDPOINT-02",
+      "events": 0,
+      "alerts": 0,
+      "events_without_alert": 0,
+      "result": "NO EVENTS"
+    },
+    {
+      "scenario": "Test account added to a domain group",
+      "rule": "VANTAGE Windows Security Group Membership Changed",
+      "event_code": "4728",
+      "host": "AD-SERVER-01",
+      "events": 0,
+      "alerts": 0,
+      "events_without_alert": 0,
+      "result": "NO EVENTS"
+    },
+    {
+      "scenario": "Connections to 12 ports of one host",
+      "rule": "VANTAGE Multiple Destination Port Connections",
+      "event_code": "3",
+      "host": "ENDPOINT-02",
+      "events": 0,
+      "alerts": 0,
+      "events_without_alert": null,
+      "result": "NO EVENTS"
+    },
+    {
+      "scenario": "Default group of a new local account stays quiet",
+      "rule": "VANTAGE Windows Security Group Membership Changed",
+      "event_code": "4728",
+      "host": "any",
+      "events": 0,
+      "alerts": 0,
+      "events_without_alert": null,
+      "result": "NO EVENTS"
+    }
+  ],
+  "alerts": [
+    {
+      "alert_time": "2026-12-23T14:03:10.297Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "3d35318a11b8",
+      "hosts": [
+        "ENDPOINT-01"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-23T13:58:39.043Z",
+      "last_event": "2026-12-23T13:58:39.043Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-23T14:03:10.299Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "b9f0fce7b6a4",
+      "hosts": [
+        "ENDPOINT-01"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-23T13:58:40.051Z",
+      "last_event": "2026-12-23T13:58:40.051Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-23T14:03:10.300Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "6dd848d85c9c",
+      "hosts": [
+        "ENDPOINT-01"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-23T13:58:41.055Z",
+      "last_event": "2026-12-23T13:58:41.055Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-23T14:03:10.301Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "bc0cb53c7f70",
+      "hosts": [
+        "ENDPOINT-01"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-23T13:58:42.058Z",
+      "last_event": "2026-12-23T13:58:42.058Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-23T14:03:10.302Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "094f0a9bcf92",
+      "hosts": [
+        "ENDPOINT-01"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-23T13:58:43.064Z",
+      "last_event": "2026-12-23T13:58:43.064Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-23T14:03:10.354Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "e3062f6d1722",
+      "hosts": [
+        "ENDPOINT-01"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-23T13:58:44.069Z",
+      "last_event": "2026-12-23T13:58:44.069Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-23T14:03:07.106Z",
+      "rule": "VANTAGE Windows Failed Logons by Source",
+      "alert_id": "4026161cf399",
+      "hosts": [
+        "ENDPOINT-01"
+      ],
+      "event_codes": {
+        "4625": 6
+      },
+      "first_event": "2026-12-23T13:58:39.043Z",
+      "last_event": "2026-12-23T13:58:44.069Z",
+      "origin": "test"
+    }
+  ],
+  "repeated": []
+}

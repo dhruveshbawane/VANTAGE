@@ -1,0 +1,5 @@
+step,status,attempts,start,end,events_in_elastic
+Step 0: network IDS on the SIEM,done,1,2026-12-24T07:00:03Z,2026-12-24T07:00:24Z,own test connection seen by the network IDS: 1
+Step 4: temporary web server on Windows 11,done,1,2026-12-24T07:00:49Z,2026-12-24T07:02:20Z,
+Step 4: harmless web requests from the SIEM,done,1,2026-12-24T07:02:34Z,2026-12-24T07:08:02Z,IIS log: 1
+Step 5: remove the web server,done,1,2026-12-24T07:08:27Z,2026-12-24T07:11:32Z,

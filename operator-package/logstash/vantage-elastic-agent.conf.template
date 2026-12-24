@@ -1,0 +1,27 @@
+# VANTAGE endpoint event path. Requires Elastic Agent 9.6 and a VANTAGE-CA
+# client certificate distributed through the approved endpoint procedure.
+input {
+  elastic_agent {
+    id => "vantage-elastic-agent-mtls"
+    host => "0.0.0.0"
+    port => 5044
+    ssl_enabled => true
+    ssl_certificate => "/usr/share/logstash/certs/logstash-server.crt"
+    ssl_key => "/run/secrets/logstash_server_key"
+    ssl_certificate_authorities => ["/usr/share/logstash/certs/vantage-ca.crt"]
+    ssl_client_authentication => "required"
+    ssl_supported_protocols => ["TLSv1.2", "TLSv1.3"]
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => ["https://elasticsearch:9200"]
+    api_key => "${LS_OUTPUT_API_KEY}"
+    ssl_enabled => true
+    ssl_certificate_authorities => ["/usr/share/logstash/certs/vantage-ca.crt"]
+    ssl_verification_mode => "full"
+    manage_template => false
+    data_stream => true
+  }
+}

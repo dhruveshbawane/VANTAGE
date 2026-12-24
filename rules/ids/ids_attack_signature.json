@@ -1,0 +1,54 @@
+{
+  "rule_id": "688b1774-b7e0-5234-8022-7fff416b1510",
+  "type": "threshold",
+  "language": "kuery",
+  "name": "VANTAGE IDS Known Attack Signature",
+  "description": "A public Emerging Threats signature with priority 1 or 2 matched, outside the web attack category. Every signature has its own meaning and error rate, so read the signature name first. A match does not prove a successful attack.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "query": "data_stream.dataset: \"suricata.eve\" and not tags: \"authorised-scanner\" and suricata.eve.event_type: \"alert\" and event.severity: (1 or 2) and not rule.id: (\"1000001\" or \"1000002\" or \"1000003\" or \"1000004\" or \"1000005\" or \"1000010\" or \"1000011\" or \"1000012\" or \"1000013\" or \"1000020\" or \"1000021\" or \"1000030\") and not rule.name: *SCAN* and not rule.category: \"Web Application Attack\"",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 73,
+  "severity": "high",
+  "tags": [
+    "VANTAGE",
+    "Network IDS",
+    "Network"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0001",
+        "name": "Initial Access",
+        "reference": "https://attack.mitre.org/tactics/TA0001/"
+      },
+      "technique": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "reference": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    }
+  ],
+  "note": "1. Search the signature number in the Emerging Threats documentation.\n2. Does the target run the software in question?\n3. Check connection records and endpoint events at the same time.",
+  "false_positives": [
+    "Signatures that match normal administration traffic",
+    "Vulnerability scanners that are run on purpose"
+  ],
+  "references": [],
+  "actions": [],
+  "threshold": {
+    "field": [
+      "source.ip",
+      "destination.ip",
+      "rule.name"
+    ],
+    "value": 1,
+    "cardinality": []
+  }
+}

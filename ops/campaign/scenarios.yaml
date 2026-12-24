@@ -1,0 +1,381 @@
+# Test scenarios and what every rule needs. Source of docs/detection-test-mapping.md and docs/event-script-interface.md, and read by campaign.py.
+# mode: builtin = part of the run sheet; script = own script in ops/campaign/scenarios/; operator = done by hand, times noted with "campaign.py mark"
+# hosts: machines whose events count, by their name in campaign.yaml. marker: how the campaign recognises test events; anything else is ignored.
+scenarios:
+  S01:
+    title: One failed local logon
+    machine: win11
+    mode: builtin
+    step: domain_session
+    privileges: Administrator
+    activity: Create a disabled local account VANTAGE-TEST-NNNNNN and make one network logon (type 3) with a random password.
+    events: Security 4625
+    stream: logs-system.security-*
+    hosts: [win11]
+    marker: "user.name is a test account: VANTAGE-TEST-NNNNNN, stored as an alias"
+    cleanup: Delete the local account.
+    rules: [windows_failed_logon]
+  S02:
+    title: Failed domain logons from one source
+    machine: win11
+    mode: builtin
+    step: domain_session
+    privileges: Administrator on Windows 11; the account comes from S03
+    activity: At least five, at most six logons for the domain test account with random passwords, all within one minute. Never use a real account.
+    events: Security 4771 on the domain controller
+    stream: logs-system.security-*
+    hosts: [dc]
+    marker: "user.name is a test account"
+    cleanup: None on Windows 11; S03 deletes the account.
+    rules: [windows_failed_logon, windows_failed_logon_threshold]
+  S03:
+    title: Domain account and group
+    machine: dc
+    mode: builtin
+    step: domain_session
+    privileges: SYSTEM or a domain administrator, on the domain controller
+    activity: Create one account and one global group without rights, add the account to the group, delete both.
+    events: Security 4720, 4728
+    stream: logs-system.security-*
+    hosts: [dc]
+    marker: "user.target.name is a test account; 4728 names the SID of an account that was created less than five minutes before"
+    cleanup: Delete the account and the group, also after an error.
+    rules: [windows_new_account, windows_privileged_group_change]
+  S04:
+    title: Local account in the Administrators group
+    machine: win11
+    mode: builtin
+    step: domain_session
+    privileges: Administrator
+    activity: Create a disabled local account, add it to Administrators, remove it, delete it.
+    events: Security 4720, 4732
+    stream: logs-system.security-*
+    hosts: [win11]
+    marker: as S03
+    cleanup: Remove the membership and the account, also after an error.
+    rules: [windows_new_account, windows_privileged_group_change]
+  S05:
+    title: Connections to 12 ports of one host
+    machine: win11
+    mode: builtin
+    step: domain_session
+    privileges: Any user; Administrator to read the Sysmon log
+    activity: One completed TCP connection from powershell.exe to each of the ports 8081 to 8092 of the Ubuntu endpoint, which must listen.
+    events: Sysmon 3
+    stream: logs-windows.sysmon_operational-*
+    hosts: [win11]
+    marker: "process.name powershell.exe and destination.port 8081 to 8092"
+    cleanup: Close the listener; delete the temporary firewall rule on Ubuntu.
+    rules: [network_port_sweep_threshold]
+  S06:
+    title: SMB connections to three hosts
+    machine: win11
+    mode: builtin
+    step: domain_session
+    privileges: Any user
+    activity: One completed TCP connection from powershell.exe to port 445 of three lab machines within five minutes. No logon.
+    events: Sysmon 3
+    stream: logs-windows.sysmon_operational-*
+    hosts: [win11]
+    marker: "process.name powershell.exe and destination.port 445"
+    cleanup: None.
+    rules: [smb_many_targets]
+  S07:
+    title: Scheduled task in ProgramData
+    machine: win11
+    mode: builtin
+    step: domain_session
+    privileges: Administrator
+    activity: schtasks.exe /Create for a task "detection-test" whose program lies in C:\ProgramData and does not exist; delete it at once.
+    events: Sysmon 1
+    stream: logs-windows.sysmon_operational-*
+    hosts: [win11]
+    marker: "process.command_line contains detection-test"
+    cleanup: Delete the task.
+    rules: [suspicious_scheduled_task]
+  S08:
+    title: Text of a Defender exclusion command
+    machine: win11
+    mode: builtin
+    step: domain_session
+    privileges: Any user
+    activity: Start powershell.exe with the text of Add-MpPreference -ExclusionPath 'C:\detection-test' inside "if ($false)", so that it never runs.
+    events: Sysmon 1
+    stream: logs-windows.sysmon_operational-*
+    hosts: [win11]
+    marker: "process.command_line contains detection-test"
+    cleanup: Check that no exclusion exists.
+    rules: [defender_exclusion]
+  S09:
+    title: Activity of a web server process
+    machine: win11
+    mode: builtin
+    step: web_requests
+    privileges: Administrator to install the temporary IIS site
+    activity: A page in VB.NET compiles (vbc.exe), starts cmd.exe with whoami and hostname, and writes and deletes one .aspx text file; the setup writes the site's .aspx files.
+    events: Sysmon 1, Sysmon 11
+    stream: logs-windows.sysmon_operational-*
+    hosts: [win11]
+    marker: "detection-test in process.command_line or file.path"
+    cleanup: Remove the site, the Windows features that were added and the firewall rules; port 80 must be closed.
+    rules: [iis_vb_compilation, iis_compile_then_child, web_server_spawns_shell, web_server_discovery, web_server_writes_code, web_script_created]
+  S10:
+    title: Web requests with attack text
+    machine: siem
+    mode: builtin
+    step: web_requests
+    privileges: Any user on the SIEM; the site of S09 must run
+    activity: 37 requests to the test site with harmless text patterns, all with the user agent detection-test/1.0 or the word detection-test in it.
+    events: IIS log; Suricata http and alert records
+    stream: logs-iis.access-*, logs-suricata.eve-*
+    hosts: [win11]
+    target_address: 192.0.2.12      # alias of Windows 11; the network IDS names the target, not the host
+    marker: "user_agent.original or url contains detection-test"
+    cleanup: None beyond S09.
+    rules: [web_path_traversal, web_sql_injection, web_expression_injection, nemesiis_request, iis_cookieless_traversal, iis_short_name_then_partial, web_reconnaissance, ids_web_attack, ids_vulnerability_scanner]
+  S11:
+    title: Scan by an unauthorised machine
+    machine: kali
+    mode: builtin
+    step: scan_unauthorised
+    privileges: root on Kali (SYN scan)
+    activity: Scan of the Ubuntu endpoint only, at most 50 packets a second. SYN scan of 200 ports and three database ports, short NULL, XMAS and FIN scans, port 22 and its version. Kali refuses every other target.
+    events: Suricata flow and alert records
+    stream: logs-suricata.eve-*
+    hosts: []
+    target_address: 192.0.2.14      # alias of the Ubuntu endpoint, the only scan target
+    marker: "source.ip is the alias of Kali, 203.0.113.254"
+    cleanup: None.
+    rules: [ids_port_scan, ids_many_ports, ids_unlisted_machine, ids_service_enumeration]
+  S12:
+    title: Scan by an authorised scanner
+    machine: kali
+    mode: builtin
+    step: scan_authorised
+    privileges: root on Kali; SIEM user for the list
+    activity: Authorise Kali for a short time (15 minutes at most when started by hand), one SYN scan of 200 ports of the Ubuntu endpoint, remove the authorisation.
+    events: Suricata alert records with the tag authorised-scanner
+    stream: logs-suricata.eve-*
+    hosts: []
+    target_address: 192.0.2.14      # alias of the Ubuntu endpoint, the only scan target
+    marker: "source.ip is the alias of Kali and the tag authorised-scanner is set"
+    cleanup: Remove the authorisation at once.
+    rules: [ids_authorised_scan]
+  S20:
+    title: Encoded PowerShell command
+    machine: win11
+    mode: script
+    privileges: Any user
+    activity: >-
+      One process: powershell.exe with the full switch -EncodedCommand (the rule misses -enc). The decoded command is Get-Date -UFormat with a line of text that names the run.
+      Allowed in other versions: Get-Date, Get-Service, Get-Process or Write-Output, followed only by letters, digits, spaces, quotes, "|" and "-".
+    events: Sysmon 1
+    stream: logs-windows.sysmon_operational-*
+    hosts: [win11]
+    marker: "the decoded command matches the list of allowed commands in rules/validation-tests.json"
+    cleanup: None.
+    rules: [windows_powershell_encoded_command]
+  S21:
+    title: Service installation
+    machine: win11
+    mode: script
+    privileges: Administrator
+    activity: >-
+      Create the service "VANTAGE Validation Service": disabled, never started, with a program path in System32 that does not exist. Check event 7045, delete the service.
+    events: System 7045
+    stream: logs-system.system-*
+    hosts: [win11]
+    marker: "winlog.event_data.ServiceName is one of the two names"
+    cleanup: Delete the service, also after an error; Get-Service must not find it.
+    rules: [windows_service_installation]
+  S22:
+    title: Failed SSH password
+    machine: siem
+    mode: script
+    privileges: Any user on the SIEM
+    activity: >-
+      Two SSH logins to the Ubuntu endpoint, six seconds apart, with an account that does not exist (VANTAGE-Test- plus two random digits) and random passwords that are never stored.
+      Every other target is refused. Not more than two attempts: OpenSSH refuses a source for a while after about three. A refused key is not enough: the log line must say "Failed password".
+    events: "/var/log/auth.log, program sshd-session, text Failed password"
+    stream: logs-system.auth-*
+    hosts: [linux]
+    targets: [linux]
+    marker: "user.name is a test account"
+    cleanup: None.
+    rules: [linux_ssh_auth_failure]
+  S23:
+    title: Scan with a real vulnerability scanner
+    machine: siem
+    mode: operator
+    privileges: Nessus on the SIEM
+    activity: One limited Nessus scan of four ports of the domain controller (its remote management port answers web requests), safe checks only, without credentials, while the SIEM is not on the list of authorised scanners. Look-alike requests do not count.
+    events: Suricata alert records
+    stream: logs-suricata.eve-*
+    hosts: []
+    target_address: 192.0.2.11
+    marker: "source.ip is the alias of the SIEM, 192.0.2.10, and the target is the domain controller"
+    cleanup: None; delete the scan result in Nessus if you do not need it.
+    rules: [ids_vulnerability_scanner]
+  S24:
+    title: Slow port scan of one machine
+    machine: siem
+    mode: script
+    sensor: true
+    privileges: Any user on the SIEM
+    activity: >-
+      One TCP connection attempt per second to 32 ports of the Ubuntu endpoint, among them the database ports 3306 and 5432. No data, no login. Every other target is refused.
+    events: Suricata flow and alert records
+    stream: logs-suricata.eve-*
+    hosts: []
+    targets: [linux]
+    target_address: 192.0.2.14      # alias of the Ubuntu endpoint, the only scan target
+    ports: [20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013, 20014, 20015, 20016, 20017, 20018, 20019, 20020, 20021, 20022, 20023, 20024, 20025, 20026, 20027, 20028, 20029, 20030, 3306, 5432]
+    marker: "source.ip is the alias of the SIEM, 192.0.2.10; destination.ip is the alias of the Ubuntu endpoint, 192.0.2.14; destination.port is one of the 32 ports"
+    cleanup: None.
+    rules: [ids_port_scan, ids_many_ports, ids_service_enumeration]
+  S25:
+    title: One connection to each of four machines
+    machine: siem
+    mode: script
+    sensor: true
+    privileges: Any user on the SIEM
+    activity: >-
+      One TCP connection each to the domain controller, Windows 11 and Windows 10 (port 135) and to the Ubuntu endpoint (closed port 20001). No data, no login. The SIEM uses these ports for nothing else.
+    events: Suricata flow records
+    stream: logs-suricata.eve-*
+    hosts: []
+    targets: [dc, win11, win10, linux]
+    target_address: [192.0.2.11, 192.0.2.12, 192.0.2.13, 192.0.2.14]
+    ports: [135, 20001]
+    marker: "source.ip is the alias of the SIEM; destination.ip is one of the four machines; destination.port is 135 or 20001"
+    cleanup: None.
+    rules: [ids_host_sweep]
+  S26:
+    title: SMB greeting that offers only version 1
+    machine: siem
+    mode: script
+    sensor: true
+    privileges: Any user on the SIEM
+    activity: One SMB Negotiate message with the single dialect NT LM 0.12 to port 445 of Windows 10. No session, no login, no share.
+    events: Suricata alert record of the local signature 1000030
+    stream: logs-suricata.eve-*
+    hosts: []
+    targets: [win10]
+    target_address: 192.0.2.13
+    ports: [445]
+    marker: "source.ip is the alias of the SIEM; destination.ip is the alias of Windows 10; destination.port is 445"
+    cleanup: None.
+    rules: [ids_smb_probe]
+  S27:
+    title: Harmless text known to public signatures
+    machine: siem
+    mode: script
+    sensor: true
+    privileges: Any user on the SIEM
+    activity: >-
+      One line of ordinary command output, such as the answer of "id", to the SSH port of the Ubuntu endpoint, which refuses it as an invalid greeting. Six public signatures match. No command, no exploit, no login.
+    events: Suricata alert records of six public signatures
+    stream: logs-suricata.eve-*
+    hosts: []
+    targets: [linux]
+    target_address: 192.0.2.14
+    ports: [22]
+    marker: "source.ip is the alias of the SIEM; destination.ip is the alias of the Ubuntu endpoint; destination.port is 22"
+    cleanup: None.
+    rules: [ids_attack_signature, ids_many_signatures]
+  S28:
+    title: Slow port scan by an authorised scanner
+    machine: siem
+    mode: script
+    sensor: true
+    privileges: Any user on the SIEM
+    activity: Authorise the SIEM as a scanner, one connection attempt per second to 45 closed ports of the Ubuntu endpoint, remove the authorisation.
+    events: Suricata alert records with the tag authorised-scanner
+    stream: logs-suricata.eve-*
+    hosts: []
+    targets: [linux]
+    target_address: 192.0.2.14
+    ports: [20101, 20102, 20103, 20104, 20105, 20106, 20107, 20108, 20109, 20110, 20111, 20112, 20113, 20114, 20115, 20116, 20117, 20118, 20119, 20120, 20121, 20122, 20123, 20124, 20125, 20126, 20127, 20128, 20129, 20130, 20131, 20132, 20133, 20134, 20135, 20136, 20137, 20138, 20139, 20140, 20141, 20142, 20143, 20144, 20145]
+    marker: "source.ip is the alias of the SIEM; the tag authorised-scanner is set; destination.port is one of the 45 ports"
+    cleanup: Remove the authorisation, also after an error.
+    rules: [ids_authorised_scan]
+  S29:
+    title: One connection from an unlisted machine
+    machine: kali
+    mode: operator
+    privileges: Any user on Kali
+    activity: "On Kali, one connection to the SSH port of the Ubuntu endpoint: nc -zv ADDRESS 22. No data, no login."
+    events: Suricata alert record of the local signature 1000005
+    stream: logs-suricata.eve-*
+    hosts: []
+    target_address: 192.0.2.14
+    ports: [22]
+    marker: "source.ip is the alias of every unregistered machine, 203.0.113.254; destination.ip is the alias of the Ubuntu endpoint; destination.port is 22"
+    cleanup: None.
+    rules: [ids_unlisted_machine]
+
+  S30:
+    title: Failed network logons to Windows 10
+    machine: siem
+    mode: script
+    privileges: Any user on the SIEM
+    activity: Six SMB logons (type 3), one a second, with an account that does not exist and random proofs. No password, no lockout. Every other target is refused.
+    events: Security 4625 on Windows 10
+    stream: logs-system.security-*
+    hosts: [win10]
+    targets: [win10]
+    marker: "user.name is the invented account of the test"
+    cleanup: None.
+    rules: [windows_failed_logon, windows_failed_logon_threshold]
+  S31:
+    title: New and changed systemd service
+    machine: linux
+    mode: script
+    privileges: root, through the restricted campaign access
+    activity: >-
+      Create a service file vantage-test-NNNNNNNN.service that only runs /bin/true, add a drop-in file that changes its priority, start it once, remove both files. The service is never enabled, so it cannot start after a restart.
+    events: File integrity events with the action created
+    stream: logs-fim.event-*
+    hosts: [linux]
+    marker: "file.path is a service or drop-in file with the name vantage-test-"
+    cleanup: Delete both files and the folder of the drop-in file, reload systemd.
+    rules: [linux_systemd_service_persistence]
+
+# For every rule: integration, main fields, condition in words, expected alert.
+rules:
+  linux_ssh_auth_failure: {integration: System, fields: "process.name, event.category, message, user.name, host.name", condition: "sshd-session writes Failed password", alert: One per attempt}
+  linux_systemd_service_persistence: {integration: File Integrity Monitoring, fields: "event.dataset, event.action, file.type, file.path, host.name", condition: "a service, timer or drop-in file below /etc/systemd/system is created or changed", alert: One per file event}
+  network_port_sweep_threshold: {integration: Windows (Sysmon), fields: "event.category, event.type, source.ip, destination.ip, destination.port", condition: "8 connections to at least 6 ports of one host, 16 common domain ports left out, within 6 minutes", alert: One per source and destination}
+  windows_failed_logon: {integration: System, fields: "winlog.channel, event.code, source.ip, user.name, host.name", condition: "4625, 4771 from another machine, or a refused 4776", alert: One per event}
+  windows_failed_logon_threshold: {integration: System, fields: "winlog.channel, event.code, source.ip", condition: "5 events 4625 or 4771 with the same source address within 6 minutes", alert: One per source}
+  windows_new_account: {integration: System, fields: "event.code, winlog.channel, user.target.name", condition: "4720", alert: One per account}
+  windows_powershell_encoded_command: {integration: Windows (Sysmon), fields: "event.action, process.name, process.command_line", condition: "powershell.exe starts with EncodedCommand in the command line", alert: One per start}
+  windows_privileged_group_change: {integration: System, fields: "event.code, winlog.channel, group.id, winlog.event_data.MemberSid", condition: "4728, 4732 or 4756, but not the default domain group", alert: One per member added}
+  windows_service_installation: {integration: System, fields: "event.code, winlog.channel, winlog.event_data.ServiceName", condition: "7045", alert: One per service}
+  defender_exclusion: {integration: Windows (Sysmon), fields: "event.dataset, process.command_line, registry.path", condition: "Add- or Set-MpPreference with an exclusion, or the registry key of an exclusion", alert: One per start or registry change}
+  iis_compile_then_child: {integration: Windows (Sysmon), fields: "process.parent.entity_id, process.parent.name, process.name", condition: "the same w3wp.exe starts vbc.exe and within 45 seconds an unusual program", alert: One per sequence}
+  iis_cookieless_traversal: {integration: "Suricata HTTP records; IIS removes the token from its log", fields: "url.original, url.query", condition: "a cookieless part such as (X( together with dots or webresource.axd", alert: One per request}
+  iis_short_name_then_partial: {integration: IIS, fields: "source.ip, url.original, http.response.status_code", condition: "a 404 for a name with ~1, then a 206, from one source within 5 minutes", alert: One per sequence}
+  iis_vb_compilation: {integration: Windows (Sysmon), fields: "process.parent.name, process.name", condition: "w3wp.exe starts vbc.exe", alert: One per compilation}
+  nemesiis_request: {integration: IIS, fields: "url.original", condition: "/.../ with aspnet_webadmin or winsxs, or unusual line separators with quotes", alert: One per request}
+  smb_many_targets: {integration: Windows (Sysmon), fields: "host.name, destination.ip, destination.port, network.direction", condition: "outgoing port 445 to 3 machines within 6 minutes", alert: One per host}
+  suspicious_scheduled_task: {integration: Windows (Sysmon), fields: "process.name, process.command_line, process.parent.name", condition: "schtasks /create with a script host or a program in a writable folder, or started by a web server", alert: One per command}
+  web_expression_injection: {integration: IIS, fields: "url.query, user_agent.original", condition: "Log4Shell-style or OGNL text", alert: One per request}
+  web_path_traversal: {integration: IIS, fields: "url.original, url.query", condition: "../ in one of its spellings", alert: One per request}
+  web_reconnaissance: {integration: IIS, fields: "source.ip, url.original, http.response.status_code", condition: "20 refused requests for at least 10 addresses from one source within 6 minutes", alert: One per source}
+  web_script_created: {integration: Windows (Sysmon), fields: "file.path, file.extension, process.name", condition: "a program other than the web server or an installer writes a script below inetpub", alert: One per file}
+  web_server_discovery: {integration: Windows (Sysmon), fields: "process.entity_id, process.parent.entity_id, process.name", condition: "a shell of the web server starts whoami, hostname or a similar program within 1 minute", alert: One per sequence}
+  web_server_spawns_shell: {integration: Windows (Sysmon), fields: "process.parent.name, process.name", condition: "w3wp.exe starts a shell or a similar program", alert: One per start}
+  web_server_writes_code: {integration: Windows (Sysmon), fields: "process.name, file.extension, file.path", condition: "w3wp.exe writes a script or program outside the compiler's folders", alert: One per file}
+  web_sql_injection: {integration: IIS, fields: "url.query", condition: "typical SQL injection text", alert: One per request}
+  ids_attack_signature: {integration: Suricata, fields: "suricata.eve.event_type, event.severity, rule.id, rule.name, rule.category", condition: "a public signature of severity 1 or 2 that is neither a scan nor a web attack", alert: "One per source, target and signature"}
+  ids_authorised_scan: {integration: Suricata, fields: "tags, suricata.eve.event_type", condition: "any signature with the tag authorised-scanner", alert: One per source and target}
+  ids_host_sweep: {integration: Suricata, fields: "source.ip, destination.ip, network.transport, network.direction", condition: "one source contacts 4 machines inside the lab within 6 minutes", alert: One per source}
+  ids_many_ports: {integration: Suricata, fields: "source.ip, destination.ip, destination.port", condition: "20 ports of one machine within 6 minutes", alert: One per source and target}
+  ids_many_signatures: {integration: Suricata, fields: "source.ip, destination.ip, rule.id", condition: "5 different public signatures between two machines within 6 minutes", alert: One per source and target}
+  ids_port_scan: {integration: Suricata, fields: "source.ip, destination.ip, rule.id, rule.name", condition: "own signatures for SYN, NULL, XMAS and FIN scans", alert: "One per source, target and signature"}
+  ids_service_enumeration: {integration: Suricata, fields: "rule.name", condition: "a signature with SCAN in its name, apart from named vulnerability scanners", alert: One per source and target}
+  ids_smb_probe: {integration: Suricata, fields: "rule.id", condition: "own signature for a request that offers only SMB version 1", alert: One per source and target}
+  ids_unlisted_machine: {integration: Suricata, fields: "rule.id", condition: "own signature: a machine outside the known list contacts a management port", alert: One per source and target}
+  ids_vulnerability_scanner: {integration: Suricata, fields: "rule.name", condition: "a signature that names Nessus, OpenVAS, Nikto or Acunetix", alert: "One per source, target and signature"}
+  ids_web_attack: {integration: Suricata, fields: "rule.id, rule.category, rule.name", condition: "own or public signatures for web attacks", alert: "One per source, target and signature"}

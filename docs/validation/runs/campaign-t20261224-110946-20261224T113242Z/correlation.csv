@@ -1,0 +1,10 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S25,VANTAGE IDS One Source Probes Several Hosts,7e81bbbe1f91,2026-12-24T11:14:10.092Z,medium,traced,7,2026-12-24T11:09:46.382Z,AaKnvmCUer-M AaKnvmCUer-M AaKnvmCUer-M AaKnvmCUer-M AaKnvmCUer-M AaKnvmCUer-M AaKnvmCUer-M
+S26,VANTAGE IDS SMB Service Probe,3f771de5d60e,2026-12-24T11:13:58.167Z,medium,traced,1,2026-12-24T11:10:11.145Z,AaKnvmCUer-M
+S27,VANTAGE IDS Known Attack Signature,8fa24fb2ee96,2026-12-24T11:13:58.157Z,high,traced,1,2026-12-24T11:10:31.904Z,AaKnvmCUer-M
+S27,VANTAGE IDS Known Attack Signature,523db9a00bf8,2026-12-24T11:13:58.158Z,high,traced,1,2026-12-24T11:10:31.904Z,AaKnvmCUer-M
+S27,VANTAGE IDS Known Attack Signature,9d433d8d7745,2026-12-24T11:13:58.158Z,high,traced,1,2026-12-24T11:10:31.904Z,AaKnvmCUer-M
+S27,VANTAGE IDS Known Attack Signature,a0e12acfde03,2026-12-24T11:13:58.159Z,high,traced,1,2026-12-24T11:10:31.904Z,AaKnvmCUer-M
+S27,VANTAGE IDS Known Attack Signature,52f2871ffb60,2026-12-24T11:13:58.159Z,high,traced,1,2026-12-24T11:10:31.904Z,AaKnvmCUer-M
+S27,VANTAGE IDS Known Attack Signature,2eedb212be84,2026-12-24T11:13:58.159Z,high,traced,1,2026-12-24T11:10:31.904Z,AaKnvmCUer-M
+S27,VANTAGE IDS Many Different Attack Signatures,4f5b78939340,2026-12-24T11:14:04.027Z,high,traced,6,2026-12-24T11:10:31.904Z,AaKnvmCUer-M AaKnvmCUer-M AaKnvmCUer-M AaKnvmCUer-M AaKnvmCUer-M AaKnvmCUer-M

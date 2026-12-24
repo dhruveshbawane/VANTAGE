@@ -1,0 +1,5 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S23,VANTAGE IDS Vulnerability Scanner Identified,bc2ee0ecdacc,2026-12-24T12:49:06.865Z,medium,traced,2,2026-12-24T12:47:36.763Z,AaKoF2CUer-M AaKoGGCUer-M
+S23,VANTAGE IDS Vulnerability Scanner Identified,80e85e635cf0,2026-12-24T12:49:06.866Z,medium,traced,2,2026-12-24T12:47:36.763Z,AaKoF2CUer-M AaKoGGCUer-M
+S23,VANTAGE IDS Vulnerability Scanner Identified,00f66af082af,2026-12-24T12:54:06.223Z,medium,traced,1,2026-12-24T12:53:50.793Z,AaKoHWCUer-M
+S23,VANTAGE IDS Vulnerability Scanner Identified,e307b8b79af8,2026-12-24T12:54:06.224Z,medium,traced,4,2026-12-24T12:49:37.475Z,AaKoG2CUer-M AaKoGWCUer-M AaKoGmCUer-M AaKoHGCUer-M

@@ -1,0 +1,20 @@
+{
+  "rule_id": "61e283e1-9536-4a9b-bbe1-f9f7044ee15d",
+  "name": "VANTAGE Windows Account Created",
+  "description": "Detects Windows Security event 4720 for review of the actor, target account, and approved change record.",
+  "type": "query",
+  "language": "kuery",
+  "query": "event.code: \"4720\" and winlog.channel: \"Security\"",
+  "index": ["logs-*"],
+  "enabled": false,
+  "risk_score": 47,
+  "severity": "medium",
+  "from": "now-6m",
+  "interval": "5m",
+  "max_signals": 100,
+  "author": ["VANTAGE Detection Engineering"],
+  "false_positives": ["Approved user or service account provisioning"],
+  "tags": ["VANTAGE", "Sigma-derived", "attack.persistence", "attack.t1136"],
+  "threat": [{"framework": "MITRE ATT&CK", "tactic": {"id": "TA0003", "name": "Persistence", "reference": "https://attack.mitre.org/tactics/TA0003/"}, "technique": [{"id": "T1136", "name": "Create Account", "reference": "https://attack.mitre.org/techniques/T1136/"}]}],
+  "references": ["https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4720"]
+}

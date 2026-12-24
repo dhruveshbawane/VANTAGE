@@ -1,0 +1,187 @@
+{
+  "generated": "2026-12-24T14:15Z",
+  "evidence_since": "2026-12-23T13:57:00Z",
+  "scope": "only alerts raised by the rule files in this repository",
+  "summary": {
+    "rules": 9,
+    "alerting": 9,
+    "validated": 9,
+    "partial": 0,
+    "not_attributed": 0,
+    "no_alerts": 0
+  },
+  "rules": {
+    "windows_powershell_encoded_command": {
+      "name": "VANTAGE Windows PowerShell Encoded Command Switch",
+      "status": "VALIDATED",
+      "scheduled_alerts": 3,
+      "source_events_found_for": 3,
+      "attributed_alerts": 3,
+      "controlled_test_events": 3,
+      "missed_test_events": 0,
+      "alerts_on_default_group": 0,
+      "alerts_the_rule_file_would_also_raise": 3,
+      "endpoints": {
+        "ENDPOINT-01": 1,
+        "ENDPOINT-02": 2
+      },
+      "median_seconds_from_ingest_to_alert": 79,
+      "manual_run_alerts_ignored": 0,
+      "older_version_alerts_ignored": 0,
+      "file_matches_running_rule": true
+    },
+    "windows_failed_logon": {
+      "name": "VANTAGE Windows Failed Logon Event",
+      "status": "VALIDATED",
+      "scheduled_alerts": 49,
+      "source_events_found_for": 49,
+      "attributed_alerts": 46,
+      "controlled_test_events": 46,
+      "missed_test_events": 0,
+      "alerts_on_default_group": 0,
+      "alerts_the_rule_file_would_also_raise": 46,
+      "endpoints": {
+        "AD-SERVER-01": 6,
+        "ENDPOINT-01": 19,
+        "ENDPOINT-02": 21
+      },
+      "median_seconds_from_ingest_to_alert": 199,
+      "manual_run_alerts_ignored": 0,
+      "older_version_alerts_ignored": 0,
+      "file_matches_running_rule": true
+    },
+    "windows_failed_logon_threshold": {
+      "name": "VANTAGE Windows Failed Logons by Source",
+      "status": "VALIDATED",
+      "scheduled_alerts": 3,
+      "source_events_found_for": 3,
+      "attributed_alerts": 3,
+      "controlled_test_events": 18,
+      "missed_test_events": null,
+      "alerts_on_default_group": 0,
+      "alerts_the_rule_file_would_also_raise": 3,
+      "endpoints": {
+        "AD-SERVER-01": 1,
+        "ENDPOINT-01": 2
+      },
+      "median_seconds_from_ingest_to_alert": 156,
+      "manual_run_alerts_ignored": 1,
+      "older_version_alerts_ignored": 0,
+      "file_matches_running_rule": true
+    },
+    "windows_service_installation": {
+      "name": "VANTAGE Windows Service Installation",
+      "status": "VALIDATED",
+      "scheduled_alerts": 9,
+      "source_events_found_for": 9,
+      "attributed_alerts": 3,
+      "controlled_test_events": 3,
+      "missed_test_events": 0,
+      "alerts_on_default_group": 0,
+      "alerts_the_rule_file_would_also_raise": 3,
+      "endpoints": {
+        "ENDPOINT-01": 1,
+        "ENDPOINT-02": 2
+      },
+      "median_seconds_from_ingest_to_alert": 79,
+      "manual_run_alerts_ignored": 0,
+      "older_version_alerts_ignored": 0,
+      "file_matches_running_rule": true
+    },
+    "windows_new_account": {
+      "name": "VANTAGE Windows Account Created",
+      "status": "VALIDATED",
+      "scheduled_alerts": 9,
+      "source_events_found_for": 9,
+      "attributed_alerts": 5,
+      "controlled_test_events": 5,
+      "missed_test_events": 0,
+      "alerts_on_default_group": 0,
+      "alerts_the_rule_file_would_also_raise": 5,
+      "endpoints": {
+        "AD-SERVER-01": 1,
+        "ENDPOINT-01": 1,
+        "ENDPOINT-02": 3
+      },
+      "median_seconds_from_ingest_to_alert": 191,
+      "manual_run_alerts_ignored": 0,
+      "older_version_alerts_ignored": 0,
+      "file_matches_running_rule": true
+    },
+    "windows_privileged_group_change": {
+      "name": "VANTAGE Windows Security Group Membership Changed",
+      "status": "VALIDATED",
+      "scheduled_alerts": 7,
+      "source_events_found_for": 7,
+      "attributed_alerts": 5,
+      "controlled_test_events": 5,
+      "missed_test_events": 0,
+      "alerts_on_default_group": 0,
+      "alerts_the_rule_file_would_also_raise": 5,
+      "endpoints": {
+        "AD-SERVER-01": 1,
+        "ENDPOINT-01": 1,
+        "ENDPOINT-02": 3
+      },
+      "median_seconds_from_ingest_to_alert": 191,
+      "manual_run_alerts_ignored": 0,
+      "older_version_alerts_ignored": 0,
+      "file_matches_running_rule": true
+    },
+    "linux_ssh_auth_failure": {
+      "name": "VANTAGE Linux SSH Authentication Failure",
+      "status": "VALIDATED",
+      "scheduled_alerts": 11,
+      "source_events_found_for": 11,
+      "attributed_alerts": 8,
+      "controlled_test_events": 8,
+      "missed_test_events": 0,
+      "alerts_on_default_group": 0,
+      "alerts_the_rule_file_would_also_raise": 8,
+      "endpoints": {
+        "ENDPOINT-03": 8
+      },
+      "median_seconds_from_ingest_to_alert": 208,
+      "manual_run_alerts_ignored": 0,
+      "older_version_alerts_ignored": 0,
+      "file_matches_running_rule": true
+    },
+    "linux_systemd_service_persistence": {
+      "name": "VANTAGE Linux Systemd Service Created or Changed",
+      "status": "VALIDATED",
+      "scheduled_alerts": 2,
+      "source_events_found_for": 2,
+      "attributed_alerts": 2,
+      "controlled_test_events": 2,
+      "missed_test_events": 0,
+      "alerts_on_default_group": 0,
+      "alerts_the_rule_file_would_also_raise": 2,
+      "endpoints": {
+        "ENDPOINT-03": 2
+      },
+      "median_seconds_from_ingest_to_alert": 163,
+      "manual_run_alerts_ignored": 0,
+      "older_version_alerts_ignored": 0,
+      "file_matches_running_rule": true
+    },
+    "network_port_sweep_threshold": {
+      "name": "VANTAGE Multiple Destination Port Connections",
+      "status": "VALIDATED",
+      "scheduled_alerts": 4,
+      "source_events_found_for": 4,
+      "attributed_alerts": 4,
+      "controlled_test_events": 48,
+      "missed_test_events": null,
+      "alerts_on_default_group": 0,
+      "alerts_the_rule_file_would_also_raise": 4,
+      "endpoints": {
+        "ENDPOINT-01": 1,
+        "ENDPOINT-02": 3
+      },
+      "median_seconds_from_ingest_to_alert": 204,
+      "manual_run_alerts_ignored": 0,
+      "older_version_alerts_ignored": 9,
+      "file_matches_running_rule": true
+    }
+  }
+}

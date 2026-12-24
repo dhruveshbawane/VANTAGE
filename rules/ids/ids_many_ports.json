@@ -1,0 +1,58 @@
+{
+  "rule_id": "0eb90316-a918-50fb-8670-4b3ea1460204",
+  "type": "threshold",
+  "language": "kuery",
+  "name": "VANTAGE IDS Connections to Many Ports",
+  "description": "One machine contacted at least 20 different TCP ports of one other machine, counted from the connection records of Suricata. Confirms a port scan independently of the signatures and also finds slower scans.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "query": "data_stream.dataset: \"suricata.eve\" and not tags: \"authorised-scanner\" and suricata.eve.event_type: \"flow\" and network.transport: \"tcp\" and not destination.port: (53 or 88 or 123 or 135 or 137 or 138 or 139 or 389 or 445 or 464 or 636 or 1900 or 3268 or 3269 or 5353 or 5355)",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": [
+    "VANTAGE",
+    "Network IDS",
+    "Network"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0007",
+        "name": "Discovery",
+        "reference": "https://attack.mitre.org/tactics/TA0007/"
+      },
+      "technique": [
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "reference": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ]
+    }
+  ],
+  "note": "1. Compare with the alert \"IDS Port Scan\".\n2. Sort the connection records by port to see the order of the scan.",
+  "false_positives": [
+    "Planned scans",
+    "Software that uses many ports of one server"
+  ],
+  "references": [],
+  "actions": [],
+  "threshold": {
+    "field": [
+      "source.ip",
+      "destination.ip"
+    ],
+    "value": 20,
+    "cardinality": [
+      {
+        "field": "destination.port",
+        "value": 20
+      }
+    ]
+  }
+}

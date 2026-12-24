@@ -1,0 +1,316 @@
+{
+ "measured": "2026-12-24T17:31Z",
+ "since": "2026-12-20T00:00:00Z",
+ "rules": {
+  "linux_ssh_auth_failure": {
+   "events": 29,
+   "hosts": [
+    "ENDPOINT-03"
+   ],
+   "scheduled_alerts": 29
+  },
+  "linux_systemd_service_persistence": {
+   "events": 2,
+   "hosts": [
+    "ENDPOINT-03"
+   ],
+   "scheduled_alerts": 2
+  },
+  "network_port_sweep_threshold": {
+   "events": 4571,
+   "hosts": [
+    "AD-SERVER-01",
+    "ENDPOINT-01",
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 30
+  },
+  "windows_failed_logon": {
+   "events": 96,
+   "hosts": [
+    "AD-SERVER-01",
+    "ENDPOINT-01",
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 96
+  },
+  "windows_failed_logon_threshold": {
+   "events": 82,
+   "hosts": [
+    "AD-SERVER-01",
+    "ENDPOINT-01",
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 7
+  },
+  "windows_new_account": {
+   "events": 25,
+   "hosts": [
+    "AD-SERVER-01",
+    "ENDPOINT-01",
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 25
+  },
+  "windows_powershell_encoded_command": {
+   "events": 25,
+   "hosts": [
+    "ENDPOINT-01",
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 25
+  },
+  "windows_privileged_group_change": {
+   "events": 23,
+   "hosts": [
+    "AD-SERVER-01",
+    "ENDPOINT-01",
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 38
+  },
+  "windows_service_installation": {
+   "events": 28,
+   "hosts": [
+    "AD-SERVER-01",
+    "ENDPOINT-01",
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 27
+  },
+  "defender_exclusion": {
+   "events": 2,
+   "hosts": [
+    "ENDPOINT-01",
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 2
+  },
+  "iis_compile_then_child": {
+   "events": 6,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 6
+  },
+  "iis_cookieless_traversal": {
+   "events": 3,
+   "hosts": [],
+   "scheduled_alerts": 2
+  },
+  "iis_short_name_then_partial": {
+   "events": 6,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 9
+  },
+  "iis_vb_compilation": {
+   "events": 3,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 3
+  },
+  "nemesiis_request": {
+   "events": 3,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 3
+  },
+  "smb_many_targets": {
+   "events": 448,
+   "hosts": [
+    "AD-SERVER-01",
+    "ENDPOINT-01",
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 1
+  },
+  "suspicious_scheduled_task": {
+   "events": 2,
+   "hosts": [
+    "ENDPOINT-01",
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 2
+  },
+  "web_expression_injection": {
+   "events": 3,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 3
+  },
+  "web_path_traversal": {
+   "events": 3,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 3
+  },
+  "web_reconnaissance": {
+   "events": 87,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 3
+  },
+  "web_script_created": {
+   "events": 2,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 2
+  },
+  "web_server_discovery": {
+   "events": 6,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 9
+  },
+  "web_server_spawns_shell": {
+   "events": 3,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 3
+  },
+  "web_server_writes_code": {
+   "events": 1,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 1
+  },
+  "web_sql_injection": {
+   "events": 3,
+   "hosts": [
+    "ENDPOINT-02"
+   ],
+   "scheduled_alerts": 3
+  },
+  "ids_attack_signature": {
+   "events": 542,
+   "hosts": [],
+   "scheduled_alerts": 61
+  },
+  "ids_authorised_scan": {
+   "events": 3,
+   "hosts": [],
+   "scheduled_alerts": 2
+  },
+  "ids_host_sweep": {
+   "events": 4612,
+   "hosts": [],
+   "scheduled_alerts": 16
+  },
+  "ids_many_ports": {
+   "events": 3489,
+   "hosts": [],
+   "scheduled_alerts": 5
+  },
+  "ids_many_signatures": {
+   "events": 598,
+   "hosts": [],
+   "scheduled_alerts": 4
+  },
+  "ids_port_scan": {
+   "events": 16,
+   "hosts": [],
+   "scheduled_alerts": 12
+  },
+  "ids_service_enumeration": {
+   "events": 21,
+   "hosts": [],
+   "scheduled_alerts": 44
+  },
+  "ids_smb_probe": {
+   "events": 2,
+   "hosts": [],
+   "scheduled_alerts": 2
+  },
+  "ids_unlisted_machine": {
+   "events": 5,
+   "hosts": [],
+   "scheduled_alerts": 5
+  },
+  "ids_vulnerability_scanner": {
+   "events": 15,
+   "hosts": [],
+   "scheduled_alerts": 10
+  },
+  "ids_web_attack": {
+   "events": 72,
+   "hosts": [],
+   "scheduled_alerts": 27
+  }
+ },
+ "arrival_delay_seconds_last_hour": {
+  "windows.sysmon_operational": {
+   "events": 8962,
+   "p50": 1.0,
+   "p95": 2.4,
+   "p99": 3.6,
+   "over_60_seconds": 8
+  },
+  "system.security": {
+   "events": 1627,
+   "p50": 1.0,
+   "p95": 1.8,
+   "p99": 2.1,
+   "over_60_seconds": 0
+  },
+  "suricata.eve": {
+   "events": 1095,
+   "p50": 8.6,
+   "p95": 16.6,
+   "p99": 18.7,
+   "over_60_seconds": 2
+  },
+  "windows.powershell_operational": {
+   "events": 983,
+   "p50": 0.5,
+   "p95": 1.2,
+   "p99": 1.7,
+   "over_60_seconds": 0
+  },
+  "windows.powershell": {
+   "events": 582,
+   "p50": 0.3,
+   "p95": 1.3,
+   "p99": 1.4,
+   "over_60_seconds": 0
+  },
+  "system.syslog": {
+   "events": 180,
+   "p50": 2.5,
+   "p95": 6.0,
+   "p99": 9.0,
+   "over_60_seconds": 0
+  },
+  "system.application": {
+   "events": 76,
+   "p50": 0.1,
+   "p95": 0.8,
+   "p99": 0.9,
+   "over_60_seconds": 0
+  },
+  "system.auth": {
+   "events": 54,
+   "p50": 5.8,
+   "p95": 9.3,
+   "p99": 11.1,
+   "over_60_seconds": 0
+  },
+  "system.system": {
+   "events": 29,
+   "p50": 1.2,
+   "p95": 1.9,
+   "p99": 5.4,
+   "over_60_seconds": 0
+  }
+ }
+}

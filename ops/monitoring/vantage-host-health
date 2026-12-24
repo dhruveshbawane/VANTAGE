@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+root_used=$(df -P / | awk 'NR == 2 { gsub(/%/, "", $5); print $5 }')
+mem_total=$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo)
+mem_available=$(awk '/^MemAvailable:/ { print $2 }' /proc/meminfo)
+mem_available_pct=$((mem_available * 100 / mem_total))
+printf 'VANTAGE host: root_used=%s%% mem_available=%s%%\n' "$root_used" "$mem_available_pct"
+if [ "$root_used" -ge 80 ]; then
+    echo 'WARNING: root filesystem usage is at least 80%'
+fi
+if [ "$mem_available_pct" -lt 15 ]; then
+    echo 'WARNING: available memory is below 15%'
+fi
+if command -v docker >/dev/null 2>&1; then
+    docker inspect --format '{{.Name}} state={{.State.Status}} health={{if .State.Health}}{{.State.Health.Status}}{{else}}not-configured{{end}}' \
+        vantage-elasticsearch-1 vantage-kibana-1 2>&1 || echo 'WARNING: VANTAGE container inspection failed'
+    docker stats --no-stream --format 'VANTAGE container: {{.Name}} cpu={{.CPUPerc}} memory={{.MemUsage}}' \
+        vantage-elasticsearch-1 vantage-kibana-1 2>&1 || echo 'WARNING: VANTAGE resource sampling failed'
+fi
+# Service checks: containers, Logstash, rejected events, ingestion, snapshots and firewall hook.
+# Warnings do not fail this unit; find them with: journalctl -u vantage-host-health -p warning
+python3 "$(dirname "$0")/vantage-health-report.py" || true

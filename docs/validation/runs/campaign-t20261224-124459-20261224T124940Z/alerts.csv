@@ -1,0 +1,42 @@
+time,source_event_time,rule,rule_id,severity,raised_by,scenario,class,host,source,destination
+2026-12-24T12:48:33.041Z,2026-12-24T12:46:15.536Z,VANTAGE Suspicious Scheduled Task Created,115766ff-1c48-5ac5-9a4d-bb8cbfca5a85,medium,scheduled,S07,traced to its test,ENDPOINT-01,,
+2026-12-24T12:48:45.008Z,2026-12-24T12:45:32.500Z,VANTAGE Windows Security Group Membership Changed,5c6aeebf-469f-4f99-9a78-02b1f3303548,high,scheduled,S04,traced to its test,ENDPOINT-01,,
+2026-12-24T12:48:45.016Z,2026-12-24T12:45:32.431Z,VANTAGE Windows Account Created,61e283e1-9536-4a9b-bbe1-f9f7044ee15d,medium,scheduled,S04,traced to its test,ENDPOINT-01,,
+2026-12-24T12:49:06.122Z,2026-12-24T12:47:22.667Z,VANTAGE IDS SMB Service Probe,f3de012e-f04b-5840-baf3-599b86760d77,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.834Z,2026-12-24T12:48:52.052Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.834Z,2026-12-24T12:48:52.052Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.838Z,2026-12-24T12:48:52.052Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.839Z,2026-12-24T12:48:52.052Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.839Z,2026-12-24T12:48:52.052Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.846Z,2026-12-24T12:48:07.197Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.847Z,2026-12-24T12:48:06.273Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.847Z,2026-12-24T12:48:05.927Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.848Z,2026-12-24T12:48:05.921Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.852Z,2026-12-24T12:48:05.798Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.856Z,2026-12-24T12:48:05.945Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.857Z,2026-12-24T12:48:06.934Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.858Z,2026-12-24T12:48:09.342Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.859Z,2026-12-24T12:47:39.446Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.859Z,2026-12-24T12:47:40.613Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.860Z,2026-12-24T12:48:11.699Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.11,192.0.2.10
+2026-12-24T12:49:06.860Z,2026-12-24T12:47:39.321Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.865Z,2026-12-24T12:48:44.972Z,VANTAGE IDS Vulnerability Scanner Identified,7d8b0fe5-2c42-570b-9664-e61aa67279d2,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.866Z,2026-12-24T12:48:36.905Z,VANTAGE IDS Vulnerability Scanner Identified,7d8b0fe5-2c42-570b-9664-e61aa67279d2,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:06.895Z,2026-12-24T12:45:32.485Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-01,,
+2026-12-24T12:49:06.897Z,2026-12-24T12:45:33.297Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-01,,
+2026-12-24T12:49:06.899Z,2026-12-24T12:45:35.021Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-01,,
+2026-12-24T12:49:06.902Z,2026-12-24T12:45:36.753Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-01,,
+2026-12-24T12:49:06.903Z,2026-12-24T12:45:38.519Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-01,,
+2026-12-24T12:49:06.904Z,2026-12-24T12:45:40.246Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-01,,
+2026-12-24T12:49:06.906Z,2026-12-24T12:45:41.979Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-01,,
+2026-12-24T12:49:09.072Z,2026-12-24T12:48:08.274Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:09.073Z,2026-12-24T12:48:08.196Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:09.073Z,2026-12-24T12:48:05.945Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:09.074Z,2026-12-24T12:48:05.927Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:09.074Z,2026-12-24T12:48:41.953Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:09.074Z,2026-12-24T12:47:40.367Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:09.075Z,2026-12-24T12:47:37.323Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:09.082Z,2026-12-24T12:49:02.150Z,VANTAGE IDS Many Different Attack Signatures,d6af7a61-0867-53c9-a1be-c368e14ab58a,high,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T12:49:12.082Z,2026-12-24T12:45:43.171Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,S05,traced to its test,,192.0.2.13,192.0.2.14
+2026-12-24T12:49:15.018Z,2026-12-24T12:46:15.688Z,VANTAGE Defender Exclusion Added,c5faaa12-84e1-5a21-af88-79fb0a12e60e,medium,scheduled,S08,traced to its test,ENDPOINT-01,,
+2026-12-24T12:49:18.102Z,2026-12-24T12:48:44.993Z,VANTAGE IDS Port Scan,9c18bd08-c39f-5749-9c74-21927551fb41,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11

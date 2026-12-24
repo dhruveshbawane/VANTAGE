@@ -1,0 +1,38 @@
+{
+  "windows_powershell_encoded_command": {
+    "result": "PASS",
+    "evidence": "[Live tests](validation/detection-validation-table.md)"
+  },
+  "windows_service_installation": {
+    "result": "PASS",
+    "evidence": "[Live tests](validation/detection-validation-table.md)"
+  },
+  "windows_new_account": {
+    "result": "PASS",
+    "evidence": "[Live tests](validation/detection-validation-table.md)"
+  },
+  "linux_ssh_auth_failure": {
+    "result": "PASS",
+    "evidence": "[Live tests](validation/detection-validation-table.md)"
+  },
+  "windows_failed_logon": {
+    "result": "PASS",
+    "evidence": "[Live test](validation/runs/session-20261223T140445Z/detection-session.md) for 4625; 4771 open"
+  },
+  "windows_failed_logon_threshold": {
+    "result": "PASS",
+    "evidence": "[Live test](validation/runs/session-20261223T140445Z/detection-session.md) for 4625; 4771 open"
+  },
+  "windows_privileged_group_change": {
+    "result": "PASS",
+    "evidence": "[Live test](validation/runs/campaign-t20261224-074317-20261224T074954Z/summary.md)"
+  },
+  "network_port_sweep_threshold": {
+    "result": "PASS",
+    "evidence": "[Live test](validation/runs/campaign-t20261224-074317-20261224T074954Z/summary.md)"
+  },
+  "linux_systemd_service_persistence": {
+    "result": "PASS",
+    "evidence": "[Live test](validation/runs/campaign-t20261224-141147-20261224T141521Z/summary.md)"
+  }
+}

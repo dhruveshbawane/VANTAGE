@@ -1,0 +1,316 @@
+{
+ "captured": "2026-12-24",
+ "method": [
+  "- **Source:** pages of the running Kibana, opened with `scripts/capture-evidence.py`: the alert in Elastic Security and its source events in Discover. No test was repeated and no event was created for a picture.",
+  "- **Original:** the full page is kept in the private evidence folder and never changed. It shows menus, search bars and internal IDs that a reader does not need.",
+  "- **Public copy:** a separate file with only the alert panel or the event table, made by `scripts/publish-evidence.py`. It covers machine GUIDs, account SIDs, hardware addresses and long IDs, if any are visible.",
+  "- **Aliases:** names, accounts and private addresses were already replaced when the events were stored ([anonymisation](telemetry-anonymization.md)). So the same machine has the same alias in every picture, in the campaign reports and in the documents. Not even the private originals of these pages show real addresses.",
+  "- **Kept readable:** times (UTC), ports, event IDs, status codes, severity, rule names and the harmless test commands. Kibana writes ports with a comma: `8,081` is port 8081.",
+  "- **Checks:** the visible text of every alert and event picture is in [evidence-text.json](evidence-text.json) and is searched for private data by `scripts/check-public-repo.py`. In addition, every picture was looked at.",
+  "",
+  "| Alias | Machine |",
+  "|---|---|",
+  "| `ENDPOINT-01`, `192.0.2.13` | Windows 10 |",
+  "| `ENDPOINT-02`, `192.0.2.12` | Windows 11 |",
+  "| `ENDPOINT-03`, `192.0.2.14` | Ubuntu |",
+  "| `AD-SERVER-01`, `192.0.2.11` | Domain controller |",
+  "| `192.0.2.10` | SIEM and test sender |"
+ ],
+ "overview": [
+  {
+   "id": "EV-01",
+   "name": "Security operations dashboard",
+   "picture": "security-operations-overview.png",
+   "captured": "2026-12-22",
+   "original": "No separate original; captured with aliases",
+   "anonymisation": "Aliases since storage; no Kibana frame",
+   "validation": "55 alerts of three rounds of tests with the first eight rules",
+   "text": "Alerts by severity, rule, endpoint and source during a controlled test of the first eight rules.",
+   "limit": "Shows an early state with 8 rules and 3 endpoints. Rule versions have changed since."
+  },
+  {
+   "id": "EV-02",
+   "name": "The 36 active detection rules",
+   "picture": "detection-rules.png",
+   "captured": "2026-12-24",
+   "original": "No separate original; shows no host data",
+   "anonymisation": "Not needed: rule names and states only",
+   "validation": "36 of 37 rules switched on; last run succeeded",
+   "text": "The rule list in Kibana, filtered to enabled rules. Kibana holds 37 rules: these 36 and the retired Outlook rule, which is switched off.",
+   "limit": "Shows that rules run, not that they are validated. The notice at the top reports gaps in rule runs, probably from times when the lab was switched off."
+  },
+  {
+   "id": "EV-03",
+   "name": "SOC operations dashboard",
+   "picture": "soc-operations.png",
+   "captured": "2026-12-24",
+   "original": "Private, kept unchanged",
+   "anonymisation": "Aliases since storage; two account names replaced in the public copy",
+   "validation": "30 of 30 panels with stored data",
+   "text": "Events, logons, PowerShell, services, network, web attack and IDS alerts since 20 December 2026. Taken in the morning of 24 December, so it shows 374 alerts and not the later tests. In this public copy two names of invented test accounts were replaced on 25 December by `lab-user-01` and `lab-user-02` (three table cells); nothing else was changed. The original is kept in the private evidence.",
+   "limit": "Most activity comes from controlled tests. The page is long; open the picture to read details."
+  }
+ ],
+ "detections": [
+  {
+   "id": "EV-04",
+   "slug": "encoded-powershell",
+   "rule": "Windows PowerShell Encoded Command Switch",
+   "scenario": "S20",
+   "run": "campaign-c20261224-054432-20261224T082327Z",
+   "alert": "ed3f2d0a4c12",
+   "text": "PowerShell was started with the switch `-EncodedCommand`, which hides the command from a quick look. The decoded text only prints the date.",
+   "limit": "Finds the switch, not what the command does."
+  },
+  {
+   "id": "EV-05",
+   "slug": "domain-failed-logon",
+   "rule": "Windows Failed Logon Event",
+   "scenario": "S02",
+   "run": "campaign-c20261224-054432-20261224T082327Z",
+   "alert": "feb13deeb328",
+   "text": "The domain controller refused a Kerberos logon from Windows 11: event 4771 with status `0x18`, wrong password.",
+   "limit": "One failure proves no attack. The rule raises one alert for every failure."
+  },
+  {
+   "id": "EV-06",
+   "slug": "repeated-failed-logons",
+   "rule": "Windows Failed Logons by Source",
+   "scenario": "S02",
+   "run": "campaign-c20261224-054432-20261224T082327Z",
+   "alert": "8d6e9d8efc3d",
+   "text": "The same six failures counted by source address: six events in one alert, instead of six alerts to read.",
+   "limit": "Slow guessing below five failures in six minutes stays below the threshold."
+  },
+  {
+   "id": "EV-07",
+   "slug": "account-created",
+   "rule": "Windows Account Created",
+   "scenario": "S03",
+   "run": "campaign-c20261224-054432-20261224T082327Z",
+   "alert": "2e35e0667193",
+   "text": "A test account was created in the domain (event 4720) and deleted after the test.",
+   "limit": "The rule does not judge whether the account was approved."
+  },
+  {
+   "id": "EV-08",
+   "slug": "group-membership",
+   "rule": "Windows Security Group Membership Changed",
+   "scenario": "S03",
+   "run": "campaign-c20261224-054432-20261224T082327Z",
+   "alert": "a66171eff6b3",
+   "text": "The test account was added to a domain group (event 4728).",
+   "limit": "The test group had no rights. The rule reports every security group except the default group of new accounts."
+  },
+  {
+   "id": "EV-09",
+   "slug": "service-installed",
+   "rule": "Windows Service Installation",
+   "scenario": "S21",
+   "run": "campaign-c20261224-054432-20261224T082327Z",
+   "alert": "766b2b52b83a",
+   "text": "A new service was registered (event 7045). It was disabled, its program does not exist, and it was removed again.",
+   "limit": "The pipeline also replaces the word VANTAGE inside the service name with `DOMAIN-01`, because it is the name of the lab domain."
+  },
+  {
+   "id": "EV-10",
+   "slug": "scheduled-task",
+   "rule": "Suspicious Scheduled Task Created",
+   "scenario": "S07",
+   "run": "campaign-c20261224-054432-20261224T082327Z",
+   "alert": "c00fbfef3d8e",
+   "text": "`schtasks.exe` created a task that would run a file from a folder every user can write to. Its start date was in 2099.",
+   "limit": "Tasks created through PowerShell or the Windows interface are not covered."
+  },
+  {
+   "id": "EV-11",
+   "slug": "defender-exclusion",
+   "rule": "Defender Exclusion Added",
+   "scenario": "S08",
+   "run": "campaign-c20261224-054432-20261224T082327Z",
+   "alert": "953498d29b81",
+   "text": "A command line that contains the Defender exclusion command. It stood behind `if ($false)`, so Defender was never changed.",
+   "limit": "Finds the command text. It does not show whether an exclusion took effect. Kibana puts a warning sign next to the ATT&CK technique of this rule."
+  },
+  {
+   "id": "EV-12",
+   "slug": "ssh-failed-login",
+   "rule": "Linux SSH Authentication Failure",
+   "scenario": "S22",
+   "run": "campaign-c20261224-054432-20261224T082327Z",
+   "alert": "b1b0240a2372",
+   "text": "A login with an invented user name was refused by the Ubuntu endpoint. The pipeline also cut the words after \"password\" from the message.",
+   "limit": "One alert per failure; no count over time."
+  },
+  {
+   "id": "EV-13",
+   "slug": "port-connections",
+   "rule": "Multiple Destination Port Connections",
+   "scenario": "S05",
+   "run": "campaign-c20261224-054432-20261224T082327Z",
+   "alert": "e80e310f5268",
+   "text": "Windows 11 connected to twelve ports of the Ubuntu endpoint within a second. Sysmon recorded each connection.",
+   "limit": "Seen by the endpoint itself. A machine without Sysmon needs the network IDS."
+  },
+  {
+   "id": "EV-14",
+   "slug": "ids-port-scan",
+   "rule": "IDS Port Scan",
+   "scenario": "S24",
+   "run": "campaign-t20261224-073512-20261224T073956Z",
+   "alert": "584007d55ead",
+   "text": "Suricata recognised a slow scan of the Ubuntu endpoint from its packets, without any software on the target.",
+   "limit": "One signature match. The scan came from the SIEM, not from an outside machine."
+  },
+  {
+   "id": "EV-15",
+   "slug": "ids-many-ports",
+   "rule": "IDS Connections to Many Ports",
+   "scenario": "S24",
+   "run": "campaign-t20261224-073512-20261224T073956Z",
+   "alert": "274835441d8a",
+   "text": "The same scan as connection records: 32 connections to 32 ports, one alert.",
+   "limit": "Very slow scans over several rule windows are missed."
+  },
+  {
+   "id": "EV-16",
+   "slug": "sql-injection",
+   "rule": "SQL Injection Pattern in a Web Request",
+   "scenario": "S10",
+   "run": "campaign-t20261224-082358-20261224T083540Z",
+   "alert": "7ab4e0149463",
+   "text": "A request with a typical SQL injection text, found in the web server log.",
+   "limit": "The test page has no database. The alert shows an attempt, not a success."
+  },
+  {
+   "id": "EV-17",
+   "slug": "ids-web-attack",
+   "rule": "IDS Web Attack Pattern",
+   "scenario": "S10",
+   "run": "campaign-t20261224-082358-20261224T083540Z",
+   "alert": "f578c9f262a2",
+   "text": "Suricata found the Log4Shell text in the address of a web request.",
+   "limit": "Works only for unencrypted web traffic. The test page does not use Log4j."
+  },
+  {
+   "id": "EV-18",
+   "slug": "web-server-shell",
+   "rule": "Web Server Process Started a Shell",
+   "scenario": "S09",
+   "run": "campaign-t20261224-082358-20261224T083540Z",
+   "alert": "3c81a11ac1ca",
+   "text": "The web server process `w3wp.exe` started `cmd.exe`. This is a strong sign of a web shell.",
+   "limit": "The test page starts a fixed, harmless command and accepts no input."
+  },
+  {
+   "id": "EV-19",
+   "slug": "web-server-wrote-file",
+   "rule": "Web Server Process Wrote a Script or Program",
+   "scenario": "S09",
+   "run": "campaign-t20261224-082358-20261224T083540Z",
+   "alert": "e8b110af6841",
+   "text": "The web server process wrote an `.aspx` file into its own folder, as an attacker would to leave a web shell. The first live test failed here, because Sysmon did not record this folder; after the correction it passed.",
+   "limit": "The file had harmless content. Only Windows 11 records this folder."
+  },
+  {
+   "id": "EV-24",
+   "slug": "nessus-scan",
+   "rule": "IDS Vulnerability Scanner Identified",
+   "scenario": "S23",
+   "run": "campaign-t20261224-130132-20261224T130207Z",
+   "alert": "bc2ee0ecdacc",
+   "text": "A real Nessus scan of the domain controller, started by hand with safe checks and without credentials. The scanner named itself in its web requests to the remote management port.",
+   "limit": "Finds scanners that name themselves. A scanner with a changed name is not recognised by this rule."
+  },
+  {
+   "id": "EV-25",
+   "slug": "windows-10-ports",
+   "rule": "Multiple Destination Port Connections",
+   "scenario": "S05",
+   "run": "campaign-t20261224-124459-20261224T124940Z",
+   "alert": "e129b9ea0ccf",
+   "text": "The same test as EV-13, on Windows 10. It connected to twelve ports of the Ubuntu endpoint within a second, and Sysmon recorded each connection.",
+   "limit": "Seen by the endpoint itself. A machine without Sysmon needs the network IDS."
+  },
+  {
+   "id": "EV-27",
+   "slug": "systemd-service",
+   "rule": "Linux Systemd Service Created or Changed",
+   "scenario": "S31",
+   "run": "campaign-t20261224-141147-20261224T141521Z",
+   "alert": "bde9f9cf03ef",
+   "text": "A test service was created in the systemd folder of the Ubuntu endpoint, changed with a drop-in file, started once and removed. This is the alert for the new service file; the drop-in file raised a second one.",
+   "limit": "The event names the file, not the user or program that wrote it. Only one folder on one machine is watched. Editing an existing service file in place was not tested live."
+  },
+  {
+   "id": "EV-28",
+   "slug": "unlisted-machine",
+   "rule": "IDS Unlisted Machine Contacts a Management Port",
+   "scenario": "S11",
+   "run": "campaign-t20261224-170056-20261224T170131Z",
+   "alert": "122b54622264",
+   "text": "Kali, a machine that the lab does not know, reached port 22 of the Ubuntu endpoint at the start of its scan.",
+   "limit": "The source is the alias of every unregistered machine. That it was Kali rests on the report of Kali itself ([case](investigation-unregistered-scan.md))."
+  },
+  {
+   "id": "EV-29",
+   "slug": "authorised-scan",
+   "rule": "IDS Authorised Scan Recorded",
+   "scenario": "S12",
+   "run": "campaign-t20261224-172953-20261224T173033Z",
+   "alert": "0bdd6928ca17",
+   "text": "Kali scanned the Ubuntu endpoint again, this time as an authorised scanner. Both signature events carry the mark `authorised-scanner`, so only this low-severity record was raised and the four scan rules stayed silent.",
+   "limit": "The mark depends on a list kept by hand. The source is the alias of every unregistered machine; that it was Kali rests on its signed report."
+  }
+ ],
+ "withheld": [
+  {
+   "id": "EV-20",
+   "name": "Full-page originals of EV-04 to EV-19, EV-24, EV-25, EV-27, EV-28 and EV-29 (47 pictures; four alerts were captured twice, because the first window was too low, and one event table twice, because it also showed a connection of another test)",
+   "original": "Private, unchanged",
+   "reason": "Show the Kibana frame, menus and search bars around the evidence. The public copies contain everything that matters"
+  },
+  {
+   "id": "EV-21",
+   "name": "Complete campaign reports with raw alert documents",
+   "original": "Private, unchanged",
+   "reason": "Contain agent IDs, machine GUIDs and full event documents. Public summaries are linked above"
+  },
+  {
+   "id": "EV-22",
+   "name": "Earlier dashboard pictures from campaigns",
+   "original": "Private, unchanged",
+   "reason": "Replaced by EV-03, which shows the same dashboard with the final data"
+  },
+  {
+   "id": "EV-23",
+   "name": "Alert register of 21 December 2026 (five Windows alerts)",
+   "original": "Private, unchanged; pictures were never taken",
+   "reason": "The five rules are shown with their current versions in EV-04, EV-05, EV-07, EV-08 and EV-09"
+  },
+  {
+   "id": "EV-26",
+   "name": "Results of the Nessus scan of test S23: summary and 32 findings as CSV, HTML and JSON. Generated by VANTAGE from read-only answers of the Nessus API, not an original Nessus export",
+   "original": "Private, unchanged; compared with the network sensor by time, machines and port",
+   "reason": "Contain real lab addresses, machine names and details of the domain controller. The result in short is in the [investigation](investigation-vulnerability-scan.md)"
+  }
+ ],
+ "similar": {
+  "IDS Service and Port Enumeration": "EV-14, EV-15 (same scan)",
+  "SMB Connections to Several Hosts": "EV-13 (connections recorded by Sysmon)",
+  "Path Traversal in a Web Request": "EV-16 (web server log)",
+  "Log4Shell-Style or OGNL Expression in a Web Request": "EV-17 (same request, seen by the IDS)",
+  "IIS Request With NemesIIS Traits (CVE-2026-142748)": "EV-16 (web server log)",
+  "IIS Cookieless Path With Traversal (CVE-2026-105519 Traits)": "EV-17 (web request seen by the IDS)",
+  "IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits)": "EV-16 (web server log)",
+  "Web Server Scan With Many Failed Requests": "EV-16 (web server log)",
+  "System Discovery From a Web Server Shell": "EV-18 (same process tree)",
+  "ASP.NET Compile Followed by Unusual Child Process": "EV-18 (same process tree)",
+  "ASP.NET Runtime Compiled VB.NET Code": "EV-18 (processes of the web server)",
+  "Script File Created in a Web Folder": "EV-19 (same file)",
+  "IDS Known Attack Signature": "None",
+  "IDS Many Different Attack Signatures": "None",
+  "IDS One Source Probes Several Hosts": "None",
+  "IDS SMB Service Probe": "None"
+ }
+}

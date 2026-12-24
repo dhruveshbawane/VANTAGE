@@ -1,0 +1,2 @@
+step,status,attempts,start,end,events_in_elastic
+Scenario S31: New and changed systemd service,done,1,2026-12-24T14:11:49Z,2026-12-24T14:12:14Z,events for linux_systemd_service_persistence: 2

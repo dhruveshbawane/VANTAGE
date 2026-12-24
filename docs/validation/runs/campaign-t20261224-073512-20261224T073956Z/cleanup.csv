@@ -1,0 +1,6 @@
+where,state,detail
+AD-SERVER-01,NOT CHECKED,see the private report
+ENDPOINT-02,CLEAN,"asked: no test account, group, task, service or firewall rule"
+ENDPOINT-03,CLEAN,"asked: no test account, group, task, service or firewall rule"
+Kali,NOT CHECKED,see the private report
+Scanner authorisations,CLEAN,0 scanners in the list; live hook: same

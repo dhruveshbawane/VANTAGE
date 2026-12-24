@@ -1,0 +1,12 @@
+time,source_event_time,rule,rule_id,severity,raised_by,scenario,class,host,source,destination
+2026-12-24T07:44:00.717Z,2026-12-24T07:43:54.301Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T07:44:00.722Z,2026-12-24T07:43:55.065Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T07:44:14.727Z,2026-12-24T07:44:00.435Z,VANTAGE IDS One Source Probes Several Hosts,a8716aaa-7c85-59f7-8a15-196caec92695,medium,scheduled,,unexpected,,192.0.2.10,
+2026-12-24T07:48:46.434Z,2026-12-24T07:43:54.310Z,VANTAGE Windows Security Group Membership Changed,5c6aeebf-469f-4f99-9a78-02b1f3303548,high,scheduled,S04,traced to its test,ENDPOINT-02,,
+2026-12-24T07:48:46.446Z,2026-12-24T07:43:54.194Z,VANTAGE Windows Account Created,61e283e1-9536-4a9b-bbe1-f9f7044ee15d,medium,scheduled,S04,traced to its test,ENDPOINT-02,,
+2026-12-24T07:48:55.470Z,2026-12-24T07:43:56.808Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T07:48:55.471Z,2026-12-24T07:43:58.537Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T07:48:55.472Z,2026-12-24T07:44:00.268Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T07:48:55.473Z,2026-12-24T07:44:02.011Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T07:48:55.474Z,2026-12-24T07:44:03.738Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T07:49:07.470Z,2026-12-24T07:44:04.917Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,S05,traced to its test,,192.0.2.12,192.0.2.14

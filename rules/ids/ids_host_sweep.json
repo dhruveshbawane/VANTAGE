@@ -1,0 +1,57 @@
+{
+  "rule_id": "a8716aaa-7c85-59f7-8a15-196caec92695",
+  "type": "threshold",
+  "language": "kuery",
+  "name": "VANTAGE IDS One Source Probes Several Hosts",
+  "description": "One machine opened TCP connections, or tried to, to at least four lab machines in one rule run. Typical for a search for reachable machines. Four fits this small lab; larger networks need a higher number. Ping and ARP searches are not counted.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "query": "data_stream.dataset: \"suricata.eve\" and not tags: \"authorised-scanner\" and suricata.eve.event_type: \"flow\" and network.transport: \"tcp\" and network.direction: \"internal\"",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": [
+    "VANTAGE",
+    "Network IDS",
+    "Network"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0007",
+        "name": "Discovery",
+        "reference": "https://attack.mitre.org/tactics/TA0007/"
+      },
+      "technique": [
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "reference": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ]
+    }
+  ],
+  "note": "1. Is this a planned scan?\n2. Which ports were tried on all machines?\n3. Look for logons from the source on the same machines.",
+  "false_positives": [
+    "Management, monitoring and backup servers",
+    "Planned scans"
+  ],
+  "references": [],
+  "actions": [],
+  "threshold": {
+    "field": [
+      "source.ip"
+    ],
+    "value": 4,
+    "cardinality": [
+      {
+        "field": "destination.ip",
+        "value": 4
+      }
+    ]
+  }
+}

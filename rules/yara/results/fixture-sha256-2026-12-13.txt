@@ -1,0 +1,4 @@
+458e643b244677841d11ee6cfcac880ec9087e86fec1be725c2bb2da0b37c974  fixtures/yara/synthetic-config.txt
+c587d26d4bc248d5008f27478429875ef9f5a86c96c5937a3686423576ba7070  fixtures/yara/synthetic-marker.txt
+009590ec5fbde5426ed98050950d36fd5546c0a42f992a8bd0560862111e0822  fixtures/yara/synthetic-payload.txt
+cf920c70a854be52c7c7e7d79830b90c25c3b539c0516c322bdf7a4f29626b1b  fixtures/yara/synthetic-powershell.txt

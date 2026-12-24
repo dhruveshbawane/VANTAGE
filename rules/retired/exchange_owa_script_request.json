@@ -1,0 +1,46 @@
+{
+  "rule_id": "572465e5-adbe-501b-81e6-146b7635b76e",
+  "type": "eql",
+  "language": "eql",
+  "name": "VANTAGE Script Text in an Outlook on the Web Request",
+  "description": "Detects script text in the address of an Outlook on the web (OWA) request. This is a generic cross-site scripting attempt. It does not detect CVE-2026-145693: that attack arrives in an email, and Microsoft has published no log indicator for it. The lab has no Exchange Server, so the rule stays disabled.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "query": "any where event.dataset == \"iis.access\" and ?url.original : \"/owa/*\" and\n  ?url.query : (\"*<script*\", \"*%3cscript*\", \"*javascript:*\", \"*onerror=*\", \"*onload=*\", \"*onerror%3d*\")",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 21,
+  "severity": "low",
+  "tags": [
+    "VANTAGE",
+    "Exploitation",
+    "Exchange"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0001",
+        "name": "Initial Access",
+        "reference": "https://attack.mitre.org/tactics/TA0001/"
+      },
+      "technique": [
+        {
+          "id": "T1189",
+          "name": "Drive-by Compromise",
+          "reference": "https://attack.mitre.org/techniques/T1189/"
+        }
+      ]
+    }
+  ],
+  "note": "1. Check with the Exchange Health Checker that the OWA mitigation for CVE-2026-145693 is active.\n2. Keep message tracking and IIS logs for the time before the alert.\n3. Check inbox rules of the user.",
+  "false_positives": [
+    "Vulnerability scanners that are run on purpose"
+  ],
+  "references": [
+    "https://www.sherlockforensics.com/blog/cve-2026-145693-exchange-owa-email-script-forensics.html"
+  ],
+  "actions": []
+}

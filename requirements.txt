@@ -1,0 +1,7 @@
+# Python packages for the campaign program and the tests. Everything else uses the standard library.
+PyYAML>=6.0
+
+# Optional, only to convert the Sigma rules again:
+# sigma-cli
+# pysigma-backend-elasticsearch
+# pysigma-pipeline-windows

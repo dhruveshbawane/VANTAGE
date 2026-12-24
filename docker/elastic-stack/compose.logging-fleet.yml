@@ -1,0 +1,8 @@
+# Optional: the same log limit for Fleet Server. Applying it recreates the container, so agents reconnect.
+services:
+  fleet-server:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

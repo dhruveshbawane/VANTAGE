@@ -1,0 +1,6 @@
+# Example overlay. Copy to compose.kibana-published.yml and set the variables in .env.
+services:
+  kibana:
+    ports:
+      - "${VANTAGE_MANAGEMENT_IP:?Set the management address}:5601:5601"
+      - "${VANTAGE_LAB_IP:?Set the lab address}:5601:5601"

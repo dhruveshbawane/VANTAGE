@@ -1,0 +1,2 @@
+step,status,attempts,start,end,events_in_elastic
+Scenario S24: Slow port scan of one machine,done,1,2026-12-24T05:25:00Z,2026-12-24T05:25:43Z,events for ids_port_scan: 1; events for ids_many_ports: 30; events for ids_service_enumeration: 2

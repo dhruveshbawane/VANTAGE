@@ -1,0 +1,14 @@
+# Limits the Logstash container log and adds a health check. Used by scripts/start-vantage.sh.
+services:
+  logstash:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "curl --silent --fail --output /dev/null http://localhost:9600/_node/pipelines"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s

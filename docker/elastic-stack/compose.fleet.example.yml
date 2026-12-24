@@ -1,0 +1,44 @@
+# Example overlay. Copy to compose.fleet.yml and set the variables in .env.
+services:
+  fleet-server:
+    image: docker.elastic.co/elastic-agent/elastic-agent:9.6.0
+    container_name: vantage-fleet-server
+    restart: unless-stopped
+    user: root
+    environment:
+      STATE_PATH: /usr/share/elastic-agent/state
+      FLEET_SERVER_ENABLE: "1"
+      FLEET_SERVER_ELASTICSEARCH_HOST: https://elasticsearch:9200
+      FLEET_SERVER_ELASTICSEARCH_CA: /usr/share/elastic-agent/certs/ca.crt
+      ELASTICSEARCH_CA: /usr/share/elastic-agent/certs/ca.crt
+      FLEET_SERVER_SERVICE_TOKEN_PATH: /run/secrets/fleet_server_service_token
+      FLEET_SERVER_POLICY_ID: ${FLEET_SERVER_POLICY_ID:?Set in the protected fleet.env file}
+      FLEET_SERVER_HOST: 0.0.0.0
+      FLEET_SERVER_PORT: "8220"
+      FLEET_SERVER_CERT: /usr/share/elastic-agent/certs/fleet-server.crt
+      FLEET_SERVER_CERT_KEY: /usr/share/elastic-agent/certs/fleet-server.key
+      FLEET_URL: https://${VANTAGE_LAB_IP:?Set the lab address}:8220
+      FLEET_CA: /usr/share/elastic-agent/certs/ca.crt
+    volumes:
+      - ../../data/fleet-server:/usr/share/elastic-agent/state
+      - ../../config/certificates/runtime/ca.crt:/usr/share/elastic-agent/certs/ca.crt:ro
+      - ../../config/certificates/fleet-server-lab/fleet-server.crt:/usr/share/elastic-agent/certs/fleet-server.crt:ro
+      - ../../config/certificates/fleet-server-lab/fleet-server.key:/usr/share/elastic-agent/certs/fleet-server.key:ro
+    secrets:
+      - fleet_server_service_token
+    ports:
+      - "${VANTAGE_LAB_IP:?Set the lab address}:8220:8220"
+    mem_limit: 2g
+    cpus: 1.5
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - vantage
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+secrets:
+  fleet_server_service_token:
+    file: ${FLEET_SERVER_TOKEN_FILE:?Set an absolute token-file path in fleet.env}
+

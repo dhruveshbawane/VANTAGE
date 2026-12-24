@@ -1,0 +1,19 @@
+{
+  "rule_id": "7fb9bc1b-240f-4fc0-a669-151465c7d0fc",
+  "type": "query",
+  "name": "VANTAGE Linux SSH Authentication Failure",
+  "description": "Detects one failed SSH authentication event for analyst triage. A single event is not evidence of brute force.",
+  "enabled": false,
+  "index": ["logs-*"],
+  "language": "kuery",
+  "query": "process.name: \"sshd-session\" AND event.category: \"authentication\" AND message: \"Failed password\"",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 21,
+  "severity": "low",
+  "tags": ["VANTAGE", "attack.credential_access", "attack.t1110.001"],
+  "threat": [{"framework": "MITRE ATT&CK", "tactic": {"id": "TA0006", "name": "Credential Access", "reference": "https://attack.mitre.org/tactics/TA0006/"}, "technique": [{"id": "T1110", "name": "Brute Force", "reference": "https://attack.mitre.org/techniques/T1110/", "subtechnique": [{"id": "T1110.001", "name": "Password Guessing", "reference": "https://attack.mitre.org/techniques/T1110/001/"}]}]}],
+  "false_positives": ["Mistyped password"],
+  "references": [],
+  "actions": []
+}

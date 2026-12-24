@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sysmon rules of the lab workstations. Rebuilt from the rule list that the running Sysmon of Windows 11 printed on
+     24 December 2026 (sysmon64 -c), plus its web folder line. For Sysmon 15.x, schema 4.91. Contains no names or addresses.
+     An empty "exclude" list records everything of that type. -->
+<Sysmon schemaversion="4.91">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+    <ProcessCreate onmatch="exclude"></ProcessCreate>
+    <NetworkConnect onmatch="exclude"></NetworkConnect>
+    <CreateRemoteThread onmatch="exclude"></CreateRemoteThread>
+    <ProcessAccess onmatch="include">
+      <TargetImage condition="end with">\lsass.exe</TargetImage>
+    </ProcessAccess>
+    <FileCreate onmatch="include">
+      <TargetFilename condition="begin with">C:\Users\</TargetFilename>
+      <TargetFilename condition="begin with">C:\ProgramData\</TargetFilename>
+      <TargetFilename name="WebFolder" condition="begin with">C:\inetpub\</TargetFilename>
+    </FileCreate>
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+      <TargetObject condition="contains">\CurrentVersion\RunOnce</TargetObject>
+      <TargetObject condition="contains">\Services\</TargetObject>
+      <TargetObject condition="contains">\Winlogon\</TargetObject>
+      <TargetObject condition="contains">\Image File Execution Options\</TargetObject>
+    </RegistryEvent>
+    <DnsQuery onmatch="exclude"></DnsQuery>
+    <ProcessTampering onmatch="exclude"></ProcessTampering>
+  </EventFiltering>
+</Sysmon>

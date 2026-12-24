@@ -1,0 +1,57 @@
+{
+  "rule_id": "d6af7a61-0867-53c9-a1be-c368e14ab58a",
+  "type": "threshold",
+  "language": "kuery",
+  "name": "VANTAGE IDS Many Different Attack Signatures",
+  "description": "Traffic from one machine to another matched at least five different attack signatures in one rule run. Typical for a vulnerability scanner that does not give its name, or for somebody who tries many attacks.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "query": "data_stream.dataset: \"suricata.eve\" and not tags: \"authorised-scanner\" and suricata.eve.event_type: \"alert\" and not rule.name: *SCAN* and not rule.id: (\"1000001\" or \"1000002\" or \"1000003\" or \"1000004\" or \"1000005\" or \"1000010\" or \"1000011\" or \"1000012\" or \"1000013\" or \"1000020\" or \"1000021\" or \"1000030\")",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 73,
+  "severity": "high",
+  "tags": [
+    "VANTAGE",
+    "Network IDS",
+    "Network"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0043",
+        "name": "Reconnaissance",
+        "reference": "https://attack.mitre.org/tactics/TA0043/"
+      },
+      "technique": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "reference": "https://attack.mitre.org/techniques/T1595/"
+        }
+      ]
+    }
+  ],
+  "note": "1. List the signatures: many unrelated products point to a scanner.\n2. Is a scan planned?\n3. Look for successful logons, new processes or files on the target.",
+  "false_positives": [
+    "Planned scans that were not registered"
+  ],
+  "references": [],
+  "actions": [],
+  "threshold": {
+    "field": [
+      "source.ip",
+      "destination.ip"
+    ],
+    "value": 5,
+    "cardinality": [
+      {
+        "field": "rule.id",
+        "value": 5
+      }
+    ]
+  }
+}

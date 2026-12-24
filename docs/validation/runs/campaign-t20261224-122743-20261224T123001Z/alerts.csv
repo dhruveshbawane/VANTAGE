@@ -1,0 +1,4 @@
+time,source_event_time,rule,rule_id,severity,raised_by,scenario,class,host,source,destination
+2026-12-24T12:29:10.486Z,2026-12-24T12:28:13.495Z,VANTAGE Windows Service Installation,0d98e6e2-a226-4ae2-8fd9-76086f846214,medium,scheduled,S21,traced to its test,ENDPOINT-01,,
+2026-12-24T12:29:12.479Z,2026-12-24T12:27:51.224Z,VANTAGE Windows PowerShell Encoded Command Switch,1ed45b22-74a7-441e-8613-4de9009612dc,medium,scheduled,S20,traced to its test,ENDPOINT-01,,
+2026-12-24T12:29:13.859Z,2026-12-24T12:28:19.330Z,VANTAGE IDS Port Scan,9c18bd08-c39f-5749-9c74-21927551fb41,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.13

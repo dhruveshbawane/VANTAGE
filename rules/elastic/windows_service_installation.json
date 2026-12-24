@@ -1,0 +1,19 @@
+{
+  "rule_id": "0d98e6e2-a226-4ae2-8fd9-76086f846214",
+  "type": "query",
+  "name": "VANTAGE Windows Service Installation",
+  "description": "Detects Windows System event 7045 for analyst review. Validate authorized software and driver installation context.",
+  "enabled": false,
+  "index": ["logs-*"],
+  "language": "kuery",
+  "query": "event.code: \"7045\" and winlog.channel: \"System\"",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": ["VANTAGE", "attack.persistence", "attack.t1543.003"],
+  "threat": [{"framework": "MITRE ATT&CK", "tactic": {"id": "TA0003", "name": "Persistence", "reference": "https://attack.mitre.org/tactics/TA0003/"}, "technique": [{"id": "T1543", "name": "Create or Modify System Process", "reference": "https://attack.mitre.org/techniques/T1543/", "subtechnique": [{"id": "T1543.003", "name": "Windows Service", "reference": "https://attack.mitre.org/techniques/T1543/003/"}]}]}],
+  "false_positives": ["Approved driver or software installation"],
+  "references": [],
+  "actions": []
+}

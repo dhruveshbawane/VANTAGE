@@ -1,0 +1,7 @@
+{
+ "hostname": "VANTAGE-KALI-01",
+ "account": "lab-redteam",
+ "basis": "Kali reported its name, account, address, hardware address and the times of each test to the SIEM, in two sessions, each signed with its own one-time key for one question. The SIEM compared all of them with the expected values, and the hardware address also with the one it saw on the network. The name and the account shown here are aliases. Addresses are not published.",
+ "S11": ["2026-12-24T16:35:36Z", "2026-12-24T16:35:44Z"],
+ "S12": ["2026-12-24T17:18:09Z", "2026-12-24T17:18:14Z"]
+}

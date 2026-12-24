@@ -1,0 +1,5 @@
+step,status,attempts,start,end,events_in_elastic
+Scenario S25: One connection to each of four machines,done,1,2026-12-24T11:09:46Z,2026-12-24T11:10:11Z,events for ids_host_sweep: 4
+Scenario S26: SMB greeting that offers only version 1,done,1,2026-12-24T11:10:11Z,2026-12-24T11:10:31Z,events for ids_smb_probe: 1
+Scenario S27: Harmless text known to public signatures,done,1,2026-12-24T11:10:31Z,2026-12-24T11:10:42Z,events for ids_attack_signature: 6; events for ids_many_signatures: 6
+Scenario S28: Slow port scan by an authorised scanner,done,1,2026-12-24T11:10:42Z,2026-12-24T11:16:43Z,events for ids_authorised_scan: 0

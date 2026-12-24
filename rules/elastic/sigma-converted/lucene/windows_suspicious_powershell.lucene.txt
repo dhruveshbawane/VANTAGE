@@ -1,0 +1,1 @@
+(process.executable:(*\\powershell.exe OR *\\pwsh.exe)) AND (process.command_line:(*\ \-enc\ * OR *\ \-EncodedCommand\ * OR *\ \-e\ *))

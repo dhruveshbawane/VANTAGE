@@ -1,0 +1,11 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S01,VANTAGE Windows Failed Logon Event,18ef19446797,2026-12-24T07:44:00.717Z,low,traced,1,2026-12-24T07:43:54.301Z,AaKnAWCUer-M
+S01,VANTAGE Windows Failed Logon Event,ce1c1d58496a,2026-12-24T07:44:00.722Z,low,traced,1,2026-12-24T07:43:55.065Z,AaKnAWCUer-M
+S01,VANTAGE Windows Failed Logon Event,42120017dff7,2026-12-24T07:48:55.470Z,low,traced,1,2026-12-24T07:43:56.808Z,AaKnAWCUer-M
+S01,VANTAGE Windows Failed Logon Event,5f88b8784357,2026-12-24T07:48:55.471Z,low,traced,1,2026-12-24T07:43:58.537Z,AaKnAWCUer-M
+S01,VANTAGE Windows Failed Logon Event,24e86b2ebe36,2026-12-24T07:48:55.472Z,low,traced,1,2026-12-24T07:44:00.268Z,AaKnAWCUer-M
+S01,VANTAGE Windows Failed Logon Event,62651332dc7b,2026-12-24T07:48:55.473Z,low,traced,1,2026-12-24T07:44:02.011Z,AaKnAWCUer-M
+S01,VANTAGE Windows Failed Logon Event,1643d6657f39,2026-12-24T07:48:55.474Z,low,traced,1,2026-12-24T07:44:03.738Z,AaKnAWCUer-M
+S04,VANTAGE Windows Account Created,1bf7d91a8ef1,2026-12-24T07:48:46.446Z,medium,traced,1,2026-12-24T07:43:54.194Z,AaKnAWCUer-M
+S04,VANTAGE Windows Security Group Membership Changed,749c73375faa,2026-12-24T07:48:46.434Z,high,traced,1,2026-12-24T07:43:54.310Z,AaKnAWCUer-M
+S05,VANTAGE Multiple Destination Port Connections,b66a867c8951,2026-12-24T07:49:07.470Z,medium,traced,12,2026-12-24T07:44:04.893Z,AaKnAWCUer-M AaKnAWCUer-M AaKnAWCUer-M AaKnAWCUer-M AaKnAWCUer-M AaKnAWCUer-M AaKnAWCUer-M AaKnAWCUer-M AaKnAWCUer-M AaKnAWCUer-M AaKnAWCUer-M AaKnAWCUer-M

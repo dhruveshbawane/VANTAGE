@@ -1,0 +1,3 @@
+VANTAGE-SIMULATED-PAYLOAD
+TRAINING-ONLY-NO-ACTION
+Harmless text fixture. Not executable and contains no malware.

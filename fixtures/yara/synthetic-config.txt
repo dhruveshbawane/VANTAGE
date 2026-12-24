@@ -1,0 +1,2 @@
+# Harmless synthetic configuration fixture; no credentials or live settings.
+VANTAGE_DEMO_CANARY=TRAINING_ONLY

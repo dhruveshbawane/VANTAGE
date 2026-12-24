@@ -1,0 +1,24 @@
+title: VANTAGE Windows Security Group Membership Changed
+id: 5c6aeebf-469f-4f99-9a78-02b1f3303548
+status: test
+description: Detects additions to high impact local or domain groups; review the target group and actor.
+references:
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4732
+author: VANTAGE Detection Engineering
+date: 2026/12/13
+tags:
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4728
+      - 4732
+      - 4756
+  condition: selection
+falsepositives:
+  - Approved group membership administration
+level: high

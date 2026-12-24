@@ -1,0 +1,7 @@
+# Same line endings on every system: Bash scripts and checksums break with Windows line endings.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

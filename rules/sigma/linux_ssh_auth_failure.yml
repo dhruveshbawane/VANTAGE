@@ -1,0 +1,23 @@
+title: VANTAGE Linux SSH Authentication Failure
+id: 7fb9bc1b-240f-4fc0-a669-151465c7d0fc
+status: test
+description: Detects an SSH authentication failure for analyst triage; a single event is not evidence of brute force.
+author: VANTAGE Detection Engineering
+date: 2026/12/11
+modified: 2026/12/23
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    process.name|startswith: sshd
+    message|contains|all:
+      - Failed
+      - password
+  condition: selection
+falsepositives:
+  - Mistyped password
+level: low

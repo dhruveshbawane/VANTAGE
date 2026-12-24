@@ -1,0 +1,20 @@
+{
+  "rule_id": "5c6aeebf-469f-4f99-9a78-02b1f3303548",
+  "name": "VANTAGE Windows Security Group Membership Changed",
+  "description": "Detects additions to any local or domain security group, privileged or not. Leaves out the default group with RID 513 (None or Domain Users), which Windows gives to every new account. Review the group, member, actor and approved change record.",
+  "type": "query",
+  "language": "kuery",
+  "query": "event.code: (\"4728\" or \"4732\" or \"4756\") and winlog.channel: \"Security\" and not group.id: *-513",
+  "index": ["logs-*"],
+  "enabled": false,
+  "risk_score": 73,
+  "severity": "high",
+  "from": "now-6m",
+  "interval": "5m",
+  "max_signals": 100,
+  "author": ["VANTAGE Detection Engineering"],
+  "false_positives": ["Approved group membership administration"],
+  "tags": ["VANTAGE", "Sigma-derived", "attack.persistence", "attack.t1098"],
+  "threat": [{"framework": "MITRE ATT&CK", "tactic": {"id": "TA0003", "name": "Persistence", "reference": "https://attack.mitre.org/tactics/TA0003/"}, "technique": [{"id": "T1098", "name": "Account Manipulation", "reference": "https://attack.mitre.org/techniques/T1098/"}]}],
+  "references": ["https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4732"]
+}

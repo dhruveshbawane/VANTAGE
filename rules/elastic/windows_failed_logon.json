@@ -1,0 +1,19 @@
+{
+  "rule_id": "2ac1fe2f-4b5c-4621-bda3-56e90ad6c271",
+  "type": "query",
+  "name": "VANTAGE Windows Failed Logon Event",
+  "description": "Detects one Windows failed logon for triage: 4625 on the machine where it happened, or 4771 (Kerberos) and 4776 (NTLM) for other machines on a domain controller. A failure on the domain controller itself (alias AD-SERVER-01) counts once, as 4625. A single failure is not evidence of brute force.",
+  "enabled": false,
+  "index": ["logs-*"],
+  "language": "kuery",
+  "query": "winlog.channel: \"Security\" and (event.code: \"4625\" or (event.code: \"4771\" and not source.ip: (\"127.0.0.1\" or \"::1\")) or (event.code: \"4776\" and not winlog.event_data.Status: \"0x0\" and not winlog.event_data.Workstation: \"AD-SERVER-01\"))",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 21,
+  "severity": "low",
+  "tags": ["VANTAGE", "attack.credential_access", "attack.t1110"],
+  "threat": [{"framework": "MITRE ATT&CK", "tactic": {"id": "TA0006", "name": "Credential Access", "reference": "https://attack.mitre.org/tactics/TA0006/"}, "technique": [{"id": "T1110", "name": "Brute Force", "reference": "https://attack.mitre.org/techniques/T1110/"}]}],
+  "false_positives": ["User typo", "Stale service credentials"],
+  "references": [],
+  "actions": []
+}

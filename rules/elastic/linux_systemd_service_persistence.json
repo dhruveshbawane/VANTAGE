@@ -1,0 +1,54 @@
+{
+  "rule_id": "0eaeb9db-bd2c-5c03-b548-9bcb9b2370ac",
+  "type": "query",
+  "name": "VANTAGE Linux Systemd Service Created or Changed",
+  "description": "Detects a new or changed service, timer or drop-in file in the systemd folder of the administrator. Attackers with root rights use such files to start a program again after every restart. Installing software does the same, so an alert needs a look at the file.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "language": "kuery",
+  "query": "event.dataset: \"fim.event\" AND file.type: \"file\" AND event.action: (\"created\" OR \"updated\") AND file.path: (/etc/systemd/system/*.service OR /etc/systemd/system/*.timer OR /etc/systemd/system/*.d/*.conf)",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": [
+    "VANTAGE",
+    "attack.persistence",
+    "attack.t1543.002"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0003",
+        "name": "Persistence",
+        "reference": "https://attack.mitre.org/tactics/TA0003/"
+      },
+      "technique": [
+        {
+          "id": "T1543",
+          "name": "Create or Modify System Process",
+          "reference": "https://attack.mitre.org/techniques/T1543/",
+          "subtechnique": [
+            {
+              "id": "T1543.002",
+              "name": "Systemd Service",
+              "reference": "https://attack.mitre.org/techniques/T1543/002/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "1. Read the file: which program does ExecStart start, and as which user?\n2. Was software installed or a change planned at that time? Compare with the package log and the sudo entries of the host.\n3. Check in the system log whether the service was started.",
+  "false_positives": [
+    "Software installation and updates, for example of snap packages or the Elastic Agent",
+    "Planned changes by an administrator, also with systemctl edit"
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1543/002/"
+  ],
+  "actions": []
+}

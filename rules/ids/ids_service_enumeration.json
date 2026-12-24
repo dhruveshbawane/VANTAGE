@@ -1,0 +1,53 @@
+{
+  "rule_id": "96df8458-572f-5839-9b0b-9cf7a5fbe95a",
+  "type": "threshold",
+  "language": "kuery",
+  "name": "VANTAGE IDS Service and Port Enumeration",
+  "description": "A scanner signature matched, for example service detection or scripts of Nmap, or a search for database, remote desktop or RPC services. Named vulnerability scanners have their own rule. The repeated SSH connections of the SIEM, which manages the lab machines, are left out; every other signature still counts for it.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "query": "data_stream.dataset: \"suricata.eve\" and not tags: \"authorised-scanner\" and suricata.eve.event_type: \"alert\" and rule.name: *SCAN* and not rule.name: (*Nessus* or *nessus* or *OpenVAS* or *Nikto* or *Acunetix* or *Vulnerability*) and not (source.ip: \"192.0.2.10\" and destination.port: 22 and rule.name: *Potential*SSH*Scan*)",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": [
+    "VANTAGE",
+    "Network IDS",
+    "Network"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0007",
+        "name": "Discovery",
+        "reference": "https://attack.mitre.org/tactics/TA0007/"
+      },
+      "technique": [
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "reference": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ]
+    }
+  ],
+  "note": "1. Read the signature names and ports in the events of this source and target.\n2. Which services answered?\n3. Is there a port scan alert just before?",
+  "false_positives": [
+    "Planned scans",
+    "Signatures that match normal use of a database or remote desktop"
+  ],
+  "references": [],
+  "actions": [],
+  "threshold": {
+    "field": [
+      "source.ip",
+      "destination.ip"
+    ],
+    "value": 1,
+    "cardinality": []
+  }
+}

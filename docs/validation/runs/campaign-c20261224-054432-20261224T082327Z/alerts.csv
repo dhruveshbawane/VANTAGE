@@ -1,0 +1,133 @@
+time,source_event_time,rule,rule_id,severity,raised_by,scenario,class,host,source,destination
+2026-12-24T05:48:51.051Z,2026-12-24T05:48:13.731Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T05:48:51.052Z,2026-12-24T05:46:38.537Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T05:48:51.052Z,2026-12-24T05:46:08.322Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,S24,traced to its test,,192.0.2.10,192.0.2.14
+2026-12-24T05:48:51.059Z,2026-12-24T05:45:18.697Z,VANTAGE Linux SSH Authentication Failure,7fb9bc1b-240f-4fc0-a669-151465c7d0fc,low,scheduled,S22,traced to its test,ENDPOINT-03,192.0.2.10,
+2026-12-24T05:48:51.060Z,2026-12-24T05:45:26.686Z,VANTAGE Linux SSH Authentication Failure,7fb9bc1b-240f-4fc0-a669-151465c7d0fc,low,scheduled,S22,traced to its test,ENDPOINT-03,192.0.2.10,
+2026-12-24T05:48:54.048Z,2026-12-24T05:46:11.092Z,VANTAGE IDS Connections to Many Ports,0eb90316-a918-50fb-8670-4b3ea1460204,medium,scheduled,S24,traced to its test,,192.0.2.10,192.0.2.14
+2026-12-24T05:48:57.056Z,2026-12-24T05:45:56.307Z,VANTAGE IDS Port Scan,9c18bd08-c39f-5749-9c74-21927551fb41,medium,scheduled,S24,traced to its test,,192.0.2.10,192.0.2.14
+2026-12-24T05:53:50.395Z,2026-12-24T05:53:33.986Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T05:53:50.396Z,2026-12-24T05:53:38.973Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T05:58:50.394Z,2026-12-24T05:58:04.258Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T05:58:50.398Z,2026-12-24T05:58:09.270Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T06:03:50.419Z,2026-12-24T06:03:29.698Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T06:03:50.420Z,2026-12-24T06:03:39.634Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T06:08:50.474Z,2026-12-24T06:07:59.970Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T06:08:50.475Z,2026-12-24T06:08:09.946Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T06:13:51.546Z,2026-12-24T06:12:17.890Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T06:13:51.548Z,2026-12-24T06:13:06.042Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T06:13:57.702Z,2026-12-24T06:13:38.727Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,192.0.2.11,192.0.2.12
+2026-12-24T06:13:57.703Z,2026-12-24T06:12:37.931Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,withheld,192.0.2.12
+2026-12-24T06:13:57.704Z,2026-12-24T06:12:37.931Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,withheld,withheld
+2026-12-24T06:18:31.761Z,2026-12-24T06:14:54.000Z,VANTAGE Log4Shell-Style or OGNL Expression in a Web Request,4c94e128-6c31-5ab9-85cd-df85e3aa0900,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T06:18:34.689Z,2026-12-24T06:14:54.000Z,VANTAGE SQL Injection Pattern in a Web Request,dc839b8d-16f7-5bac-910c-d94f0384a2e9,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T06:18:34.692Z,2026-12-24T06:14:54.000Z,VANTAGE Path Traversal in a Web Request,99cf3ec1-1f48-5236-8c19-0178b9f0aa3f,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T06:18:35.002Z,2026-12-24T06:18:34.995Z,VANTAGE System Discovery From a Web Server Shell,c8afe477-9063-554b-8019-4982226f19fe,high,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T06:18:43.750Z,2026-12-24T06:14:54.585Z,VANTAGE Web Server Process Started a Shell,cce89230-da15-5878-a2d3-32393aa72186,high,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T06:18:43.804Z,2026-12-24T06:14:54.000Z,VANTAGE Web Server Scan With Many Failed Requests,0f7a8b06-9cb1-5437-aa39-a5bd05c2da8d,medium,scheduled,S10,traced to its test,,192.0.2.10,
+2026-12-24T06:18:46.708Z,2026-12-24T06:13:46.408Z,VANTAGE Windows Account Created,61e283e1-9536-4a9b-bbe1-f9f7044ee15d,medium,scheduled,,unexpected,AD-SERVER-01,,
+2026-12-24T06:18:49.717Z,2026-12-24T06:14:55.811Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T06:18:49.717Z,2026-12-24T06:14:55.816Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T06:18:49.718Z,2026-12-24T06:14:55.814Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T06:18:49.783Z,2026-12-24T06:14:54.000Z,VANTAGE IIS Request With NemesIIS Traits (CVE-2026-142748),953af600-f2c5-5614-9397-94268d320f8b,high,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T06:18:52.746Z,2026-12-24T06:16:54.178Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T06:18:52.746Z,2026-12-24T06:14:55.899Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T06:18:52.747Z,2026-12-24T06:16:51.125Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,203.0.113.254
+2026-12-24T06:18:55.801Z,2026-12-24T06:14:29.520Z,VANTAGE ASP.NET Runtime Compiled VB.NET Code,fca826de-ba6c-571c-b2aa-9c4ea355c93d,low,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T06:18:56.147Z,2026-12-24T06:14:55.890Z,VANTAGE IDS Vulnerability Scanner Identified,7d8b0fe5-2c42-570b-9664-e61aa67279d2,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T06:18:56.148Z,2026-12-24T06:14:55.890Z,VANTAGE IDS Vulnerability Scanner Identified,7d8b0fe5-2c42-570b-9664-e61aa67279d2,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T06:18:56.227Z,2026-12-24T06:18:56.155Z,VANTAGE IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits),9e5f27d8-d102-5dd9-920c-2fb901ad9d23,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T06:19:01.709Z,2026-12-24T06:14:00.194Z,VANTAGE Windows Service Installation,0d98e6e2-a226-4ae2-8fd9-76086f846214,medium,scheduled,,unexpected,AD-SERVER-01,,
+2026-12-24T06:19:01.728Z,2026-12-24T06:18:30.574Z,VANTAGE IDS One Source Probes Several Hosts,a8716aaa-7c85-59f7-8a15-196caec92695,medium,scheduled,,unexpected,,192.0.2.10,
+2026-12-24T06:38:50.777Z,2026-12-24T06:38:34.160Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T06:38:56.275Z,2026-12-24T06:38:17.337Z,VANTAGE Windows PowerShell Encoded Command Switch,1ed45b22-74a7-441e-8613-4de9009612dc,medium,scheduled,S20,traced to its test,ENDPOINT-02,,
+2026-12-24T06:38:56.299Z,2026-12-24T06:36:57.162Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,192.0.2.11,192.0.2.12
+2026-12-24T06:38:56.300Z,2026-12-24T06:37:07.189Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,withheld,192.0.2.12
+2026-12-24T06:38:56.300Z,2026-12-24T06:37:07.189Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,withheld,withheld
+2026-12-24T06:43:50.375Z,2026-12-24T06:41:29.826Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T06:43:50.377Z,2026-12-24T06:38:51.532Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T06:43:59.352Z,2026-12-24T06:39:04.560Z,VANTAGE Windows Service Installation,0d98e6e2-a226-4ae2-8fd9-76086f846214,medium,scheduled,S21,traced to its test,ENDPOINT-02,,
+2026-12-24T06:58:50.914Z,2026-12-24T06:54:55.650Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T06:58:50.916Z,2026-12-24T06:55:23.131Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.14
+2026-12-24T07:03:35.544Z,2026-12-24T07:03:35.537Z,VANTAGE System Discovery From a Web Server Shell,c8afe477-9063-554b-8019-4982226f19fe,high,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:03:41.455Z,2026-12-24T07:03:01.755Z,VANTAGE Web Server Process Started a Shell,cce89230-da15-5878-a2d3-32393aa72186,high,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:03:48.061Z,2026-12-24T07:03:01.871Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:48.063Z,2026-12-24T07:03:01.867Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:48.064Z,2026-12-24T07:03:01.869Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:50.484Z,2026-12-24T06:59:31.747Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T07:03:50.485Z,2026-12-24T07:03:01.950Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:53.540Z,2026-12-24T07:03:01.942Z,VANTAGE IDS Vulnerability Scanner Identified,7d8b0fe5-2c42-570b-9664-e61aa67279d2,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:53.542Z,2026-12-24T07:03:01.942Z,VANTAGE IDS Vulnerability Scanner Identified,7d8b0fe5-2c42-570b-9664-e61aa67279d2,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:53.545Z,2026-12-24T07:02:36.790Z,VANTAGE ASP.NET Runtime Compiled VB.NET Code,fca826de-ba6c-571c-b2aa-9c4ea355c93d,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:03:53.564Z,2026-12-24T07:03:01.910Z,VANTAGE IIS Cookieless Path With Traversal (CVE-2026-105519 Traits),c33d93cd-6583-571e-ad32-326f0b664a8f,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:56.468Z,2026-12-24T07:03:56.465Z,VANTAGE ASP.NET Compile Followed by Unusual Child Process,987eae90-45dd-578f-b9ac-a628c189c23d,high,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:04:02.395Z,2026-12-24T07:03:41.945Z,VANTAGE IDS One Source Probes Several Hosts,a8716aaa-7c85-59f7-8a15-196caec92695,medium,scheduled,,unexpected,,192.0.2.10,
+2026-12-24T07:08:30.507Z,2026-12-24T07:03:01.000Z,VANTAGE Log4Shell-Style or OGNL Expression in a Web Request,4c94e128-6c31-5ab9-85cd-df85e3aa0900,medium,scheduled,,unexpected,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T07:08:36.447Z,2026-12-24T07:03:01.000Z,VANTAGE Path Traversal in a Web Request,99cf3ec1-1f48-5236-8c19-0178b9f0aa3f,medium,scheduled,,unexpected,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T07:08:36.469Z,2026-12-24T07:03:01.000Z,VANTAGE SQL Injection Pattern in a Web Request,dc839b8d-16f7-5bac-910c-d94f0384a2e9,medium,scheduled,,unexpected,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T07:08:42.572Z,2026-12-24T07:03:01.000Z,VANTAGE Web Server Scan With Many Failed Requests,0f7a8b06-9cb1-5437-aa39-a5bd05c2da8d,medium,scheduled,,unexpected,,192.0.2.10,
+2026-12-24T07:08:48.489Z,2026-12-24T07:03:01.000Z,VANTAGE IIS Request With NemesIIS Traits (CVE-2026-142748),953af600-f2c5-5614-9397-94268d320f8b,high,scheduled,,unexpected,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T07:08:51.568Z,2026-12-24T07:08:29.595Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:08:53.647Z,2026-12-24T07:08:53.643Z,VANTAGE IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits),9e5f27d8-d102-5dd9-920c-2fb901ad9d23,medium,scheduled,,unexpected,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T07:13:55.639Z,2026-12-24T07:11:19.787Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:13:56.648Z,2026-12-24T07:11:11.179Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,192.0.2.11,192.0.2.12
+2026-12-24T07:13:56.649Z,2026-12-24T07:10:21.402Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,withheld,192.0.2.12
+2026-12-24T07:13:56.649Z,2026-12-24T07:10:21.402Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,withheld,withheld
+2026-12-24T07:23:57.701Z,2026-12-24T07:23:22.402Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T07:23:57.702Z,2026-12-24T07:23:39.815Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:28:58.090Z,2026-12-24T07:28:27.682Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T07:33:58.122Z,2026-12-24T07:33:15.810Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.11
+2026-12-24T07:33:58.125Z,2026-12-24T07:31:35.778Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.13
+2026-12-24T07:34:04.099Z,2026-12-24T07:33:18.742Z,VANTAGE IDS One Source Probes Several Hosts,a8716aaa-7c85-59f7-8a15-196caec92695,medium,scheduled,,unexpected,,192.0.2.10,
+2026-12-24T07:38:58.171Z,2026-12-24T07:35:43.718Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.14
+2026-12-24T07:39:04.161Z,2026-12-24T07:35:31.703Z,VANTAGE IDS Port Scan,9c18bd08-c39f-5749-9c74-21927551fb41,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.14
+2026-12-24T07:39:04.175Z,2026-12-24T07:35:52.582Z,VANTAGE IDS Connections to Many Ports,0eb90316-a918-50fb-8670-4b3ea1460204,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.14
+2026-12-24T07:43:47.381Z,2026-12-24T07:40:33.563Z,VANTAGE Windows Security Group Membership Changed,5c6aeebf-469f-4f99-9a78-02b1f3303548,high,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:43:47.427Z,2026-12-24T07:40:33.324Z,VANTAGE Windows Account Created,61e283e1-9536-4a9b-bbe1-f9f7044ee15d,medium,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:44:00.658Z,2026-12-24T07:40:33.553Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:44:00.691Z,2026-12-24T07:40:34.474Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:44:00.706Z,2026-12-24T07:40:36.202Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:44:00.708Z,2026-12-24T07:40:37.948Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:44:00.709Z,2026-12-24T07:40:39.682Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:44:00.710Z,2026-12-24T07:40:41.419Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:44:00.712Z,2026-12-24T07:40:43.153Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:44:00.717Z,2026-12-24T07:43:54.301Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:44:00.722Z,2026-12-24T07:43:55.065Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:44:06.990Z,2026-12-24T07:40:44.463Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,192.0.2.12,192.0.2.14
+2026-12-24T07:44:14.727Z,2026-12-24T07:44:00.435Z,VANTAGE IDS One Source Probes Several Hosts,a8716aaa-7c85-59f7-8a15-196caec92695,medium,scheduled,,unexpected,,192.0.2.10,
+2026-12-24T07:48:46.434Z,2026-12-24T07:43:54.310Z,VANTAGE Windows Security Group Membership Changed,5c6aeebf-469f-4f99-9a78-02b1f3303548,high,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:48:46.446Z,2026-12-24T07:43:54.194Z,VANTAGE Windows Account Created,61e283e1-9536-4a9b-bbe1-f9f7044ee15d,medium,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:48:55.470Z,2026-12-24T07:43:56.808Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:48:55.471Z,2026-12-24T07:43:58.537Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:48:55.472Z,2026-12-24T07:44:00.268Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:48:55.473Z,2026-12-24T07:44:02.011Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:48:55.474Z,2026-12-24T07:44:03.738Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,,unexpected,ENDPOINT-02,,
+2026-12-24T07:49:07.470Z,2026-12-24T07:44:04.917Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,192.0.2.12,192.0.2.14
+2026-12-24T07:54:10.473Z,2026-12-24T07:52:30.442Z,VANTAGE IDS One Source Probes Several Hosts,a8716aaa-7c85-59f7-8a15-196caec92695,medium,scheduled,,unexpected,,192.0.2.10,
+2026-12-24T07:59:10.460Z,2026-12-24T07:59:03.551Z,VANTAGE Windows Service Installation,0d98e6e2-a226-4ae2-8fd9-76086f846214,medium,scheduled,,unexpected,AD-SERVER-01,,
+2026-12-24T07:59:10.461Z,2026-12-24T07:59:03.566Z,VANTAGE Windows Service Installation,0d98e6e2-a226-4ae2-8fd9-76086f846214,medium,scheduled,,unexpected,AD-SERVER-01,,
+2026-12-24T08:03:46.504Z,2026-12-24T07:58:51.369Z,VANTAGE Windows Account Created,61e283e1-9536-4a9b-bbe1-f9f7044ee15d,medium,scheduled,,unexpected,AD-SERVER-01,,
+2026-12-24T08:04:10.552Z,2026-12-24T08:01:51.265Z,VANTAGE IDS One Source Probes Several Hosts,a8716aaa-7c85-59f7-8a15-196caec92695,medium,scheduled,,unexpected,,192.0.2.10,
+2026-12-24T08:08:31.540Z,2026-12-24T08:06:55.205Z,VANTAGE Suspicious Scheduled Task Created,115766ff-1c48-5ac5-9a4d-bb8cbfca5a85,medium,scheduled,S07,traced to its test,ENDPOINT-02,,
+2026-12-24T08:08:46.563Z,2026-12-24T08:06:08.666Z,VANTAGE Windows Account Created,61e283e1-9536-4a9b-bbe1-f9f7044ee15d,medium,scheduled,S03,traced to its test,AD-SERVER-01,,
+2026-12-24T08:08:46.565Z,2026-12-24T08:06:27.437Z,VANTAGE Windows Account Created,61e283e1-9536-4a9b-bbe1-f9f7044ee15d,medium,scheduled,S04,traced to its test,ENDPOINT-02,,
+2026-12-24T08:08:46.572Z,2026-12-24T08:06:08.768Z,VANTAGE Windows Security Group Membership Changed,5c6aeebf-469f-4f99-9a78-02b1f3303548,high,scheduled,S03,traced to its test,AD-SERVER-01,,
+2026-12-24T08:08:46.573Z,2026-12-24T08:06:27.602Z,VANTAGE Windows Security Group Membership Changed,5c6aeebf-469f-4f99-9a78-02b1f3303548,high,scheduled,S04,traced to its test,ENDPOINT-02,,
+2026-12-24T08:08:55.664Z,2026-12-24T08:06:56.369Z,VANTAGE SMB Connections to Several Hosts,0de1d901-d288-58ae-98bc-37786537e9a4,medium,scheduled,S06,traced to its test,ENDPOINT-02,,
+2026-12-24T08:08:55.672Z,2026-12-24T08:06:27.593Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T08:08:55.674Z,2026-12-24T08:06:27.679Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T08:08:55.674Z,2026-12-24T08:06:27.666Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S02,traced to its test,AD-SERVER-01,192.0.2.12,
+2026-12-24T08:08:55.675Z,2026-12-24T08:06:28.702Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S02,traced to its test,AD-SERVER-01,192.0.2.12,
+2026-12-24T08:08:55.676Z,2026-12-24T08:06:28.707Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T08:08:55.677Z,2026-12-24T08:06:29.730Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S02,traced to its test,AD-SERVER-01,192.0.2.12,
+2026-12-24T08:08:55.679Z,2026-12-24T08:06:29.736Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T08:08:55.679Z,2026-12-24T08:06:30.761Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S02,traced to its test,AD-SERVER-01,192.0.2.12,
+2026-12-24T08:08:55.680Z,2026-12-24T08:06:30.767Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T08:08:55.681Z,2026-12-24T08:06:31.789Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S02,traced to its test,AD-SERVER-01,192.0.2.12,
+2026-12-24T08:08:55.682Z,2026-12-24T08:06:31.794Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T08:08:55.683Z,2026-12-24T08:06:32.831Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S02,traced to its test,AD-SERVER-01,192.0.2.12,
+2026-12-24T08:08:55.684Z,2026-12-24T08:06:32.836Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S01,traced to its test,ENDPOINT-02,,
+2026-12-24T08:09:07.631Z,2026-12-24T08:06:34.097Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,S05,traced to its test,,192.0.2.12,192.0.2.14
+2026-12-24T08:09:07.632Z,2026-12-24T08:06:32.831Z,VANTAGE Windows Failed Logons by Source,54eaf3b1-0d35-4d28-a41c-6bf6cd1a8a70,medium,scheduled,S02,traced to its test,,192.0.2.12,
+2026-12-24T08:09:10.572Z,2026-12-24T08:06:55.431Z,VANTAGE Defender Exclusion Added,c5faaa12-84e1-5a21-af88-79fb0a12e60e,medium,scheduled,S08,traced to its test,ENDPOINT-02,,
+2026-12-24T08:09:10.585Z,2026-12-24T08:08:10.112Z,VANTAGE IDS One Source Probes Several Hosts,a8716aaa-7c85-59f7-8a15-196caec92695,medium,scheduled,,unexpected,,192.0.2.10,

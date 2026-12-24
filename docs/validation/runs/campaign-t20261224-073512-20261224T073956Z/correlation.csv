@@ -1,0 +1,4 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S24,VANTAGE IDS Port Scan,584007d55ead,2026-12-24T07:39:04.161Z,medium,traced,1,2026-12-24T07:35:31.703Z,AaKm-mCUer-M
+S24,VANTAGE IDS Connections to Many Ports,274835441d8a,2026-12-24T07:39:04.175Z,medium,traced,32,2026-12-24T07:35:13.592Z,AaKm-WCUer-M AaKm-WCUer-M AaKm-WCUer-M AaKm-WCUer-M AaKm-WCUer-M AaKm-WCUer-M AaKm-WCUer-M AaKm-WCUer-M AaKm-WCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M AaKm-mCUer-M
+S24,VANTAGE IDS Service and Port Enumeration,6728e452aeea,2026-12-24T07:38:58.171Z,medium,traced,2,2026-12-24T07:35:42.716Z,AaKm-mCUer-M AaKm-mCUer-M

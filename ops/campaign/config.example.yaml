@@ -1,0 +1,19 @@
+# Copy to secrets/campaign.yaml (private, not in Git) and enter the lab addresses. The addresses here are examples.
+siem: {address: 192.0.2.10, interface: eth0, network: 192.0.2.0/24}
+# Machines that the network IDS knows. Kali is left out on purpose: an unlisted machine must be reported.
+known_hosts: [192.0.2.1, 192.0.2.10, 192.0.2.11, 192.0.2.12, 192.0.2.13, 192.0.2.14]
+machines:   # alias: the name in Elastic after the anonymisation; policy: Fleet agent policy of the machine
+  dc:     {address: 192.0.2.11, alias: AD-SERVER-01, policy: VANTAGE Domain Controller}
+  win11:  {address: 192.0.2.12, alias: ENDPOINT-02, policy: VANTAGE Windows Endpoints}
+  linux:  {address: 192.0.2.14, alias: ENDPOINT-03, policy: VANTAGE Linux Endpoints}
+  win10:  {address: 192.0.2.13, alias: ENDPOINT-01, policy: VANTAGE Windows 10 Endpoint, target_only: true}
+  kali:   {address: "", alias: 203.0.113.254}     # empty: not configured; set with "campaign.py prepare --kali ADDRESS"
+share: {name: SHARED-FOLDER, folder: SUBFOLDER}     # optional VMware shared folder for "campaign.py prepare --share"
+timing:     # seconds
+  poll: 5              # question to a running test
+  telemetry: 240       # longest wait for the events of a step
+  web_window: 1200     # the test site stays up this long after the requests
+  scan_gap: 600        # between the unauthorised and the authorised scan
+  settle: 900          # last test to validation: rule interval, look-back and late events
+  machine_wait: 3600   # longest wait for a machine that is not ready
+  machine_poll: 150    # pause between two questions to a missing machine; more often looks like an SSH scan

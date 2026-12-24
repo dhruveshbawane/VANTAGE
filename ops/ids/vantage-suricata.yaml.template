@@ -1,0 +1,141 @@
+%YAML 1.1
+---
+# VANTAGE network IDS. install-suricata.sh fills in the @VALUES@. Detection only: Suricata never blocks anything.
+vars:
+  address-groups:
+    HOME_NET: "[@HOME_NET@]"
+    KNOWN_HOSTS: "[@KNOWN_HOSTS@]"
+    # Attacks inside the lab come from the same network, so every address counts as outside.
+    EXTERNAL_NET: "any"
+    HTTP_SERVERS: "$HOME_NET"
+    SMTP_SERVERS: "$HOME_NET"
+    SQL_SERVERS: "$HOME_NET"
+    DNS_SERVERS: "$HOME_NET"
+    TELNET_SERVERS: "$HOME_NET"
+    AIM_SERVERS: "$EXTERNAL_NET"
+    DC_SERVERS: "$HOME_NET"
+    DNP3_SERVER: "$HOME_NET"
+    DNP3_CLIENT: "$HOME_NET"
+    MODBUS_CLIENT: "$HOME_NET"
+    MODBUS_SERVER: "$HOME_NET"
+    ENIP_CLIENT: "$HOME_NET"
+    ENIP_SERVER: "$HOME_NET"
+  port-groups:
+    HTTP_PORTS: "[80,8080]"
+    SHELLCODE_PORTS: "!80"
+    ORACLE_PORTS: "1521"
+    SSH_PORTS: "22"
+    DNP3_PORTS: "20000"
+    MODBUS_PORTS: "502"
+    FILE_DATA_PORTS: "[$HTTP_PORTS,110,143]"
+    FTP_PORTS: "21"
+    GENEVE_PORTS: "6081"
+    VXLAN_PORTS: "4789"
+    TEREDO_PORTS: "3544"
+    SIP_PORTS: "[5060,5061]"
+
+default-log-dir: @LOG_DIR@
+stats:
+  enabled: yes
+  interval: 60
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: yes
+outputs:
+  # Only what the rules need. No packet contents, no user names, no DNS queries.
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      community-id: false
+      types:
+        - alert:
+            payload: no
+            packet: no
+            http-body: no
+            metadata:
+              app-layer: false
+              flow: true
+              rule:
+                metadata: true
+                raw: false
+        - http:
+            extended: yes   # method and status
+        - flow
+  - stats:
+      enabled: yes
+      filename: stats.log
+      append: no
+      totals: yes
+      threads: no
+
+af-packet:
+  - interface: @INTERFACE@
+    threads: 1
+    cluster-id: 99
+    cluster-type: cluster_flow
+    defrag: yes
+    disable-promisc: no
+    checksum-checks: no
+
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+    tls:
+      enabled: yes
+    ssh:
+      enabled: yes
+    smb:
+      enabled: yes
+      detection-ports:
+        dp: 139, 445
+    dns:
+      tcp:
+        enabled: yes
+        detection-ports:
+          dp: 53
+      udp:
+        enabled: yes
+        detection-ports:
+          dp: 53
+    dcerpc:
+      enabled: yes
+    krb5:
+      enabled: yes
+    ftp:
+      enabled: yes
+    smtp:
+      enabled: yes
+
+flow:
+  memcap: 64mb
+  hash-size: 16384
+  prealloc: 2000
+flow-timeouts:
+  tcp:
+    new: 30
+    established: 600
+    closed: 0
+    emergency-new: 10
+    emergency-established: 100
+    emergency-closed: 0
+stream:
+  memcap: 64mb
+  checksum-validation: no   # packets sent by this host have no final checksum yet
+  reassembly:
+    memcap: 128mb
+    depth: 1mb
+host:
+  memcap: 16mb
+detect:
+  profile: low
+max-pending-packets: 1024
+
+classification-file: @CLASSIFICATION@
+default-rule-path: @RULE_DIR@
+rule-files:
+  - vantage-local.rules
+@RULE_FILES@

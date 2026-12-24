@@ -1,0 +1,19 @@
+title: VANTAGE Windows Failed Logon Event
+id: 2ac1fe2f-4b5c-4621-bda3-56e90ad6c271
+status: test
+description: Detects one Windows failed logon event for triage. Aggregate by source and account in a separate threshold rule; a single failure is not evidence of brute force.
+author: VANTAGE Detection Engineering
+date: 2026/12/11
+tags:
+  - attack.credential-access
+  - attack.t1110
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+falsepositives:
+  - User typo or stale service credentials
+level: low

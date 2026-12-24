@@ -1,0 +1,24 @@
+{
+  "rule_id": "e7b3bb9e-9077-4d07-9909-c679d503668f",
+  "type": "threshold",
+  "name": "VANTAGE Multiple Destination Port Connections",
+  "description": "Alerts when one source makes at least eight connections to six or more ports of one destination in one rule window. Leaves out the ports a domain member uses all the time, and answers of LDAP, SSDP and LLMNR, which Windows records with the server as the source. Requires Sysmon network events.",
+  "enabled": false,
+  "index": ["logs-*"],
+  "language": "kuery",
+  "query": "event.category: \"network\" and event.type: \"connection\" and not data_stream.dataset: \"suricata.eve\" and not destination.port: (53 or 88 or 123 or 135 or 137 or 138 or 139 or 389 or 445 or 464 or 636 or 1900 or 3268 or 3269 or 5353 or 5355) and not source.port: (389 or 1900 or 5355)",
+  "threshold": {
+    "field": ["source.ip", "destination.ip"],
+    "value": 8,
+    "cardinality": [{"field": "destination.port", "value": 6}]
+  },
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": ["VANTAGE", "attack.discovery", "attack.t1046"],
+  "threat": [{"framework": "MITRE ATT&CK", "tactic": {"id": "TA0007", "name": "Discovery", "reference": "https://attack.mitre.org/tactics/TA0007/"}, "technique": [{"id": "T1046", "name": "Network Service Discovery", "reference": "https://attack.mitre.org/techniques/T1046/"}]}],
+  "false_positives": ["Approved service discovery", "Software health checks"],
+  "references": [],
+  "actions": []
+}

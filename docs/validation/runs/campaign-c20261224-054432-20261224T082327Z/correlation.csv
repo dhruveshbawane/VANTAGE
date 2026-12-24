@@ -1,0 +1,44 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S01,VANTAGE Windows Failed Logon Event,49d8bd8e1220,2026-12-24T08:08:55.672Z,low,traced,1,2026-12-24T08:06:27.593Z,AaKnFmCUer-M
+S01,VANTAGE Windows Failed Logon Event,83741edda95a,2026-12-24T08:08:55.674Z,low,traced,1,2026-12-24T08:06:27.679Z,AaKnFmCUer-M
+S01,VANTAGE Windows Failed Logon Event,80c1cc7fdf61,2026-12-24T08:08:55.676Z,low,traced,1,2026-12-24T08:06:28.707Z,AaKnFmCUer-M
+S01,VANTAGE Windows Failed Logon Event,3b9a0e0fb973,2026-12-24T08:08:55.679Z,low,traced,1,2026-12-24T08:06:29.736Z,AaKnFmCUer-M
+S01,VANTAGE Windows Failed Logon Event,2cfd8f4bf287,2026-12-24T08:08:55.680Z,low,traced,1,2026-12-24T08:06:30.767Z,AaKnFmCUer-M
+S01,VANTAGE Windows Failed Logon Event,4be3cb1a0aa8,2026-12-24T08:08:55.682Z,low,traced,1,2026-12-24T08:06:31.794Z,AaKnFmCUer-M
+S01,VANTAGE Windows Failed Logon Event,4cf8043d2e59,2026-12-24T08:08:55.684Z,low,traced,1,2026-12-24T08:06:32.836Z,AaKnFmCUer-M
+S02,VANTAGE Windows Failed Logon Event,feb13deeb328,2026-12-24T08:08:55.674Z,low,traced,1,2026-12-24T08:06:27.666Z,AaKnFmCUer-M
+S02,VANTAGE Windows Failed Logon Event,e497a5950a52,2026-12-24T08:08:55.675Z,low,traced,1,2026-12-24T08:06:28.702Z,AaKnFmCUer-M
+S02,VANTAGE Windows Failed Logon Event,bc0003124207,2026-12-24T08:08:55.677Z,low,traced,1,2026-12-24T08:06:29.730Z,AaKnFmCUer-M
+S02,VANTAGE Windows Failed Logon Event,c354fa2a5604,2026-12-24T08:08:55.679Z,low,traced,1,2026-12-24T08:06:30.761Z,AaKnFmCUer-M
+S02,VANTAGE Windows Failed Logon Event,088a6bcbd32d,2026-12-24T08:08:55.681Z,low,traced,1,2026-12-24T08:06:31.789Z,AaKnFmCUer-M
+S02,VANTAGE Windows Failed Logon Event,363b41fe4f6f,2026-12-24T08:08:55.683Z,low,traced,1,2026-12-24T08:06:32.831Z,AaKnFmCUer-M
+S02,VANTAGE Windows Failed Logons by Source,8d6e9d8efc3d,2026-12-24T08:09:07.632Z,medium,traced,6,2026-12-24T08:06:27.666Z,AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M
+S03,VANTAGE Windows Account Created,2e35e0667193,2026-12-24T08:08:46.563Z,medium,traced,1,2026-12-24T08:06:08.666Z,AaKnFmCUer-M
+S03,VANTAGE Windows Security Group Membership Changed,a66171eff6b3,2026-12-24T08:08:46.572Z,high,traced,1,2026-12-24T08:06:08.768Z,AaKnFmCUer-M
+S04,VANTAGE Windows Account Created,e035787a9afd,2026-12-24T08:08:46.565Z,medium,traced,1,2026-12-24T08:06:27.437Z,AaKnFmCUer-M
+S04,VANTAGE Windows Security Group Membership Changed,fdf70f8eceed,2026-12-24T08:08:46.573Z,high,traced,1,2026-12-24T08:06:27.602Z,AaKnFmCUer-M
+S05,VANTAGE Multiple Destination Port Connections,e80e310f5268,2026-12-24T08:09:07.631Z,medium,traced,12,2026-12-24T08:06:34.075Z,AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M
+S06,VANTAGE SMB Connections to Several Hosts,b1ae0d3bee4c,2026-12-24T08:08:55.664Z,medium,traced,3,2026-12-24T08:06:56.360Z,AaKnFmCUer-M AaKnFmCUer-M AaKnFmCUer-M
+S07,VANTAGE Suspicious Scheduled Task Created,c00fbfef3d8e,2026-12-24T08:08:31.540Z,medium,traced,1,2026-12-24T08:06:55.205Z,AaKnFmCUer-M
+S08,VANTAGE Defender Exclusion Added,953498d29b81,2026-12-24T08:09:10.572Z,medium,traced,1,2026-12-24T08:06:55.431Z,AaKnFmCUer-M
+S09,VANTAGE ASP.NET Runtime Compiled VB.NET Code,bd05353205a1,2026-12-24T06:18:55.801Z,low,traced,1,2026-12-24T06:14:29.520Z,AaKmr2CUer-M
+S09,VANTAGE Web Server Process Started a Shell,c38156a7cb9f,2026-12-24T06:18:43.750Z,high,traced,1,2026-12-24T06:14:54.585Z,AaKmsGCUer-M
+S09,VANTAGE System Discovery From a Web Server Shell,cb23b9d97dc3,2026-12-24T06:18:35.002Z,high,traced,2,2026-12-24T06:14:54.585Z,AaKmsGCUer-M AaKmsGCUer-M
+S10,VANTAGE Path Traversal in a Web Request,bcf6732ccfb8,2026-12-24T06:18:34.692Z,medium,traced,1,2026-12-24T06:14:54.000Z,AaKmsGCUer-M
+S10,VANTAGE SQL Injection Pattern in a Web Request,fd0b57ad9eed,2026-12-24T06:18:34.689Z,medium,traced,1,2026-12-24T06:14:54.000Z,AaKmsGCUer-M
+S10,VANTAGE Log4Shell-Style or OGNL Expression in a Web Request,4f2153948cb9,2026-12-24T06:18:31.761Z,medium,traced,1,2026-12-24T06:14:54.000Z,AaKmsGCUer-M
+S10,VANTAGE IIS Request With NemesIIS Traits (CVE-2026-142748),7efbaa26a543,2026-12-24T06:18:49.783Z,high,traced,1,2026-12-24T06:14:54.000Z,AaKmsGCUer-M
+S10,VANTAGE IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits),cab42d9cdf50,2026-12-24T06:18:56.227Z,medium,traced,2,2026-12-24T06:14:54.000Z,AaKmsGCUer-M AaKmsGCUer-M
+S10,VANTAGE Web Server Scan With Many Failed Requests,5a552cb2638a,2026-12-24T06:18:43.804Z,medium,traced,29,2026-12-24T06:14:54.000Z,AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M AaKmsGCUer-M
+S10,VANTAGE IDS Web Attack Pattern,8d1cf4b1d9e9,2026-12-24T06:18:49.717Z,medium,traced,1,2026-12-24T06:14:55.816Z,AaKmsGCUer-M
+S10,VANTAGE IDS Web Attack Pattern,1d7662ae6d2d,2026-12-24T06:18:49.717Z,medium,traced,1,2026-12-24T06:14:55.811Z,AaKmsGCUer-M
+S10,VANTAGE IDS Web Attack Pattern,c8f45f0fe416,2026-12-24T06:18:49.718Z,medium,traced,1,2026-12-24T06:14:55.814Z,AaKmsGCUer-M
+S10,VANTAGE IDS Vulnerability Scanner Identified,7cf65c2e4b9f,2026-12-24T06:18:56.147Z,medium,traced,1,2026-12-24T06:14:55.890Z,AaKmsGCUer-M
+S10,VANTAGE IDS Vulnerability Scanner Identified,4e255f967e01,2026-12-24T06:18:56.148Z,medium,traced,1,2026-12-24T06:14:55.890Z,AaKmsGCUer-M
+S20,VANTAGE Windows PowerShell Encoded Command Switch,ed3f2d0a4c12,2026-12-24T06:38:56.275Z,medium,traced,1,2026-12-24T06:38:17.337Z,AaKmxWCUer-M
+S21,VANTAGE Windows Service Installation,766b2b52b83a,2026-12-24T06:43:59.352Z,medium,traced,1,2026-12-24T06:39:04.560Z,AaKmxmCUer-M
+S22,VANTAGE Linux SSH Authentication Failure,b1b0240a2372,2026-12-24T05:48:51.059Z,low,traced,1,2026-12-24T05:45:18.697Z,AaKmlWCUer-M
+S22,VANTAGE Linux SSH Authentication Failure,02f0cdc442c1,2026-12-24T05:48:51.060Z,low,traced,1,2026-12-24T05:45:26.686Z,AaKmlWCUer-M
+S24,VANTAGE IDS Port Scan,1862b4dd9248,2026-12-24T05:48:57.056Z,medium,traced,1,2026-12-24T05:45:56.307Z,AaKmlWCUer-M
+S24,VANTAGE IDS Connections to Many Ports,5ccba89eee79,2026-12-24T05:48:54.048Z,medium,traced,32,2026-12-24T05:45:39.063Z,AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlWCUer-M AaKmlmCUer-M AaKmlmCUer-M AaKmlmCUer-M AaKmlmCUer-M AaKmlmCUer-M
+S24,VANTAGE IDS Service and Port Enumeration,d2ed659224bb,2026-12-24T05:48:51.052Z,medium,traced,2,2026-12-24T05:46:07.321Z,AaKmlWCUer-M AaKmlWCUer-M

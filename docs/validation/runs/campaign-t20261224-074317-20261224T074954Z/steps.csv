@@ -1,0 +1,2 @@
+step,status,attempts,start,end,events_in_elastic
+"Step 2 without the domain controller: account, group and ports",done,1,2026-12-24T07:43:48Z,2026-12-24T07:44:21Z,Windows 11 security log: 1; Windows 11 network connections: 12

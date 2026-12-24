@@ -1,0 +1,3 @@
+time,source_event_time,rule,rule_id,severity,raised_by,scenario,class,host,source,destination
+2026-12-23T21:08:12.718Z,2026-12-23T21:06:09.430Z,VANTAGE Windows PowerShell Encoded Command Switch,1ed45b22-74a7-441e-8613-4de9009612dc,medium,scheduled,S20,traced to its test,ENDPOINT-02,,
+2026-12-23T21:08:18.601Z,2026-12-23T21:06:59.474Z,VANTAGE Windows Service Installation,0d98e6e2-a226-4ae2-8fd9-76086f846214,medium,scheduled,S21,traced to its test,ENDPOINT-02,,

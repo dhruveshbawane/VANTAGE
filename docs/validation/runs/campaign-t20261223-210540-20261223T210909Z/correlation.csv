@@ -1,0 +1,3 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S20,VANTAGE Windows PowerShell Encoded Command Switch,0e0bbe1d8c20,2026-12-23T21:08:12.718Z,medium,traced,1,2026-12-23T21:06:09.430Z,AaKkuWCUer-M
+S21,VANTAGE Windows Service Installation,737956b8d91d,2026-12-23T21:08:18.601Z,medium,traced,1,2026-12-23T21:06:59.474Z,AaKkumCUer-M

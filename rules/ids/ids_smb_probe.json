@@ -1,0 +1,53 @@
+{
+  "rule_id": "f3de012e-f04b-5840-baf3-599b86760d77",
+  "type": "threshold",
+  "language": "kuery",
+  "name": "VANTAGE IDS SMB Service Probe",
+  "description": "A machine asked for SMB in a way that offers only the outdated version 1. Scanners such as Nmap do this to learn versions and settings. It does not show that the target is vulnerable.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "query": "data_stream.dataset: \"suricata.eve\" and not tags: \"authorised-scanner\" and suricata.eve.event_type: \"alert\" and rule.id: \"1000030\"",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": [
+    "VANTAGE",
+    "Network IDS",
+    "Network"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0007",
+        "name": "Discovery",
+        "reference": "https://attack.mitre.org/tactics/TA0007/"
+      },
+      "technique": [
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "reference": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ]
+    }
+  ],
+  "note": "1. Is the source a very old system or device?\n2. Did it probe other machines as well?\n3. Look for failed logons on the target.",
+  "false_positives": [
+    "Very old Windows systems, printers and storage devices",
+    "Planned scans"
+  ],
+  "references": [],
+  "actions": [],
+  "threshold": {
+    "field": [
+      "source.ip",
+      "destination.ip"
+    ],
+    "value": 1,
+    "cardinality": []
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "rule_id": "4dcf725f-2067-5f49-a9cd-605377ff089d",
+  "type": "threshold",
+  "language": "kuery",
+  "name": "VANTAGE IDS Unlisted Machine Contacts a Management Port",
+  "description": "A machine that is not on the list of known lab machines tried to reach SSH, SMB, RPC, Remote Desktop, WinRM, Kibana or Fleet. The list is part of the Suricata configuration.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "query": "data_stream.dataset: \"suricata.eve\" and not tags: \"authorised-scanner\" and suricata.eve.event_type: \"alert\" and rule.id: \"1000005\"",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": [
+    "VANTAGE",
+    "Network IDS",
+    "Network"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0008",
+        "name": "Lateral Movement",
+        "reference": "https://attack.mitre.org/tactics/TA0008/"
+      },
+      "technique": [
+        {
+          "id": "T1021",
+          "name": "Remote Services",
+          "reference": "https://attack.mitre.org/techniques/T1021/"
+        }
+      ]
+    }
+  ],
+  "note": "1. Which machine is it? Compare the address with the machine list.\n2. Did the connection succeed? Check the connection record.\n3. Add the machine to the list if it is legitimate.",
+  "false_positives": [
+    "New machines that are not on the list yet"
+  ],
+  "references": [],
+  "actions": [],
+  "threshold": {
+    "field": [
+      "source.ip",
+      "destination.ip"
+    ],
+    "value": 1,
+    "cardinality": []
+  }
+}

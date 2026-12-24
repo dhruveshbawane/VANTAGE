@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Domain controller template. Replace SCHEMA_VERSION with the value printed by the exact signed Sysmon binary's -s command.
+     Inbound connections are left out: every client talks to a DC on many ports, which would flood the log
+     and the port-connection rule. Connections that the DC itself opens are kept. -->
+<Sysmon schemaversion="SCHEMA_VERSION">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+    <RuleGroup name="" groupRelation="or">
+      <ProcessCreate onmatch="exclude"></ProcessCreate>
+    </RuleGroup>
+    <RuleGroup name="" groupRelation="or">
+      <NetworkConnect onmatch="exclude">
+        <Initiated condition="is">false</Initiated>
+        <Image condition="is">C:\Windows\System32\dns.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

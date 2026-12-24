@@ -1,0 +1,20 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S09,VANTAGE ASP.NET Runtime Compiled VB.NET Code,c89801349209,2026-12-24T08:28:55.800Z,low,traced,1,2026-12-24T08:26:23.699Z,AaKnKGCUer-M
+S09,VANTAGE ASP.NET Compile Followed by Unusual Child Process,c2c0e3ba8a5b,2026-12-24T08:29:07.763Z,high,traced,2,2026-12-24T08:26:23.699Z,AaKnKGCUer-M AaKnKGCUer-M
+S09,VANTAGE Web Server Process Started a Shell,3c81a11ac1ca,2026-12-24T08:28:46.709Z,high,traced,1,2026-12-24T08:26:48.520Z,AaKnKGCUer-M
+S09,VANTAGE System Discovery From a Web Server Shell,cb36ea91ff72,2026-12-24T08:28:37.682Z,high,traced,2,2026-12-24T08:26:48.520Z,AaKnKGCUer-M AaKnKGCUer-M
+S09,VANTAGE Web Server Process Wrote a Script or Program,e8b110af6841,2026-12-24T08:28:43.643Z,high,traced,1,2026-12-24T08:26:48.640Z,AaKnKGCUer-M
+S09,VANTAGE Script File Created in a Web Folder,a3ed04a1c54a,2026-12-24T08:28:43.646Z,medium,traced,1,2026-12-24T08:25:50.584Z,AaKnKGCUer-M
+S09,VANTAGE Script File Created in a Web Folder,6db687209cf0,2026-12-24T08:28:43.649Z,medium,traced,1,2026-12-24T08:25:50.587Z,AaKnKGCUer-M
+S10,VANTAGE Path Traversal in a Web Request,23ef2e1d5e5f,2026-12-24T08:28:37.669Z,medium,traced,1,2026-12-24T08:26:48.000Z,AaKnKWCUer-M
+S10,VANTAGE SQL Injection Pattern in a Web Request,7ab4e0149463,2026-12-24T08:28:37.686Z,medium,traced,1,2026-12-24T08:26:48.000Z,AaKnKWCUer-M
+S10,VANTAGE Log4Shell-Style or OGNL Expression in a Web Request,f2e212dbb288,2026-12-24T08:28:31.691Z,medium,traced,1,2026-12-24T08:26:48.000Z,AaKnKWCUer-M
+S10,VANTAGE IIS Request With NemesIIS Traits (CVE-2026-142748),fb43af587f72,2026-12-24T08:29:07.713Z,high,traced,1,2026-12-24T08:26:48.000Z,AaKnKWCUer-M
+S10,VANTAGE IIS Cookieless Path With Traversal (CVE-2026-105519 Traits),0f5f4ddbd1ab,2026-12-24T08:28:55.765Z,medium,traced,1,2026-12-24T08:26:48.809Z,AaKnKWCUer-M
+S10,VANTAGE IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits),adf0fc314822,2026-12-24T08:28:55.784Z,medium,traced,2,2026-12-24T08:26:48.000Z,AaKnKWCUer-M AaKnKWCUer-M
+S10,VANTAGE Web Server Scan With Many Failed Requests,d79754567624,2026-12-24T08:28:46.764Z,medium,traced,29,2026-12-24T08:26:48.000Z,AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M AaKnKWCUer-M
+S10,VANTAGE IDS Web Attack Pattern,f578c9f262a2,2026-12-24T08:29:04.721Z,medium,traced,1,2026-12-24T08:26:48.767Z,AaKnKWCUer-M
+S10,VANTAGE IDS Web Attack Pattern,54c909f83c2d,2026-12-24T08:29:04.721Z,medium,traced,1,2026-12-24T08:26:48.763Z,AaKnKWCUer-M
+S10,VANTAGE IDS Web Attack Pattern,75876ee8616c,2026-12-24T08:29:04.721Z,medium,traced,1,2026-12-24T08:26:48.766Z,AaKnKWCUer-M
+S10,VANTAGE IDS Vulnerability Scanner Identified,443e9188ae29,2026-12-24T08:28:55.789Z,medium,traced,1,2026-12-24T08:26:48.858Z,AaKnKWCUer-M
+S10,VANTAGE IDS Vulnerability Scanner Identified,e191f5f6160b,2026-12-24T08:28:55.790Z,medium,traced,1,2026-12-24T08:26:48.858Z,AaKnKWCUer-M

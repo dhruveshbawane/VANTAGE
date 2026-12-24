@@ -1,0 +1,52 @@
+{
+  "rule_id": "32e974b7-cb74-5a70-abed-992939ea71ab",
+  "type": "threshold",
+  "language": "kuery",
+  "name": "VANTAGE IDS Authorised Scan Recorded",
+  "description": "A machine on the list of authorised scanners caused IDS signatures during its approved time. The other scan rules stay silent for it. This record shows that the scan took place.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "query": "data_stream.dataset: \"suricata.eve\" and tags: \"authorised-scanner\" and suricata.eve.event_type: \"alert\"",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 21,
+  "severity": "low",
+  "tags": [
+    "VANTAGE",
+    "Network IDS",
+    "Network"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0043",
+        "name": "Reconnaissance",
+        "reference": "https://attack.mitre.org/tactics/TA0043/"
+      },
+      "technique": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "reference": "https://attack.mitre.org/techniques/T1595/"
+        }
+      ]
+    }
+  ],
+  "note": "1. Does the time fit the plan?\n2. Are the targets part of the plan?\n3. If not, treat it as an unauthorised scan.",
+  "false_positives": [
+    "None expected: the list is kept by hand"
+  ],
+  "references": [],
+  "actions": [],
+  "threshold": {
+    "field": [
+      "source.ip",
+      "destination.ip"
+    ],
+    "value": 1,
+    "cardinality": []
+  }
+}

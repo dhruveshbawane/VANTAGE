@@ -1,0 +1,8 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S30,VANTAGE Windows Failed Logon Event,7a3869f34b09,2026-12-24T11:59:07.984Z,low,traced,1,2026-12-24T11:56:32.008Z,AaKn6GCUer-M
+S30,VANTAGE Windows Failed Logon Event,25a696118b9a,2026-12-24T11:59:07.990Z,low,traced,1,2026-12-24T11:56:33.017Z,AaKn6GCUer-M
+S30,VANTAGE Windows Failed Logon Event,8fe88723de7c,2026-12-24T11:59:07.991Z,low,traced,1,2026-12-24T11:56:34.020Z,AaKn6WCUer-M
+S30,VANTAGE Windows Failed Logon Event,f90db92ab5dc,2026-12-24T11:59:07.993Z,low,traced,1,2026-12-24T11:56:35.027Z,AaKn6WCUer-M
+S30,VANTAGE Windows Failed Logon Event,df02cdf107f7,2026-12-24T11:59:07.994Z,low,traced,1,2026-12-24T11:56:36.033Z,AaKn6WCUer-M
+S30,VANTAGE Windows Failed Logon Event,5b313e3d27cb,2026-12-24T11:59:07.996Z,low,traced,1,2026-12-24T11:56:37.040Z,AaKn6WCUer-M
+S30,VANTAGE Windows Failed Logons by Source,65c0bcf9a53a,2026-12-24T11:59:13.951Z,medium,traced,6,2026-12-24T11:56:32.008Z,AaKn6GCUer-M AaKn6GCUer-M AaKn6WCUer-M AaKn6WCUer-M AaKn6WCUer-M AaKn6WCUer-M

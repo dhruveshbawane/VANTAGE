@@ -1,0 +1,2 @@
+step,status,attempts,start,end,events_in_elastic
+Scenario S30: Failed network logons to Windows 10,done,1,2026-12-24T11:56:31Z,2026-12-24T11:56:38Z,events for windows_failed_logon: 6; events for windows_failed_logon_threshold: 6

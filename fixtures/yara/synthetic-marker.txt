@@ -1,0 +1,2 @@
+VANTAGE-SYNTHETIC-YARA-EXERCISE
+Harmless training fixture. This file is not malware and performs no actions.

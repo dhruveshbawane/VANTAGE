@@ -1,0 +1,3 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S31,VANTAGE Linux Systemd Service Created or Changed,bde9f9cf03ef,2026-12-24T14:14:36.973Z,medium,traced,1,2026-12-24T14:11:49.936Z,AaKoZFUX3-QP
+S31,VANTAGE Linux Systemd Service Created or Changed,be430ed311af,2026-12-24T14:14:36.975Z,medium,traced,1,2026-12-24T14:11:57.957Z,AaKoZFUX3-QP

@@ -1,0 +1,21 @@
+title: VANTAGE Windows Local or Domain Account Created
+id: 61e283e1-9536-4a9b-bbe1-f9f7044ee15d
+status: test
+description: Detects a Windows Security account creation event for investigation.
+references:
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4720
+author: VANTAGE Detection Engineering
+date: 2026/12/13
+tags:
+  - attack.persistence
+  - attack.t1136
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Approved onboarding or service account provisioning
+level: medium

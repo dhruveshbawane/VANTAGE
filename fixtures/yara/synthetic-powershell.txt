@@ -1,0 +1,3 @@
+# Harmless text fixture. It is not a PowerShell program and must not be executed.
+# VANTAGE-TRAINING-POWERSHELL-MARKER
+Write-Output 'training fixture only'

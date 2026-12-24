@@ -1,0 +1,39 @@
+rule_id,title,tactic,technique,data_source,telemetry,limitations
+1ed45b22-74a7-441e-8613-4de9009612dc,PowerShell encoded command,Execution,T1059.001,Process creation,Windows process command line,Switch matching is noisy and bypassable; encoded content is not decoded
+2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,Windows failed logon event,Credential Access,T1110,Windows Security,Events 4625 4771 4776,Single failures are common; create separate threshold aggregation by source and account
+54eaf3b1-0d35-4d28-a41c-6bf6cd1a8a70,Windows failed logon threshold,Credential Access,T1110.001,Windows Security,Five 4625 or 4771 events grouped by source.ip,Requires validated source.ip population and suitable domain lockout policy
+7fb9bc1b-240f-4fc0-a669-151465c7d0fc,Linux SSH authentication failure,Credential Access,T1110.001,Linux auth logs,sshd failed password event,Single events are often user error; validate source and volume
+0eaeb9db-bd2c-5c03-b548-9bcb9b2370ac,Linux systemd service created or changed,Persistence,T1543.002,File monitoring,File Integrity Monitoring of /etc/systemd/system,Names the file and not its author; one folder on one machine
+0d98e6e2-a226-4ae2-8fd9-76086f846214,Windows service installation,Persistence,T1543.003,Windows System,Event 7045,Expected during authorized software installation
+e7b3bb9e-9077-4d07-9909-c679d503668f,Multiple destination ports from one source,Discovery,T1046,Sysmon event 3,Eight connection events to six ports of one destination,Ignores 16 common domain ports; not validated on an endpoint yet
+61e283e1-9536-4a9b-bbe1-f9f7044ee15d,Windows account created,Persistence,T1136,Windows Security,Event 4720,Event can represent local or domain accounts; confirm actor and account scope
+5c6aeebf-469f-4f99-9a78-02b1f3303548,Windows security group membership changed,Persistence,T1098,Windows Security,Events 4728 4732 4756,Validate group criticality and approved administration context
+b7e7a547-e8dd-4d03-9ac5-b68277510f16,Windows failed logon burst,Credential Access,T1110.001,Windows Security,Five event 4625 records by source.ip within five minutes,Requires validated source.ip and uses fixed ES|QL time buckets
+c5faaa12-84e1-5a21-af88-79fb0a12e60e,Defender Exclusion Added,Defense Evasion,T1562.001,Sysmon,Sysmon operational log,See docs/vulnerability-coverage.md
+572465e5-adbe-501b-81e6-146b7635b76e,Script Text in an Outlook on the Web Request,Initial Access,T1189,Web server log,IIS access log,See docs/vulnerability-coverage.md; retired 24 December 2026, not active
+987eae90-45dd-578f-b9ac-a628c189c23d,ASP.NET Compile Followed by Unusual Child Process,Initial Access; Persistence,T1190; T1505.003,Sysmon,Sysmon operational log,See docs/vulnerability-coverage.md
+c33d93cd-6583-571e-ad32-326f0b664a8f,IIS Cookieless Path With Traversal (CVE-2026-105519 Traits),Initial Access,T1190,Web server log,IIS access log,See docs/vulnerability-coverage.md
+9e5f27d8-d102-5dd9-920c-2fb901ad9d23,IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits),Initial Access,T1190,Web server log,IIS access log,See docs/vulnerability-coverage.md
+fca826de-ba6c-571c-b2aa-9c4ea355c93d,ASP.NET Runtime Compiled VB.NET Code,Defense Evasion,T1027.004,Sysmon,Sysmon operational log,See docs/vulnerability-coverage.md
+953af600-f2c5-5614-9397-94268d320f8b,IIS Request With NemesIIS Traits (CVE-2026-142748),Initial Access,T1190,Web server log,IIS access log,See docs/vulnerability-coverage.md
+0de1d901-d288-58ae-98bc-37786537e9a4,SMB Connections to Several Hosts,Discovery,T1046,Sysmon,Sysmon operational log,See docs/vulnerability-coverage.md
+115766ff-1c48-5ac5-9a4d-bb8cbfca5a85,Suspicious Scheduled Task Created,Persistence,T1053.005,Sysmon,Sysmon operational log,See docs/vulnerability-coverage.md
+4c94e128-6c31-5ab9-85cd-df85e3aa0900,Log4Shell-Style or OGNL Expression in a Web Request,Initial Access,T1190,Web server log,IIS access log,See docs/vulnerability-coverage.md
+99cf3ec1-1f48-5236-8c19-0178b9f0aa3f,Path Traversal in a Web Request,Initial Access,T1190,Web server log,IIS access log,See docs/vulnerability-coverage.md
+0f7a8b06-9cb1-5437-aa39-a5bd05c2da8d,Web Server Scan With Many Failed Requests,Reconnaissance,T1595,Web server log,IIS access log,See docs/vulnerability-coverage.md
+74648ab2-9c00-5b34-aff8-3cea69b92cfc,Script File Created in a Web Folder,Persistence,T1505.003,Sysmon,Sysmon operational log,See docs/vulnerability-coverage.md
+c8afe477-9063-554b-8019-4982226f19fe,System Discovery From a Web Server Shell,Discovery; Persistence,T1033; T1082; T1505.003,Sysmon,Sysmon operational log,See docs/vulnerability-coverage.md
+cce89230-da15-5878-a2d3-32393aa72186,Web Server Process Started a Shell,Persistence,T1505.003,Sysmon,Sysmon operational log,See docs/vulnerability-coverage.md
+1fe94c61-6a39-542d-94eb-46cc8e18bbc9,Web Server Process Wrote a Script or Program,Persistence; Command and Control,T1505.003; T1105,Sysmon,Sysmon operational log,See docs/vulnerability-coverage.md
+dc839b8d-16f7-5bac-910c-d94f0384a2e9,SQL Injection Pattern in a Web Request,Initial Access,T1190,Web server log,IIS access log,See docs/vulnerability-coverage.md
+688b1774-b7e0-5234-8022-7fff416b1510,IDS Known Attack Signature,Initial Access,T1190,Network traffic,Suricata EVE JSON,See docs/network-ids.md
+0eb90316-a918-50fb-8670-4b3ea1460204,IDS Connections to Many Ports,Discovery,T1046,Network traffic,Suricata EVE JSON,See docs/network-ids.md
+9c18bd08-c39f-5749-9c74-21927551fb41,IDS Port Scan,Discovery,T1046,Network traffic,Suricata EVE JSON,See docs/network-ids.md
+4dcf725f-2067-5f49-a9cd-605377ff089d,IDS Unlisted Machine Contacts a Management Port,Lateral Movement,T1021,Network traffic,Suricata EVE JSON,See docs/network-ids.md
+8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,IDS Web Attack Pattern,Initial Access,T1190,Network traffic,Suricata EVE JSON,See docs/network-ids.md
+32e974b7-cb74-5a70-abed-992939ea71ab,IDS Authorised Scan Recorded,Reconnaissance,T1595,Network traffic,Suricata EVE JSON,See docs/network-ids.md
+a8716aaa-7c85-59f7-8a15-196caec92695,IDS One Source Probes Several Hosts,Discovery,T1046,Network traffic,Suricata EVE JSON,See docs/network-ids.md
+d6af7a61-0867-53c9-a1be-c368e14ab58a,IDS Many Different Attack Signatures,Reconnaissance,T1595,Network traffic,Suricata EVE JSON,See docs/network-ids.md
+96df8458-572f-5839-9b0b-9cf7a5fbe95a,IDS Service and Port Enumeration,Discovery,T1046,Network traffic,Suricata EVE JSON,See docs/network-ids.md
+f3de012e-f04b-5840-baf3-599b86760d77,IDS SMB Service Probe,Discovery,T1046,Network traffic,Suricata EVE JSON,See docs/network-ids.md
+7d8b0fe5-2c42-570b-9664-e61aa67279d2,IDS Vulnerability Scanner Identified,Reconnaissance,T1595,Network traffic,Suricata EVE JSON,See docs/network-ids.md

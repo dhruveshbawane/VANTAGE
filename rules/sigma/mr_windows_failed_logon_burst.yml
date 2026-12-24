@@ -1,0 +1,24 @@
+title: VANTAGE Multiple Windows Failed Logons From One Source
+id: b7e7a547-e8dd-4d03-9ac5-b68277510f16
+status: test
+description: Correlates five Windows Security failed logons from one source IP within five minutes.
+references:
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4625
+author: VANTAGE Detection Engineering
+date: 2026/12/13
+tags:
+  - attack.credential-access
+  - attack.t1110
+correlation:
+  type: event_count
+  rules:
+    - 2ac1fe2f-4b5c-4621-bda3-56e90ad6c271
+  group-by:
+    - source.ip
+  timespan: 5m
+  condition:
+    gte: 5
+falsepositives:
+  - User mistyping a password repeatedly
+  - A stale service credential retrying
+level: high

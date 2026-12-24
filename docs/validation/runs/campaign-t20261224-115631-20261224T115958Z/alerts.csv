@@ -1,0 +1,8 @@
+time,source_event_time,rule,rule_id,severity,raised_by,scenario,class,host,source,destination
+2026-12-24T11:59:07.984Z,2026-12-24T11:56:32.008Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S30,traced to its test,ENDPOINT-01,192.0.2.10,
+2026-12-24T11:59:07.990Z,2026-12-24T11:56:33.017Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S30,traced to its test,ENDPOINT-01,192.0.2.10,
+2026-12-24T11:59:07.991Z,2026-12-24T11:56:34.020Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S30,traced to its test,ENDPOINT-01,192.0.2.10,
+2026-12-24T11:59:07.993Z,2026-12-24T11:56:35.027Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S30,traced to its test,ENDPOINT-01,192.0.2.10,
+2026-12-24T11:59:07.994Z,2026-12-24T11:56:36.033Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S30,traced to its test,ENDPOINT-01,192.0.2.10,
+2026-12-24T11:59:07.996Z,2026-12-24T11:56:37.040Z,VANTAGE Windows Failed Logon Event,2ac1fe2f-4b5c-4621-bda3-56e90ad6c271,low,scheduled,S30,traced to its test,ENDPOINT-01,192.0.2.10,
+2026-12-24T11:59:13.951Z,2026-12-24T11:56:37.040Z,VANTAGE Windows Failed Logons by Source,54eaf3b1-0d35-4d28-a41c-6bf6cd1a8a70,medium,scheduled,S30,traced to its test,,192.0.2.10,

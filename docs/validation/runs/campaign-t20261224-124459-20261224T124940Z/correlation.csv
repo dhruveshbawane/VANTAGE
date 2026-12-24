@@ -1,0 +1,13 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S01,VANTAGE Windows Failed Logon Event,656860506a14,2026-12-24T12:49:06.895Z,low,traced,1,2026-12-24T12:45:32.485Z,AaKoFWCUer-M
+S01,VANTAGE Windows Failed Logon Event,3c7f001cac6d,2026-12-24T12:49:06.897Z,low,traced,1,2026-12-24T12:45:33.297Z,AaKoFWCUer-M
+S01,VANTAGE Windows Failed Logon Event,16017a60f2e5,2026-12-24T12:49:06.899Z,low,traced,1,2026-12-24T12:45:35.021Z,AaKoFWCUer-M
+S01,VANTAGE Windows Failed Logon Event,43b579799682,2026-12-24T12:49:06.902Z,low,traced,1,2026-12-24T12:45:36.753Z,AaKoFWCUer-M
+S01,VANTAGE Windows Failed Logon Event,0aca4e2fcfe0,2026-12-24T12:49:06.903Z,low,traced,1,2026-12-24T12:45:38.519Z,AaKoFWCUer-M
+S01,VANTAGE Windows Failed Logon Event,d7ebf1974648,2026-12-24T12:49:06.904Z,low,traced,1,2026-12-24T12:45:40.246Z,AaKoFWCUer-M
+S01,VANTAGE Windows Failed Logon Event,28d587be467c,2026-12-24T12:49:06.906Z,low,traced,1,2026-12-24T12:45:41.979Z,AaKoFmCUer-M
+S04,VANTAGE Windows Account Created,4cff067b8364,2026-12-24T12:48:45.016Z,medium,traced,1,2026-12-24T12:45:32.431Z,AaKoFWCUer-M
+S04,VANTAGE Windows Security Group Membership Changed,adc2af14632a,2026-12-24T12:48:45.008Z,high,traced,1,2026-12-24T12:45:32.500Z,AaKoFWCUer-M
+S05,VANTAGE Multiple Destination Port Connections,e129b9ea0ccf,2026-12-24T12:49:12.082Z,medium,traced,12,2026-12-24T12:45:43.141Z,AaKoFmCUer-M AaKoFmCUer-M AaKoFmCUer-M AaKoFmCUer-M AaKoFmCUer-M AaKoFmCUer-M AaKoFmCUer-M AaKoFmCUer-M AaKoFmCUer-M AaKoFmCUer-M AaKoFmCUer-M AaKoFmCUer-M
+S07,VANTAGE Suspicious Scheduled Task Created,c17e91cc7f6e,2026-12-24T12:48:33.041Z,medium,traced,1,2026-12-24T12:46:15.536Z,AaKoFmCUer-M
+S08,VANTAGE Defender Exclusion Added,9b43202bab59,2026-12-24T12:49:15.018Z,medium,traced,1,2026-12-24T12:46:15.688Z,AaKoFmCUer-M

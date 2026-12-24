@@ -1,0 +1,333 @@
+boolean tokenChar(int c) {
+  return (c >= 97 && c <= 122) || (c >= 65 && c <= 90) || (c >= 48 && c <= 57) || c == 95 || c == 46 || c == 45;
+}
+
+boolean wordChar(int c) { return (c >= 97 && c <= 122) || (c >= 65 && c <= 90) || (c >= 48 && c <= 57); }
+
+String replaceSids(String text, Map sids) {
+  if (text.indexOf("S-1-5-21-") < 0 && text.indexOf("s-1-5-21-") < 0) { return text; }
+  String result = text;
+  for (def entry : sids.entrySet()) {
+    String key = entry.getKey().toLowerCase(); String lower = result.toLowerCase();
+    StringBuilder out = new StringBuilder(); int copied = 0; int from = 0;
+    while (from < lower.length()) {
+      int at = lower.indexOf(key, from); if (at < 0) { break; }
+      int end = at + key.length();
+      if (end == lower.length() || (int)lower.charAt(end) < 48 || (int)lower.charAt(end) > 57) {
+        out.append(result.substring(copied, at)); out.append(entry.getValue()); copied = end;
+      }
+      from = end;
+    }
+    if (copied > 0) { out.append(result.substring(copied)); result = out.toString(); }
+  }
+  String lower = result.toLowerCase(); StringBuilder out = new StringBuilder(); int copied = 0; int from = 0;
+  while (from < lower.length()) {
+    int at = lower.indexOf("s-1-5-21-", from); if (at < 0) { break; }
+    int pos = at + 9; int groups = 0; int end = pos; int ridStart = -1;
+    while (groups < 4 && pos < lower.length()) {
+      int start = pos;
+      while (pos < lower.length() && (int)lower.charAt(pos) >= 48 && (int)lower.charAt(pos) <= 57) { pos++; }
+      if (pos == start) { break; }
+      groups++; end = pos;
+      if (groups == 4) { ridStart = start; }
+      if (pos < lower.length() && (int)lower.charAt(pos) == 45) { pos++; } else { break; }
+    }
+    if (groups >= 3) {
+      out.append(result.substring(copied, at)); out.append("S-1-5-21-UNMAPPED");
+      if (ridStart > 0) { out.append("-").append(result.substring(ridStart, end)); }
+      copied = end; from = end;
+    } else { from = at + 9; }
+  }
+  if (copied > 0) { out.append(result.substring(copied)); result = out.toString(); }
+  return result;
+}
+
+boolean validIPv6(String value) {
+  int compression = value.indexOf("::");
+  if (compression >= 0 && value.indexOf("::", compression + 1) >= 0) { return false; }
+  int groups = 0; int digits = 0;
+  for (int i = 0; i < value.length(); i++) {
+    if ((int)value.charAt(i) == 58) {
+      if (digits > 0) { groups++; digits = 0; }
+      else if (i != compression && i != compression + 1) { return false; }
+    } else { digits++; if (digits > 4) { return false; } }
+  }
+  if (digits > 0) { groups++; }
+  else if (compression < 0 || compression != value.length() - 2) { return false; }
+  return compression < 0 ? groups == 8 : groups < 8;
+}
+
+boolean hexColon(int c) { return (c >= 48 && c <= 57) || (c >= 97 && c <= 102) || c == 58; }
+
+String principalAlias(def name, def domain, def sid, Map params) {
+  String sidValue = sid == null ? null : sid.toString();
+  if (sidValue != null && params.sids.containsKey(sidValue)) { return params.sids.get(sidValue); }
+  String nameValue = name == null ? null : name.toString().toLowerCase();
+  String domainValue = domain == null ? null : domain.toString().toLowerCase();
+  if (nameValue == "sampleuser") {
+    if (domainValue == "example-pc-01") { return "LAB-USER-04"; }
+    if (domainValue == "vantage" || domainValue == "corp.example") { return "LAB-USER-02"; }
+    return "LAB-USER-02";
+  }
+  if (nameValue != null && params.identities.containsKey(nameValue)) { return params.identities.get(nameValue); }
+  return null;
+}
+
+String replaceIdentityTokens(String text, Map identities) {
+  String result = text;
+  for (def entry : identities.entrySet()) {
+    String key = entry.getKey().toLowerCase();
+    // A key ending in * stands for a fixed prefix followed by digits (generated test accounts).
+    boolean numbered = key.endsWith("*");
+    if (numbered) { key = key.substring(0, key.length() - 1); }
+    String lower = result.toLowerCase();
+    if (lower.indexOf(key) < 0) { continue; }
+    // The bare project name needs strict boundaries; every other identity is distinctive.
+    boolean strict = key == "vantage";
+    StringBuilder out = new StringBuilder(); int copied = 0; int from = 0;
+    while (from < lower.length()) {
+      int at = lower.indexOf(key, from); if (at < 0) { break; }
+      int end = at + key.length();
+      if (numbered) {
+        int digits = end;
+        while (digits < lower.length() && (int)lower.charAt(digits) >= 48 && (int)lower.charAt(digits) <= 57) { digits++; }
+        if (digits == end) { from = at + 1; continue; }
+        end = digits;
+      }
+      boolean leftOk = at == 0 || !(strict ? tokenChar((int)lower.charAt(at - 1)) : wordChar((int)lower.charAt(at - 1)));
+      boolean rightOk = end == lower.length() || !(strict ? tokenChar((int)lower.charAt(end)) : wordChar((int)lower.charAt(end)));
+      if (leftOk && rightOk) { out.append(result.substring(copied, at)); out.append(entry.getValue()); copied = end; from = end; }
+      else { from = at + 1; }
+    }
+    if (copied > 0) { out.append(result.substring(copied)); result = out.toString(); }
+  }
+  return result;
+}
+
+String sanitizeIpv4(String text, Map ipMap) {
+  StringBuilder out = new StringBuilder();
+  int copied = 0;
+  int i = 0;
+  while (i < text.length()) {
+    int firstChar = (int)text.charAt(i);
+    if (firstChar < 48 || firstChar > 57 || (i > 0 && (int)text.charAt(i - 1) >= 48 && (int)text.charAt(i - 1) <= 57)) { i++; continue; }
+    int pos = i;
+    int[] octets = new int[4];
+    boolean valid = true;
+    for (int part = 0; part < 4; part++) {
+      int digits = 0;
+      int value = 0;
+      while (pos < text.length()) {
+        int c = (int)text.charAt(pos);
+        if (c < 48 || c > 57) { break; }
+        value = value * 10 + (c - 48);
+        digits++; pos++;
+        if (digits > 3 || value > 255) { valid = false; }
+      }
+      if (digits == 0) { valid = false; break; }
+      octets[part] = value;
+      if (part < 3) {
+        if (pos >= text.length() || (int)text.charAt(pos) != 46) { valid = false; break; }
+        pos++;
+      }
+    }
+    if (valid && pos < text.length() && (int)text.charAt(pos) >= 48 && (int)text.charAt(pos) <= 57) { valid = false; }
+    if (valid) {
+      int a = octets[0]; int b = octets[1];
+      boolean privateAddress = a == 10 || (a == 172 && b >= 16 && b <= 31) || (a == 192 && b == 168) || (a == 169 && b == 254);
+      if (privateAddress) {
+        String original = text.substring(i, pos);
+        String canonical = octets[0] + "." + octets[1] + "." + octets[2] + "." + octets[3];
+        String replacement = ipMap.get(canonical);
+        if (replacement == null) { replacement = "203.0.113.254"; } // unregistered private IPv4: masked, never stored
+        out.append(text.substring(copied, i)); out.append(replacement);
+        copied = pos; i = pos;
+      } else { i++; }
+    } else { i++; }
+  }
+  if (copied == 0) { return text; }
+  out.append(text.substring(copied)); return out.toString();
+}
+
+String canonicalIPv6(String input) {
+  String value = input.toLowerCase();
+  int zone = value.indexOf("%"); if (zone >= 0) { value = value.substring(0, zone); }
+  int compression = value.indexOf("::");
+  String leftText = compression < 0 ? value : value.substring(0, compression);
+  String rightText = compression < 0 ? "" : value.substring(compression + 2);
+  String[] left = leftText.length() == 0 ? new String[0] : leftText.splitOnToken(":");
+  String[] right = rightText.length() == 0 ? new String[0] : rightText.splitOnToken(":");
+  if (compression < 0 && left.length != 8) { return value; }
+  if (compression >= 0 && left.length + right.length >= 8) { return value; }
+  int[] groups = new int[8];
+  for (int i = 0; i < left.length; i++) { groups[i] = Integer.parseInt(left[i], 16); }
+  int rightStart = 8 - right.length;
+  for (int i = 0; i < right.length; i++) { groups[rightStart + i] = Integer.parseInt(right[i], 16); }
+  int bestStart = -1; int bestLength = 1; int runStart = -1; int runLength = 0;
+  for (int i = 0; i <= 8; i++) {
+    if (i < 8 && groups[i] == 0) { if (runStart < 0) { runStart = i; runLength = 1; } else { runLength++; } }
+    else { if (runLength > bestLength) { bestStart = runStart; bestLength = runLength; } runStart = -1; runLength = 0; }
+  }
+  StringBuilder out = new StringBuilder();
+  for (int i = 0; i < 8; i++) {
+    if (i == bestStart) { out.append("::"); i += bestLength - 1; continue; }
+    if (i > 0 && i != bestStart + bestLength) { out.append(":"); }
+    out.append(Integer.toHexString(groups[i]));
+  }
+  return out.toString();
+}
+
+String normalizeLegacyVantageIpv6(String text) {
+  String lower = text.toLowerCase(); StringBuilder out = new StringBuilder(); int copied = 0; int from = 0;
+  while (from < lower.length()) {
+    int at = lower.indexOf("2001:db8::", from); if (at < 0) { break; }
+    int end = at + 10;
+    while (end < lower.length()) { int c = (int)lower.charAt(end); if (!((c >= 48 && c <= 57) || (c >= 97 && c <= 102))) { break; } end++; }
+    int digits = end - (at + 10);
+    boolean boundary = end == lower.length() || !tokenChar((int)lower.charAt(end));
+    boolean leftOk = at == 0 || !tokenChar((int)lower.charAt(at - 1));
+    if (digits > 4 && digits <= 8 && boundary && leftOk) {
+      String suffix = lower.substring(at + 10, end);
+      while (suffix.length() < 8) { suffix = "0" + suffix; }
+      out.append(text.substring(copied, at)); out.append("2001:db8::").append(suffix.substring(0, 4)).append(":").append(suffix.substring(4));
+      copied = end; from = end;
+    } else { from = at + 10; }
+  }
+  if (copied == 0) { return text; }
+  out.append(text.substring(copied)); return out.toString();
+}
+
+String redactSecrets(String text) {
+  String lower = text.toLowerCase();
+  List keys = ["password", "passwd", "pwd", "api_key", "api-key", "apikey", "secret", "token"];
+  boolean candidate = false;
+  for (String key : keys) { if (lower.indexOf(key) >= 0) { candidate = true; break; } }
+  if (!candidate) { return text; }
+  StringBuilder out = new StringBuilder(); int copied = 0; int i = 0; int n = lower.length();
+  while (i < n) {
+    boolean matched = false;
+    for (String key : keys) {
+      if (!lower.startsWith(key, i)) { continue; }
+      if (i > 0 && tokenChar((int)lower.charAt(i - 1)) && (int)lower.charAt(i - 1) != 45 && (int)lower.charAt(i - 1) != 47) { continue; }
+      int cursor = i + key.length(); boolean quotedKey = false;
+      if (cursor < n && ((int)lower.charAt(cursor) == 34 || (int)lower.charAt(cursor) == 39)) { quotedKey = true; cursor++; }
+      int keyEnd = cursor;
+      while (cursor < n && ((int)lower.charAt(cursor) == 32 || (int)lower.charAt(cursor) == 9 || (int)lower.charAt(cursor) == 10 || (int)lower.charAt(cursor) == 13)) { cursor++; }
+      boolean hasSeparator = cursor > keyEnd && !quotedKey;
+      if (cursor < n && ((int)lower.charAt(cursor) == 61 || (int)lower.charAt(cursor) == 58)) {
+        hasSeparator = true; cursor++;
+        while (cursor < n && ((int)lower.charAt(cursor) == 32 || (int)lower.charAt(cursor) == 9 || (int)lower.charAt(cursor) == 10 || (int)lower.charAt(cursor) == 13)) { cursor++; }
+      }
+      if (!hasSeparator) { continue; }
+      int quote = 0;
+      if (cursor < n && ((int)lower.charAt(cursor) == 34 || (int)lower.charAt(cursor) == 39)) { quote = (int)lower.charAt(cursor); cursor++; }
+      int valueEnd = cursor;
+      while (valueEnd < n) {
+        int c = (int)lower.charAt(valueEnd);
+        if (quote != 0 ? c == quote : (c == 32 || c == 9 || c == 10 || c == 13 || c == 44 || c == 59)) { break; }
+        valueEnd++;
+      }
+      if (valueEnd > cursor) {
+        out.append(text.substring(copied, cursor)); out.append("[REDACTED]");
+        copied = valueEnd; i = valueEnd; matched = true; break;
+      }
+    }
+    if (!matched) { i++; }
+  }
+  if (copied == 0) { return text; }
+  out.append(text.substring(copied)); return out.toString();
+}
+
+String sanitizeText(String text, Map params) {
+  String result = replaceSids(text, params.sids);
+  result = replaceIdentityTokens(result, params.identities);
+  result = redactSecrets(result);
+  result = normalizeLegacyVantageIpv6(result);
+  result = sanitizeIpv4(result, params.ip_map);
+  String lower = result.toLowerCase();
+  if (lower.indexOf(":") < 0) { return result; }
+  StringBuilder out = new StringBuilder(); int copied = 0; int i = 0;
+  while (i + 5 < lower.length()) {
+    // fc00::/7 and fe80::/10 always have a full four-digit first group; MAC addresses do not.
+    boolean candidate = (int)lower.charAt(i) == 102 && (int)lower.charAt(i + 4) == 58 &&
+      (lower.startsWith("fc", i) || lower.startsWith("fd", i) || lower.startsWith("fe8", i) || lower.startsWith("fe9", i) || lower.startsWith("fea", i) || lower.startsWith("feb", i));
+    if (candidate && (i == 0 || !wordChar((int)lower.charAt(i - 1)))) {
+      int end = i;
+      while (end < lower.length() && hexColon((int)lower.charAt(end))) { end++; }
+      if (end - i > 2 && (int)lower.charAt(end - 1) == 58 && (int)lower.charAt(end - 2) != 58) { end--; }
+      int begin = i;
+      while (begin > 0 && hexColon((int)lower.charAt(begin - 1))) { begin--; }
+      boolean partOfLonger = begin < i && validIPv6(lower.substring(begin, end));
+      String original = lower.substring(i, end);
+      if (!partOfLonger && validIPv6(original)) {
+        String replacement = params.ipv6_map.get(canonicalIPv6(original));
+        if (replacement == null) { replacement = "2001:db8::ffff:ffff"; } // unregistered private IPv6: masked, never stored
+        out.append(result.substring(copied, i)); out.append(replacement);
+        copied = end; i = end; continue;
+      }
+    }
+    i++;
+  }
+  if (copied > 0) { out.append(result.substring(copied)); result = out.toString(); }
+  return result;
+}
+
+def scrubNode(def root, Map params) {
+  if (root instanceof String) { return sanitizeText(root, params); }
+  ArrayList pending = new ArrayList(); pending.add(root);
+  while (pending.size() > 0) {
+    def node = pending.remove(pending.size() - 1);
+    if (node instanceof Map) {
+      for (def entry : node.entrySet()) {
+        def value = entry.getValue();
+        if (value instanceof String) { String keyName = entry.getKey().toString().toLowerCase(); boolean secretKey = keyName.contains("password") || keyName.contains("passwd") || keyName.contains("secret") || keyName.contains("token") || keyName.contains("api_key") || keyName.contains("api-key") || keyName.contains("apikey"); node.put(entry.getKey(), secretKey ? "[REDACTED]" : sanitizeText(value, params)); }
+        else if (value instanceof Map || value instanceof List) { pending.add(value); }
+      }
+    } else if (node instanceof List) {
+      for (int i = 0; i < node.size(); i++) {
+        def value = node.get(i);
+        if (value instanceof String) { node.set(i, sanitizeText(value, params)); }
+        else if (value instanceof Map || value instanceof List) { pending.add(value); }
+      }
+    }
+  }
+  return root;
+}
+
+String contextualSampleUser = null;
+def user = ctx.user instanceof Map ? ctx.user : null;
+if (user != null && user.name instanceof String) { user.name = user.name.trim(); }
+if (ctx.related instanceof Map && ctx.related.user instanceof List) {
+  for (int i = 0; i < ctx.related.user.size(); i++) { if (ctx.related.user.get(i) instanceof String) { ctx.related.user.set(i, ctx.related.user.get(i).trim()); } }
+}
+def userName = user != null ? user.name : ctx.get("user.name");
+def userDomain = user != null ? user.domain : ctx.get("user.domain");
+def userId = user != null ? user.id : ctx.get("user.id");
+String originalUserName = userName == null ? null : userName.toString();
+String userAlias = principalAlias(userName, userDomain, userId, params);
+if (userAlias != null) {
+  if (user != null) { user.name = userAlias; } else { ctx.put("user.name", userAlias); }
+  if (originalUserName != null && originalUserName.equalsIgnoreCase("sampleuser")) { contextualSampleUser = userAlias; }
+}
+if (userId != null && params.sids.containsKey(userId.toString())) {
+  if (user != null) { user.id = params.sids.get(userId.toString()); } else { ctx.put("user.id", params.sids.get(userId.toString())); }
+}
+def eventData = null;
+if (ctx.winlog instanceof Map && ctx.winlog.event_data instanceof Map) { eventData = ctx.winlog.event_data; }
+else if (ctx.get("winlog.event_data") instanceof Map) { eventData = ctx.get("winlog.event_data"); }
+if (eventData != null) {
+  for (String prefix : ["Target", "Subject"]) {
+    String nameKey = prefix + "UserName"; String domainKey = prefix + "DomainName"; String sidKey = prefix + "UserSid";
+    def originalName = eventData.get(nameKey); def originalDomain = eventData.get(domainKey); def originalSid = eventData.get(sidKey);
+    String alias = principalAlias(originalName, originalDomain, originalSid, params);
+    if (alias != null && originalName != null) { eventData.put(nameKey, alias); }
+    if (originalSid != null && params.sids.containsKey(originalSid.toString())) { eventData.put(sidKey, params.sids.get(originalSid.toString())); }
+    if (originalName != null && originalName.toString().equalsIgnoreCase("sampleuser") && contextualSampleUser == null) { contextualSampleUser = alias; }
+  }
+}
+Map workingParams = params;
+if (contextualSampleUser != null) {
+  Map identities = new HashMap(params.identities); identities.put("sampleuser", contextualSampleUser);
+  workingParams = new HashMap(params); workingParams.put("identities", identities);
+}
+scrubNode(ctx, workingParams);

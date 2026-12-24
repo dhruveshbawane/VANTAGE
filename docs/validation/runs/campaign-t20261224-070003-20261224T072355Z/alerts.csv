@@ -1,0 +1,24 @@
+time,source_event_time,rule,rule_id,severity,raised_by,scenario,class,host,source,destination
+2026-12-24T07:03:35.544Z,2026-12-24T07:03:35.537Z,VANTAGE System Discovery From a Web Server Shell,c8afe477-9063-554b-8019-4982226f19fe,high,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T07:03:41.455Z,2026-12-24T07:03:01.755Z,VANTAGE Web Server Process Started a Shell,cce89230-da15-5878-a2d3-32393aa72186,high,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T07:03:48.061Z,2026-12-24T07:03:01.871Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:48.063Z,2026-12-24T07:03:01.867Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:48.064Z,2026-12-24T07:03:01.869Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:50.485Z,2026-12-24T07:03:01.950Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:53.540Z,2026-12-24T07:03:01.942Z,VANTAGE IDS Vulnerability Scanner Identified,7d8b0fe5-2c42-570b-9664-e61aa67279d2,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:53.542Z,2026-12-24T07:03:01.942Z,VANTAGE IDS Vulnerability Scanner Identified,7d8b0fe5-2c42-570b-9664-e61aa67279d2,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:53.545Z,2026-12-24T07:02:36.790Z,VANTAGE ASP.NET Runtime Compiled VB.NET Code,fca826de-ba6c-571c-b2aa-9c4ea355c93d,low,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T07:03:53.564Z,2026-12-24T07:03:01.910Z,VANTAGE IIS Cookieless Path With Traversal (CVE-2026-105519 Traits),c33d93cd-6583-571e-ad32-326f0b664a8f,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T07:03:56.468Z,2026-12-24T07:03:56.465Z,VANTAGE ASP.NET Compile Followed by Unusual Child Process,987eae90-45dd-578f-b9ac-a628c189c23d,high,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T07:04:02.395Z,2026-12-24T07:03:41.945Z,VANTAGE IDS One Source Probes Several Hosts,a8716aaa-7c85-59f7-8a15-196caec92695,medium,scheduled,,unexpected,,192.0.2.10,
+2026-12-24T07:08:30.507Z,2026-12-24T07:03:01.000Z,VANTAGE Log4Shell-Style or OGNL Expression in a Web Request,4c94e128-6c31-5ab9-85cd-df85e3aa0900,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T07:08:36.447Z,2026-12-24T07:03:01.000Z,VANTAGE Path Traversal in a Web Request,99cf3ec1-1f48-5236-8c19-0178b9f0aa3f,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T07:08:36.469Z,2026-12-24T07:03:01.000Z,VANTAGE SQL Injection Pattern in a Web Request,dc839b8d-16f7-5bac-910c-d94f0384a2e9,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T07:08:42.572Z,2026-12-24T07:03:01.000Z,VANTAGE Web Server Scan With Many Failed Requests,0f7a8b06-9cb1-5437-aa39-a5bd05c2da8d,medium,scheduled,S10,traced to its test,,192.0.2.10,
+2026-12-24T07:08:48.489Z,2026-12-24T07:03:01.000Z,VANTAGE IIS Request With NemesIIS Traits (CVE-2026-142748),953af600-f2c5-5614-9397-94268d320f8b,high,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T07:08:51.568Z,2026-12-24T07:08:29.595Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:08:53.647Z,2026-12-24T07:08:53.643Z,VANTAGE IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits),9e5f27d8-d102-5dd9-920c-2fb901ad9d23,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T07:13:55.639Z,2026-12-24T07:11:19.787Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T07:13:56.648Z,2026-12-24T07:11:11.179Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,192.0.2.11,192.0.2.12
+2026-12-24T07:13:56.649Z,2026-12-24T07:10:21.402Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,withheld,192.0.2.12
+2026-12-24T07:13:56.649Z,2026-12-24T07:10:21.402Z,VANTAGE Multiple Destination Port Connections,e7b3bb9e-9077-4d07-9909-c679d503668f,medium,scheduled,,unexpected,,withheld,withheld

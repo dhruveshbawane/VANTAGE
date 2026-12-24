@@ -1,0 +1,19 @@
+{
+  "rule_id": "1ed45b22-74a7-441e-8613-4de9009612dc",
+  "type": "query",
+  "name": "VANTAGE Windows PowerShell Encoded Command Switch",
+  "description": "Detects common PowerShell encoded-command switches in process command-line telemetry. Validate the source integration and tune authorized administration software before enabling.",
+  "enabled": false,
+  "index": ["logs-*"],
+  "language": "kuery",
+  "query": "event.action: \"Process creation\" AND process.name: powershell.exe AND process.command_line: *EncodedCommand*",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": ["VANTAGE", "attack.execution", "attack.t1059.001"],
+  "threat": [{"framework": "MITRE ATT&CK", "tactic": {"id": "TA0002", "name": "Execution", "reference": "https://attack.mitre.org/tactics/TA0002/"}, "technique": [{"id": "T1059", "name": "Command and Scripting Interpreter", "reference": "https://attack.mitre.org/techniques/T1059/", "subtechnique": [{"id": "T1059.001", "name": "PowerShell", "reference": "https://attack.mitre.org/techniques/T1059/001/"}]}]}],
+  "false_positives": ["Approved software deployment and administration scripts"],
+  "references": [],
+  "actions": []
+}

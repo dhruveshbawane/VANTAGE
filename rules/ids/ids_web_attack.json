@@ -1,0 +1,53 @@
+{
+  "rule_id": "8b4b05e9-f3f9-53f2-b4f9-34f2fa520963",
+  "type": "threshold",
+  "language": "kuery",
+  "name": "VANTAGE IDS Web Attack Pattern",
+  "description": "Suricata saw attack text in an unencrypted web request: path traversal, SQL injection, Log4Shell or another web attack signature. Shows an attempt, not success. HTTPS is not visible.",
+  "enabled": false,
+  "index": [
+    "logs-*"
+  ],
+  "query": "data_stream.dataset: \"suricata.eve\" and not tags: \"authorised-scanner\" and suricata.eve.event_type: \"alert\" and (rule.id: (\"1000010\" or \"1000011\" or \"1000012\" or \"1000013\") or rule.category: \"Web Application Attack\") and not rule.name: *SCAN*",
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": [
+    "VANTAGE",
+    "Network IDS",
+    "Web"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0001",
+        "name": "Initial Access",
+        "reference": "https://attack.mitre.org/tactics/TA0001/"
+      },
+      "technique": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "reference": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    }
+  ],
+  "note": "1. Find the request: search the HTTP records with the same flow ID.\n2. Compare with the log of the web server.\n3. Look for alerts about the web server process.",
+  "false_positives": [
+    "Vulnerability scanners that are run on purpose"
+  ],
+  "references": [],
+  "actions": [],
+  "threshold": {
+    "field": [
+      "source.ip",
+      "destination.ip",
+      "rule.name"
+    ],
+    "value": 1,
+    "cardinality": []
+  }
+}

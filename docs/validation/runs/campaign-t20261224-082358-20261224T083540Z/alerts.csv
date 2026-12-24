@@ -1,0 +1,21 @@
+time,source_event_time,rule,rule_id,severity,raised_by,scenario,class,host,source,destination
+2026-12-24T08:28:31.691Z,2026-12-24T08:26:48.000Z,VANTAGE Log4Shell-Style or OGNL Expression in a Web Request,4c94e128-6c31-5ab9-85cd-df85e3aa0900,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T08:28:37.669Z,2026-12-24T08:26:48.000Z,VANTAGE Path Traversal in a Web Request,99cf3ec1-1f48-5236-8c19-0178b9f0aa3f,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T08:28:37.682Z,2026-12-24T08:28:37.677Z,VANTAGE System Discovery From a Web Server Shell,c8afe477-9063-554b-8019-4982226f19fe,high,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T08:28:37.686Z,2026-12-24T08:26:48.000Z,VANTAGE SQL Injection Pattern in a Web Request,dc839b8d-16f7-5bac-910c-d94f0384a2e9,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T08:28:43.643Z,2026-12-24T08:26:48.640Z,VANTAGE Web Server Process Wrote a Script or Program,1fe94c61-6a39-542d-94eb-46cc8e18bbc9,high,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T08:28:43.646Z,2026-12-24T08:25:50.584Z,VANTAGE Script File Created in a Web Folder,74648ab2-9c00-5b34-aff8-3cea69b92cfc,medium,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T08:28:43.649Z,2026-12-24T08:25:50.587Z,VANTAGE Script File Created in a Web Folder,74648ab2-9c00-5b34-aff8-3cea69b92cfc,medium,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T08:28:46.709Z,2026-12-24T08:26:48.520Z,VANTAGE Web Server Process Started a Shell,cce89230-da15-5878-a2d3-32393aa72186,high,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T08:28:46.764Z,2026-12-24T08:26:48.000Z,VANTAGE Web Server Scan With Many Failed Requests,0f7a8b06-9cb1-5437-aa39-a5bd05c2da8d,medium,scheduled,S10,traced to its test,,192.0.2.10,
+2026-12-24T08:28:55.765Z,2026-12-24T08:26:48.809Z,VANTAGE IIS Cookieless Path With Traversal (CVE-2026-105519 Traits),c33d93cd-6583-571e-ad32-326f0b664a8f,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T08:28:55.784Z,2026-12-24T08:28:55.780Z,VANTAGE IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits),9e5f27d8-d102-5dd9-920c-2fb901ad9d23,medium,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T08:28:55.789Z,2026-12-24T08:26:48.858Z,VANTAGE IDS Vulnerability Scanner Identified,7d8b0fe5-2c42-570b-9664-e61aa67279d2,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T08:28:55.790Z,2026-12-24T08:26:48.858Z,VANTAGE IDS Vulnerability Scanner Identified,7d8b0fe5-2c42-570b-9664-e61aa67279d2,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T08:28:55.800Z,2026-12-24T08:26:23.699Z,VANTAGE ASP.NET Runtime Compiled VB.NET Code,fca826de-ba6c-571c-b2aa-9c4ea355c93d,low,scheduled,S09,traced to its test,ENDPOINT-02,,
+2026-12-24T08:29:04.721Z,2026-12-24T08:26:48.763Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T08:29:04.721Z,2026-12-24T08:26:48.766Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T08:29:04.721Z,2026-12-24T08:26:48.767Z,VANTAGE IDS Web Attack Pattern,8b4b05e9-f3f9-53f2-b4f9-34f2fa520963,medium,scheduled,S10,traced to its test,,192.0.2.10,192.0.2.12
+2026-12-24T08:29:04.727Z,2026-12-24T08:26:48.866Z,VANTAGE IDS Service and Port Enumeration,96df8458-572f-5839-9b0b-9cf7a5fbe95a,medium,scheduled,,unexpected,,192.0.2.10,192.0.2.12
+2026-12-24T08:29:07.713Z,2026-12-24T08:26:48.000Z,VANTAGE IIS Request With NemesIIS Traits (CVE-2026-142748),953af600-f2c5-5614-9397-94268d320f8b,high,scheduled,S10,traced to its test,ENDPOINT-02,192.0.2.10,192.0.2.12
+2026-12-24T08:29:07.763Z,2026-12-24T08:29:07.751Z,VANTAGE ASP.NET Compile Followed by Unusual Child Process,987eae90-45dd-578f-b9ac-a628c189c23d,high,scheduled,S09,traced to its test,ENDPOINT-02,,

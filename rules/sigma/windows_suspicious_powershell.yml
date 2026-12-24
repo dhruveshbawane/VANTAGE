@@ -1,0 +1,27 @@
+title: VANTAGE Windows PowerShell With Encoded Command Argument
+id: 1ed45b22-74a7-441e-8613-4de9009612dc
+status: test
+description: Detects PowerShell process command lines using common encoded-command switches; validate telemetry and tuning before enabling.
+references: []
+author: VANTAGE Detection Engineering
+date: 2026/12/11
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_switch:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -EncodedCommand '
+      - ' -e '
+  condition: selection_image and selection_switch
+falsepositives:
+  - Approved software deployment and administration scripts
+level: medium

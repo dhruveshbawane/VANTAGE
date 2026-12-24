@@ -1,0 +1,16 @@
+{
+  "comment": "How scripts/validate-detections.py recognises a controlled test. Account patterns are compared after trimming. A threshold alert counts only if the test events alone reach the threshold.",
+  "since": "2026-12-21T00:00:00Z",
+  "test_account": "^(LAB-TEST-USER-\\d+|VANTAGE[_-](Test|Evidence|InvalidEvidence|Invalid|anon)[\\w-]*)$",
+  "rules": {
+    "windows_powershell_encoded_command": {"attribute": "encoded_command", "pattern": "^(Get-Service|Get-Date|Get-Process|Write-Output)\\b[ \\w|'-]*$"},
+    "windows_failed_logon": {"attribute": "account", "field": "user.name"},
+    "windows_failed_logon_threshold": {"attribute": "account", "field": "user.name"},
+    "windows_service_installation": {"attribute": "field", "field": "winlog.event_data.ServiceName", "pattern": "^(DOMAIN-01|VANTAGE) (Evidence |Temporary )?Validation Service$"},
+    "windows_new_account": {"attribute": "account", "field": "user.target.name"},
+    "windows_privileged_group_change": {"attribute": "member_of_new_account"},
+    "linux_ssh_auth_failure": {"attribute": "account", "field": "user.name"},
+    "linux_systemd_service_persistence": {"attribute": "field", "field": "file.path", "pattern": "^/etc/systemd/system/vantage-test-[0-9a-f]{8}\\.service(\\.d/override\\.conf)?$"},
+    "network_port_sweep_threshold": {"attribute": "ports", "ports": [8081, 8082, 8083, 8084, 8085, 8086, 8087, 8088, 8089, 8090, 8091, 8092], "process": "powershell.exe"}
+  }
+}

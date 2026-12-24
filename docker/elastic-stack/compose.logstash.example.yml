@@ -1,0 +1,30 @@
+# Example overlay. Copy to compose.logstash.yml and set the variables in .env.
+services:
+  logstash:
+    image: docker.elastic.co/logstash/logstash:9.6.0
+    container_name: vantage-logstash
+    restart: unless-stopped
+    environment:
+      LS_JAVA_OPTS: -Xms1g -Xmx1g
+      LS_OUTPUT_API_KEY: ${LS_OUTPUT_API_KEY:?Set the Fleet-generated Logstash writer key in protected logstash.env}
+    volumes:
+      - ../../operator-package/logstash/vantage-elastic-agent.conf.template:/usr/share/logstash/pipeline/logstash.conf:ro
+      - ../../config/certificates/runtime/ca.crt:/usr/share/logstash/certs/vantage-ca.crt:ro
+      - ../../config/certificates/logstash-server/logstash-server.crt:/usr/share/logstash/certs/logstash-server.crt:ro
+    secrets:
+      - logstash_server_key
+    ports:
+      - "${VANTAGE_LAB_IP:?Set the lab address}:5044:5044"
+    mem_limit: 1536m
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - vantage
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+secrets:
+  logstash_server_key:
+    file: ${LOGSTASH_SERVER_KEY_FILE:?Set an absolute key-file path in logstash.env}

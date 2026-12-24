@@ -1,0 +1,20 @@
+{
+  "rule_id": "54eaf3b1-0d35-4d28-a41c-6bf6cd1a8a70",
+  "type": "threshold",
+  "name": "VANTAGE Windows Failed Logons by Source",
+  "description": "Alerts when one source IP causes at least five failed logons (4625, or 4771 on a domain controller) in one rule window. Loopback addresses are left out because they do not identify a source. Event 4776 has no source address and cannot be counted here.",
+  "enabled": false,
+  "index": ["logs-*"],
+  "language": "kuery",
+  "query": "winlog.channel: \"Security\" and event.code: (\"4625\" or \"4771\") and not source.ip: (\"127.0.0.1\" or \"::1\")",
+  "threshold": {"field": ["source.ip"], "value": 5},
+  "from": "now-6m",
+  "interval": "5m",
+  "risk_score": 47,
+  "severity": "medium",
+  "tags": ["VANTAGE", "attack.credential_access", "attack.t1110.001"],
+  "threat": [{"framework": "MITRE ATT&CK", "tactic": {"id": "TA0006", "name": "Credential Access", "reference": "https://attack.mitre.org/tactics/TA0006/"}, "technique": [{"id": "T1110", "name": "Brute Force", "reference": "https://attack.mitre.org/techniques/T1110/", "subtechnique": [{"id": "T1110.001", "name": "Password Guessing", "reference": "https://attack.mitre.org/techniques/T1110/001/"}]}]}],
+  "false_positives": ["User typo burst", "Stale service credentials"],
+  "references": [],
+  "actions": []
+}

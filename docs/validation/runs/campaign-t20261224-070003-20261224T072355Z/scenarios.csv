@@ -1,0 +1,41 @@
+scenario,how,rule,script_executed,source_event_received,alert_generated,alert_correlated,cleanup_verified,test_events,alerts,repeated_alerts,manual_alerts
+S09,built in,ASP.NET Runtime Compiled VB.NET Code,yes,yes,yes,yes,yes,1,1,0,0
+S09,built in,ASP.NET Compile Followed by Unusual Child Process,yes,yes,yes,yes,yes,2,1,0,0
+S09,built in,Web Server Process Started a Shell,yes,yes,yes,yes,yes,1,1,0,0
+S09,built in,System Discovery From a Web Server Shell,yes,yes,yes,yes,yes,2,1,0,0
+S09,built in,Web Server Process Wrote a Script or Program,yes,NO,NO,NO,yes,0,0,0,0
+S09,built in,Script File Created in a Web Folder,yes,NO,NO,NO,yes,0,0,0,0
+S10,built in,Path Traversal in a Web Request,yes,yes,yes,yes,yes,1,1,0,0
+S10,built in,SQL Injection Pattern in a Web Request,yes,yes,yes,yes,yes,1,1,0,0
+S10,built in,Log4Shell-Style or OGNL Expression in a Web Request,yes,yes,yes,yes,yes,1,1,0,0
+S10,built in,IIS Request With NemesIIS Traits (CVE-2026-142748),yes,yes,yes,yes,yes,1,1,0,0
+S10,built in,IIS Cookieless Path With Traversal (CVE-2026-105519 Traits),yes,yes,yes,yes,yes,1,1,0,0
+S10,built in,IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits),yes,yes,yes,yes,yes,2,1,0,0
+S10,built in,Web Server Scan With Many Failed Requests,yes,yes,yes,yes,yes,29,1,0,0
+S10,built in,IDS Web Attack Pattern,yes,yes,yes,yes,yes,3,3,0,0
+S10,built in,IDS Vulnerability Scanner Identified,yes,yes,yes,yes,yes,2,2,0,0
+S01,builtin,windows_failed_logon,no,-,-,-,-,0,0,0,0
+S02,builtin,windows_failed_logon,no,-,-,-,-,0,0,0,0
+S02,builtin,windows_failed_logon_threshold,no,-,-,-,-,0,0,0,0
+S03,builtin,windows_new_account,no,-,-,-,-,0,0,0,0
+S03,builtin,windows_privileged_group_change,no,-,-,-,-,0,0,0,0
+S04,builtin,windows_new_account,no,-,-,-,-,0,0,0,0
+S04,builtin,windows_privileged_group_change,no,-,-,-,-,0,0,0,0
+S05,builtin,network_port_sweep_threshold,no,-,-,-,-,0,0,0,0
+S06,builtin,smb_many_targets,no,-,-,-,-,0,0,0,0
+S07,builtin,suspicious_scheduled_task,no,-,-,-,-,0,0,0,0
+S08,builtin,defender_exclusion,no,-,-,-,-,0,0,0,0
+S11,builtin,ids_port_scan,no,-,-,-,-,0,0,0,0
+S11,builtin,ids_many_ports,no,-,-,-,-,0,0,0,0
+S11,builtin,ids_unlisted_machine,no,-,-,-,-,0,0,0,0
+S11,builtin,ids_service_enumeration,no,-,-,-,-,0,0,0,0
+S12,builtin,ids_authorised_scan,no,-,-,-,-,0,0,0,0
+S20,script,windows_powershell_encoded_command,no,-,-,-,-,0,0,0,0
+S21,script,windows_service_installation,no,-,-,-,-,0,0,0,0
+S22,script,linux_ssh_auth_failure,no,-,-,-,-,0,0,0,0
+S23,operator,ids_vulnerability_scanner,no,-,-,-,-,0,0,0,0
+S23,operator,ids_attack_signature,no,-,-,-,-,0,0,0,0
+S23,operator,ids_many_signatures,no,-,-,-,-,0,0,0,0
+S24,script,ids_port_scan,no,-,-,-,-,0,0,0,0
+S24,script,ids_many_ports,no,-,-,-,-,0,0,0,0
+S24,script,ids_service_enumeration,no,-,-,-,-,0,0,0,0

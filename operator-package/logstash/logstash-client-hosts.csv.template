@@ -1,0 +1,3 @@
+# Copy to secrets/logstash-client-hosts.csv, remove this line,
+# and add only reviewed host/IP pairs after endpoint inspection and reservation.
+# Format: hostname,IPv4

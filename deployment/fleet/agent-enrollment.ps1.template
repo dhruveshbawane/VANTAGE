@@ -1,0 +1,6 @@
+# Template only: retrieve the complete enrollment command from Kibana Fleet at run time.
+# Run elevated on the dedicated Windows lab endpoint. Never save a token in this file.
+# 1. Verify the Elastic Agent 9.6.0 package signature and SHA-256.
+# 2. Open an elevated PowerShell session with history/transcription handled by policy.
+# 3. Paste the Fleet-generated install command from the approved Kibana session.
+# 4. Verify Get-Service Elastic Agent and endpoint health in Fleet.

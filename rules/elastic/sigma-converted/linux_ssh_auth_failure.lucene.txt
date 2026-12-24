@@ -1,0 +1,1 @@
+process.name:sshd* AND (message:*Failed* AND message:*password*)

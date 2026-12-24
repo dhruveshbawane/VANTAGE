@@ -1,0 +1,2 @@
+step,status,attempts,start,end,events_in_elastic
+Scenario S28: Slow port scan by an authorised scanner,done,1,2026-12-24T11:34:12Z,2026-12-24T11:36:28Z,events for ids_authorised_scan: 1

@@ -1,0 +1,3 @@
+step,status,attempts,start,end,events_in_elastic
+Scenario S20: Encoded PowerShell command,done,1,2026-12-23T21:06:06Z,2026-12-23T21:06:29Z,events for windows_powershell_encoded_command: 1
+Scenario S21: Service installation,done,1,2026-12-23T21:06:56Z,2026-12-23T21:07:34Z,events for windows_service_installation: 1

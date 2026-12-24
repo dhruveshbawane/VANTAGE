@@ -1,0 +1,3 @@
+time,source_event_time,rule,rule_id,severity,raised_by,scenario,class,host,source,destination
+2026-12-24T14:14:36.973Z,2026-12-24T14:11:49.936Z,VANTAGE Linux Systemd Service Created or Changed,0eaeb9db-bd2c-5c03-b548-9bcb9b2370ac,medium,scheduled,S31,traced to its test,ENDPOINT-03,,
+2026-12-24T14:14:36.975Z,2026-12-24T14:11:57.957Z,VANTAGE Linux Systemd Service Created or Changed,0eaeb9db-bd2c-5c03-b548-9bcb9b2370ac,medium,scheduled,S31,traced to its test,ENDPOINT-03,,

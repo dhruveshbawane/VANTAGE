@@ -1,0 +1,3 @@
+step,status,attempts,start,end,events_in_elastic
+"Step 2 without the domain controller: account, group and ports",done,1,2026-12-24T12:45:22Z,2026-12-24T12:46:01Z,Windows 10 security log: 1; Windows 10 network connections: 12
+"Step 3 without the domain controller: SMB, task and Defender",done,1,2026-12-24T12:46:11Z,2026-12-24T12:46:29Z,Windows 10 network connections: 2

@@ -1,0 +1,123 @@
+name: vantage
+services:
+  elasticsearch:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.6.0
+    restart: unless-stopped
+    environment:
+      node.name: vantage-es01
+      cluster.name: vantage-lab
+      discovery.type: single-node
+      path.repo: /usr/share/elasticsearch/snapshots
+      xpack.security.enabled: "true"
+      xpack.security.autoconfiguration.enabled: "false"
+      xpack.security.http.ssl.enabled: "true"
+      xpack.security.http.ssl.certificate: certs/es.crt
+      xpack.security.http.ssl.key: certs/es.key
+      xpack.security.http.ssl.certificate_authorities: certs/ca.crt
+      xpack.security.transport.ssl.enabled: "true"
+      xpack.security.transport.ssl.verification_mode: certificate
+      xpack.security.transport.ssl.certificate: certs/es.crt
+      xpack.security.transport.ssl.key: certs/es.key
+      xpack.security.transport.ssl.certificate_authorities: certs/ca.crt
+      bootstrap.memory_lock: "false"
+      ES_JAVA_OPTS: -Xms3g -Xmx3g
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:?Create .env first}
+    volumes:
+      - ../../data/elasticsearch:/usr/share/elasticsearch/data
+      - ../../data/snapshots:/usr/share/elasticsearch/snapshots
+      - ../../config/certificates/runtime:/usr/share/elasticsearch/config/certs:ro
+    mem_limit: 5g
+    cpus: 4.0
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - vantage
+    healthcheck:
+      test: ["CMD-SHELL", "curl --silent --show-error --fail --cacert /usr/share/elasticsearch/config/certs/ca.crt -u elastic:$${ELASTIC_PASSWORD} https://localhost:9200/_cluster/health?wait_for_status=yellow >/dev/null"]
+      interval: 20s
+      timeout: 10s
+      retries: 30
+      start_period: 90s
+
+  kibana-credentials:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.6.0
+    restart: "no"
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        until curl --silent --fail --cacert /usr/share/elasticsearch/config/certs/ca.crt -u "elastic:$${ELASTIC_PASSWORD}" https://elasticsearch:9200/ >/dev/null; do sleep 5; done
+        curl --silent --show-error --fail --cacert /usr/share/elasticsearch/config/certs/ca.crt \
+          -u "elastic:$${ELASTIC_PASSWORD}" -H 'Content-Type: application/json' \
+          -X POST https://elasticsearch:9200/_security/user/kibana_system/_password \
+          -d "{\"password\":\"$${KIBANA_SYSTEM_PASSWORD}\"}" >/dev/null
+    environment:
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:?Create .env first}
+      KIBANA_SYSTEM_PASSWORD: ${KIBANA_SYSTEM_PASSWORD:?Create .env first}
+    volumes:
+      - ../../config/certificates/runtime:/usr/share/elasticsearch/config/certs:ro
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    networks:
+      - vantage
+    security_opt:
+      - no-new-privileges:true
+
+  kibana:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    image: docker.elastic.co/kibana/kibana:9.6.0
+    restart: unless-stopped
+    environment:
+      SERVER_NAME: example-siem
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 5601
+      SERVER_SSL_ENABLED: "true"
+      SERVER_SSL_CERTIFICATE: /usr/share/kibana/config/certs/kibana.crt
+      SERVER_SSL_KEY: /usr/share/kibana/config/certs/kibana.key
+      ELASTICSEARCH_HOSTS: '["https://elasticsearch:9200"]'
+      ELASTICSEARCH_USERNAME: kibana_system
+      ELASTICSEARCH_PASSWORD: ${KIBANA_SYSTEM_PASSWORD:?Create .env first}
+      ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES: /usr/share/kibana/config/certs/ca.crt
+      ELASTICSEARCH_SSL_VERIFICATIONMODE: full
+      XPACK_SECURITY_ENCRYPTIONKEY: ${KIBANA_SECURITY_KEY:?Create .env first}
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: ${KIBANA_SAVED_OBJECTS_KEY:?Create .env first}
+      XPACK_REPORTING_ENCRYPTIONKEY: ${KIBANA_REPORTING_KEY:?Create .env first}
+    volumes:
+      - ../../config/certificates/runtime:/usr/share/kibana/config/certs:ro
+    mem_limit: 2g
+    cpus: 2.0
+    depends_on:
+      kibana-credentials:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "curl --silent --fail --output /dev/null --cacert /usr/share/kibana/config/certs/ca.crt https://localhost:5601/api/status"]
+      interval: 20s
+      timeout: 10s
+      retries: 30
+      start_period: 90s
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - vantage
+
+networks:
+  vantage:
+    driver: bridge

@@ -1,0 +1,17 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S09,VANTAGE ASP.NET Runtime Compiled VB.NET Code,b32bd32cf03d,2026-12-24T07:03:53.545Z,low,traced,1,2026-12-24T07:02:36.790Z,AaKm22CUer-M
+S09,VANTAGE ASP.NET Compile Followed by Unusual Child Process,9c3f7e4e2425,2026-12-24T07:03:56.468Z,high,traced,2,2026-12-24T07:02:36.790Z,AaKm22CUer-M AaKm3GCUer-M
+S09,VANTAGE Web Server Process Started a Shell,1250c8908156,2026-12-24T07:03:41.455Z,high,traced,1,2026-12-24T07:03:01.755Z,AaKm3GCUer-M
+S09,VANTAGE System Discovery From a Web Server Shell,b0cee5b920bc,2026-12-24T07:03:35.544Z,high,traced,2,2026-12-24T07:03:01.755Z,AaKm3GCUer-M AaKm3GCUer-M
+S10,VANTAGE Path Traversal in a Web Request,07f1a8ef43a8,2026-12-24T07:08:36.447Z,medium,traced,1,2026-12-24T07:03:01.000Z,AaKm3WCUer-M
+S10,VANTAGE SQL Injection Pattern in a Web Request,8ea581df0917,2026-12-24T07:08:36.469Z,medium,traced,1,2026-12-24T07:03:01.000Z,AaKm3WCUer-M
+S10,VANTAGE Log4Shell-Style or OGNL Expression in a Web Request,02350e36e87a,2026-12-24T07:08:30.507Z,medium,traced,1,2026-12-24T07:03:01.000Z,AaKm3WCUer-M
+S10,VANTAGE IIS Request With NemesIIS Traits (CVE-2026-142748),0794e58a8e65,2026-12-24T07:08:48.489Z,high,traced,1,2026-12-24T07:03:01.000Z,AaKm3WCUer-M
+S10,VANTAGE IIS Cookieless Path With Traversal (CVE-2026-105519 Traits),e81075d59b57,2026-12-24T07:03:53.564Z,medium,traced,1,2026-12-24T07:03:01.910Z,AaKm3GCUer-M
+S10,VANTAGE IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits),72f3e21c0faa,2026-12-24T07:08:53.647Z,medium,traced,2,2026-12-24T07:03:01.000Z,AaKm3WCUer-M AaKm3WCUer-M
+S10,VANTAGE Web Server Scan With Many Failed Requests,c9bf572223e5,2026-12-24T07:08:42.572Z,medium,traced,29,2026-12-24T07:03:01.000Z,AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M AaKm3WCUer-M
+S10,VANTAGE IDS Web Attack Pattern,c9d99bf4dfde,2026-12-24T07:03:48.061Z,medium,traced,1,2026-12-24T07:03:01.871Z,AaKm3GCUer-M
+S10,VANTAGE IDS Web Attack Pattern,fa2034f8672d,2026-12-24T07:03:48.063Z,medium,traced,1,2026-12-24T07:03:01.867Z,AaKm3GCUer-M
+S10,VANTAGE IDS Web Attack Pattern,5b368a87e81f,2026-12-24T07:03:48.064Z,medium,traced,1,2026-12-24T07:03:01.869Z,AaKm3GCUer-M
+S10,VANTAGE IDS Vulnerability Scanner Identified,346579496154,2026-12-24T07:03:53.540Z,medium,traced,1,2026-12-24T07:03:01.942Z,AaKm3GCUer-M
+S10,VANTAGE IDS Vulnerability Scanner Identified,b28fadfc8885,2026-12-24T07:03:53.542Z,medium,traced,1,2026-12-24T07:03:01.942Z,AaKm3GCUer-M

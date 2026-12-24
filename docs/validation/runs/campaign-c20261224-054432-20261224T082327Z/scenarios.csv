@@ -1,0 +1,41 @@
+scenario,how,rule,script_executed,source_event_received,alert_generated,alert_correlated,cleanup_verified,test_events,alerts,repeated_alerts,manual_alerts
+S01,built in,Windows Failed Logon Event,yes,yes,yes,yes,yes,7,7,0,0
+S02,built in,Windows Failed Logon Event,yes,yes,yes,yes,yes,6,6,0,0
+S02,built in,Windows Failed Logons by Source,yes,yes,yes,yes,yes,6,1,0,0
+S03,built in,Windows Account Created,yes,yes,yes,yes,yes,1,1,0,0
+S03,built in,Windows Security Group Membership Changed,yes,yes,yes,yes,yes,1,1,0,0
+S04,built in,Windows Account Created,yes,yes,yes,yes,yes,1,1,0,0
+S04,built in,Windows Security Group Membership Changed,yes,yes,yes,yes,yes,1,1,0,0
+S05,built in,Multiple Destination Port Connections,yes,yes,yes,yes,yes,12,1,0,0
+S06,built in,SMB Connections to Several Hosts,yes,yes,yes,yes,yes,3,1,0,0
+S07,built in,Suspicious Scheduled Task Created,yes,yes,yes,yes,yes,1,1,0,0
+S08,built in,Defender Exclusion Added,yes,yes,yes,yes,yes,1,1,0,0
+S09,built in,ASP.NET Runtime Compiled VB.NET Code,yes,yes,yes,yes,yes,1,1,0,0
+S09,built in,ASP.NET Compile Followed by Unusual Child Process,yes,yes,NO,NO,yes,2,0,0,0
+S09,built in,Web Server Process Started a Shell,yes,yes,yes,yes,yes,1,1,0,0
+S09,built in,System Discovery From a Web Server Shell,yes,yes,yes,yes,yes,2,1,0,0
+S09,built in,Web Server Process Wrote a Script or Program,yes,NO,NO,NO,yes,0,0,0,0
+S09,built in,Script File Created in a Web Folder,yes,NO,NO,NO,yes,0,0,0,0
+S10,built in,Path Traversal in a Web Request,yes,yes,yes,yes,yes,1,1,0,0
+S10,built in,SQL Injection Pattern in a Web Request,yes,yes,yes,yes,yes,1,1,0,0
+S10,built in,Log4Shell-Style or OGNL Expression in a Web Request,yes,yes,yes,yes,yes,1,1,0,0
+S10,built in,IIS Request With NemesIIS Traits (CVE-2026-142748),yes,yes,yes,yes,yes,1,1,0,0
+S10,built in,IIS Cookieless Path With Traversal (CVE-2026-105519 Traits),yes,yes,NO,NO,yes,1,0,0,0
+S10,built in,IIS Short File Name Probe Then Partial Content (CVE-2026-145705 Traits),yes,yes,yes,yes,yes,2,1,0,0
+S10,built in,Web Server Scan With Many Failed Requests,yes,yes,yes,yes,yes,29,1,0,0
+S10,built in,IDS Web Attack Pattern,yes,yes,yes,yes,yes,3,3,0,0
+S10,built in,IDS Vulnerability Scanner Identified,yes,yes,yes,yes,yes,2,2,0,0
+S20,script,Windows PowerShell Encoded Command Switch,yes,yes,yes,yes,yes,1,1,0,0
+S21,script,Windows Service Installation,yes,yes,yes,yes,yes,1,1,0,0
+S22,script,Linux SSH Authentication Failure,yes,yes,yes,yes,yes,2,2,0,0
+S24,script,IDS Port Scan,yes,yes,yes,yes,yes,1,1,0,0
+S24,script,IDS Connections to Many Ports,yes,yes,yes,yes,yes,32,1,0,0
+S24,script,IDS Service and Port Enumeration,yes,yes,yes,yes,yes,2,1,0,0
+S11,builtin,ids_port_scan,no,-,-,-,-,0,0,0,0
+S11,builtin,ids_many_ports,no,-,-,-,-,0,0,0,0
+S11,builtin,ids_unlisted_machine,no,-,-,-,-,0,0,0,0
+S11,builtin,ids_service_enumeration,no,-,-,-,-,0,0,0,0
+S12,builtin,ids_authorised_scan,no,-,-,-,-,0,0,0,0
+S23,operator,ids_vulnerability_scanner,no,-,-,-,-,0,0,0,0
+S23,operator,ids_attack_signature,no,-,-,-,-,0,0,0,0
+S23,operator,ids_many_signatures,no,-,-,-,-,0,0,0,0

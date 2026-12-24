@@ -1,0 +1,2 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S12,VANTAGE IDS Authorised Scan Recorded,0bdd6928ca17,2026-12-24T17:19:05.494Z,low,traced,2,2026-12-24T17:18:11.825Z,AaKpD1UX3-QP AaKpD1UX3-QP

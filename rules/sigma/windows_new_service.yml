@@ -1,0 +1,19 @@
+title: VANTAGE Windows Service Installation
+id: 0d98e6e2-a226-4ae2-8fd9-76086f846214
+status: test
+description: Detects Windows System event 7045 for analyst review; validate authorized software installation context.
+author: VANTAGE Detection Engineering
+date: 2026/12/11
+tags:
+  - attack.persistence
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  condition: selection
+falsepositives:
+  - Approved driver or software installation
+level: medium

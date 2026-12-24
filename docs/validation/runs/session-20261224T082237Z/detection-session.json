@@ -1,0 +1,579 @@
+{
+  "since": "2026-12-24T05:44:32Z",
+  "generated": "2026-12-24T08:22Z",
+  "scenarios": [
+    {
+      "scenario": "One failed local logon",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "event_code": "4625",
+      "host": "ENDPOINT-02",
+      "events": 21,
+      "alerts": 21,
+      "events_without_alert": 0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "Failed domain logon seen by the domain controller",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "event_code": "4771",
+      "host": "AD-SERVER-01",
+      "events": 6,
+      "alerts": 6,
+      "events_without_alert": 0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "Six failed network logons from one source",
+      "rule": "VANTAGE Windows Failed Logons by Source",
+      "event_code": "4625",
+      "host": "ENDPOINT-01",
+      "events": 0,
+      "alerts": 0,
+      "events_without_alert": null,
+      "result": "NO EVENTS"
+    },
+    {
+      "scenario": "Six failed domain logons from one source",
+      "rule": "VANTAGE Windows Failed Logons by Source",
+      "event_code": "4771",
+      "host": "AD-SERVER-01",
+      "events": 6,
+      "alerts": 1,
+      "events_without_alert": null,
+      "result": "PASS"
+    },
+    {
+      "scenario": "Test account added to local Administrators",
+      "rule": "VANTAGE Windows Security Group Membership Changed",
+      "event_code": "4732",
+      "host": "ENDPOINT-02",
+      "events": 3,
+      "alerts": 3,
+      "events_without_alert": 0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "Test account added to a domain group",
+      "rule": "VANTAGE Windows Security Group Membership Changed",
+      "event_code": "4728",
+      "host": "AD-SERVER-01",
+      "events": 1,
+      "alerts": 1,
+      "events_without_alert": 0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "Connections to 12 ports of one host",
+      "rule": "VANTAGE Multiple Destination Port Connections",
+      "event_code": "3",
+      "host": "ENDPOINT-02",
+      "events": 36,
+      "alerts": 3,
+      "events_without_alert": null,
+      "result": "PASS"
+    },
+    {
+      "scenario": "Default group of a new local account stays quiet",
+      "rule": "VANTAGE Windows Security Group Membership Changed",
+      "event_code": "4728",
+      "host": "any",
+      "events": 3,
+      "alerts": 0,
+      "events_without_alert": null,
+      "result": "PASS"
+    }
+  ],
+  "alerts": [
+    {
+      "alert_time": "2026-12-24T07:44:00.658Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "d3a910194d65",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:40:33.553Z",
+      "last_event": "2026-12-24T07:40:33.553Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:44:00.691Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "e0c4e70f0207",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:40:34.474Z",
+      "last_event": "2026-12-24T07:40:34.474Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:44:00.706Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "79fcd946f8d3",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:40:36.202Z",
+      "last_event": "2026-12-24T07:40:36.202Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:44:00.708Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "21f2a8689ce2",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:40:37.948Z",
+      "last_event": "2026-12-24T07:40:37.948Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:44:00.709Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "e511268fc94e",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:40:39.682Z",
+      "last_event": "2026-12-24T07:40:39.682Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:44:00.710Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "1d07d2932285",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:40:41.419Z",
+      "last_event": "2026-12-24T07:40:41.419Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:44:00.712Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "15205820fe46",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:40:43.153Z",
+      "last_event": "2026-12-24T07:40:43.153Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:44:00.717Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "18ef19446797",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:43:54.301Z",
+      "last_event": "2026-12-24T07:43:54.301Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:44:00.722Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "ce1c1d58496a",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:43:55.065Z",
+      "last_event": "2026-12-24T07:43:55.065Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:48:55.470Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "42120017dff7",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:43:56.808Z",
+      "last_event": "2026-12-24T07:43:56.808Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:48:55.471Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "5f88b8784357",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:43:58.537Z",
+      "last_event": "2026-12-24T07:43:58.537Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:48:55.472Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "24e86b2ebe36",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:44:00.268Z",
+      "last_event": "2026-12-24T07:44:00.268Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:48:55.473Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "62651332dc7b",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:44:02.011Z",
+      "last_event": "2026-12-24T07:44:02.011Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:48:55.474Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "1643d6657f39",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T07:44:03.738Z",
+      "last_event": "2026-12-24T07:44:03.738Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.672Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "49d8bd8e1220",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T08:06:27.593Z",
+      "last_event": "2026-12-24T08:06:27.593Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.674Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "feb13deeb328",
+      "hosts": [
+        "AD-SERVER-01"
+      ],
+      "event_codes": {
+        "4771": 1
+      },
+      "first_event": "2026-12-24T08:06:27.666Z",
+      "last_event": "2026-12-24T08:06:27.666Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.674Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "83741edda95a",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T08:06:27.679Z",
+      "last_event": "2026-12-24T08:06:27.679Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.675Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "e497a5950a52",
+      "hosts": [
+        "AD-SERVER-01"
+      ],
+      "event_codes": {
+        "4771": 1
+      },
+      "first_event": "2026-12-24T08:06:28.702Z",
+      "last_event": "2026-12-24T08:06:28.702Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.676Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "80c1cc7fdf61",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T08:06:28.707Z",
+      "last_event": "2026-12-24T08:06:28.707Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.677Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "bc0003124207",
+      "hosts": [
+        "AD-SERVER-01"
+      ],
+      "event_codes": {
+        "4771": 1
+      },
+      "first_event": "2026-12-24T08:06:29.730Z",
+      "last_event": "2026-12-24T08:06:29.730Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.679Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "3b9a0e0fb973",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T08:06:29.736Z",
+      "last_event": "2026-12-24T08:06:29.736Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.679Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "c354fa2a5604",
+      "hosts": [
+        "AD-SERVER-01"
+      ],
+      "event_codes": {
+        "4771": 1
+      },
+      "first_event": "2026-12-24T08:06:30.761Z",
+      "last_event": "2026-12-24T08:06:30.761Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.680Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "2cfd8f4bf287",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T08:06:30.767Z",
+      "last_event": "2026-12-24T08:06:30.767Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.681Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "088a6bcbd32d",
+      "hosts": [
+        "AD-SERVER-01"
+      ],
+      "event_codes": {
+        "4771": 1
+      },
+      "first_event": "2026-12-24T08:06:31.789Z",
+      "last_event": "2026-12-24T08:06:31.789Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.682Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "4be3cb1a0aa8",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T08:06:31.794Z",
+      "last_event": "2026-12-24T08:06:31.794Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.683Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "363b41fe4f6f",
+      "hosts": [
+        "AD-SERVER-01"
+      ],
+      "event_codes": {
+        "4771": 1
+      },
+      "first_event": "2026-12-24T08:06:32.831Z",
+      "last_event": "2026-12-24T08:06:32.831Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:55.684Z",
+      "rule": "VANTAGE Windows Failed Logon Event",
+      "alert_id": "4cf8043d2e59",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4625": 1
+      },
+      "first_event": "2026-12-24T08:06:32.836Z",
+      "last_event": "2026-12-24T08:06:32.836Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:09:07.632Z",
+      "rule": "VANTAGE Windows Failed Logons by Source",
+      "alert_id": "8d6e9d8efc3d",
+      "hosts": [
+        "AD-SERVER-01"
+      ],
+      "event_codes": {
+        "4771": 6
+      },
+      "first_event": "2026-12-24T08:06:27.666Z",
+      "last_event": "2026-12-24T08:06:32.831Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:43:47.381Z",
+      "rule": "VANTAGE Windows Security Group Membership Changed",
+      "alert_id": "0e2e87d7556f",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4732": 1
+      },
+      "first_event": "2026-12-24T07:40:33.563Z",
+      "last_event": "2026-12-24T07:40:33.563Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:48:46.434Z",
+      "rule": "VANTAGE Windows Security Group Membership Changed",
+      "alert_id": "749c73375faa",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4732": 1
+      },
+      "first_event": "2026-12-24T07:43:54.310Z",
+      "last_event": "2026-12-24T07:43:54.310Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:46.572Z",
+      "rule": "VANTAGE Windows Security Group Membership Changed",
+      "alert_id": "a66171eff6b3",
+      "hosts": [
+        "AD-SERVER-01"
+      ],
+      "event_codes": {
+        "4728": 1
+      },
+      "first_event": "2026-12-24T08:06:08.768Z",
+      "last_event": "2026-12-24T08:06:08.768Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:08:46.573Z",
+      "rule": "VANTAGE Windows Security Group Membership Changed",
+      "alert_id": "fdf70f8eceed",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "4732": 1
+      },
+      "first_event": "2026-12-24T08:06:27.602Z",
+      "last_event": "2026-12-24T08:06:27.602Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:44:06.990Z",
+      "rule": "VANTAGE Multiple Destination Port Connections",
+      "alert_id": "a81cf351f5ea",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "3": 12
+      },
+      "first_event": "2026-12-24T07:40:44.429Z",
+      "last_event": "2026-12-24T07:40:44.463Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T07:49:07.470Z",
+      "rule": "VANTAGE Multiple Destination Port Connections",
+      "alert_id": "b66a867c8951",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "3": 12
+      },
+      "first_event": "2026-12-24T07:44:04.893Z",
+      "last_event": "2026-12-24T07:44:04.917Z",
+      "origin": "test"
+    },
+    {
+      "alert_time": "2026-12-24T08:09:07.631Z",
+      "rule": "VANTAGE Multiple Destination Port Connections",
+      "alert_id": "e80e310f5268",
+      "hosts": [
+        "ENDPOINT-02"
+      ],
+      "event_codes": {
+        "3": 12
+      },
+      "first_event": "2026-12-24T08:06:34.075Z",
+      "last_event": "2026-12-24T08:06:34.097Z",
+      "origin": "test"
+    }
+  ],
+  "repeated": []
+}

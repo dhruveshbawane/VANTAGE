@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Template only. Replace SCHEMA_VERSION with output from the exact signed Sysmon binary's `-s` command. Review current guest policy before applying. -->
+<Sysmon schemaversion="SCHEMA_VERSION">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+    <!-- Collect process creation and network connections for the lab telemetry use cases. -->
+    <ProcessCreate onmatch="exclude"></ProcessCreate>
+    <NetworkConnect onmatch="exclude"></NetworkConnect>
+  </EventFiltering>
+</Sysmon>

@@ -1,0 +1,11 @@
+time,source_event_time,rule,rule_id,severity,raised_by,scenario,class,host,source,destination
+2026-12-24T11:13:58.157Z,2026-12-24T11:10:31.904Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,S27,traced to its test,,192.0.2.10,192.0.2.14
+2026-12-24T11:13:58.158Z,2026-12-24T11:10:31.904Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,S27,traced to its test,,192.0.2.10,192.0.2.14
+2026-12-24T11:13:58.158Z,2026-12-24T11:10:31.904Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,S27,traced to its test,,192.0.2.10,192.0.2.14
+2026-12-24T11:13:58.159Z,2026-12-24T11:10:31.904Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,S27,traced to its test,,192.0.2.10,192.0.2.14
+2026-12-24T11:13:58.159Z,2026-12-24T11:10:31.904Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,S27,traced to its test,,192.0.2.10,192.0.2.14
+2026-12-24T11:13:58.159Z,2026-12-24T11:10:31.904Z,VANTAGE IDS Known Attack Signature,688b1774-b7e0-5234-8022-7fff416b1510,high,scheduled,S27,traced to its test,,192.0.2.10,192.0.2.14
+2026-12-24T11:13:58.167Z,2026-12-24T11:10:11.145Z,VANTAGE IDS SMB Service Probe,f3de012e-f04b-5840-baf3-599b86760d77,medium,scheduled,S26,traced to its test,,192.0.2.10,192.0.2.13
+2026-12-24T11:14:04.027Z,2026-12-24T11:10:31.904Z,VANTAGE IDS Many Different Attack Signatures,d6af7a61-0867-53c9-a1be-c368e14ab58a,high,scheduled,S27,traced to its test,,192.0.2.10,192.0.2.14
+2026-12-24T11:14:10.092Z,2026-12-24T11:10:31.930Z,VANTAGE IDS One Source Probes Several Hosts,a8716aaa-7c85-59f7-8a15-196caec92695,medium,scheduled,S25,traced to its test,,192.0.2.10,
+2026-12-24T11:29:05.508Z,2026-12-24T11:25:30.920Z,VANTAGE IDS Unlisted Machine Contacts a Management Port,4dcf725f-2067-5f49-a9cd-605377ff089d,medium,scheduled,,unexpected,,203.0.113.254,192.0.2.14

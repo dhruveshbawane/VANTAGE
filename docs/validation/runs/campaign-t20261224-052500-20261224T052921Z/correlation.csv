@@ -1,0 +1,4 @@
+scenario,rule,alert_id,alert_time,severity,kind,source_events,first_event,event_ids
+S24,VANTAGE IDS Port Scan,9cdabda7f403,2026-12-24T05:28:56.031Z,medium,traced,1,2026-12-24T05:25:17.465Z,AaKmgmCUer-M
+S24,VANTAGE IDS Connections to Many Ports,248e2a45bd0c,2026-12-24T05:28:53.022Z,medium,traced,32,2026-12-24T05:25:02.423Z,AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmg2CUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M AaKmgmCUer-M
+S24,VANTAGE IDS Service and Port Enumeration,8dc03f1f16f3,2026-12-24T05:28:50.102Z,medium,traced,2,2026-12-24T05:25:30.478Z,AaKmg2CUer-M AaKmg2CUer-M
