@@ -18,6 +18,7 @@ The dashboard is built in two steps. Do not edit the results by hand: the next b
 | Status of an alert (open, acknowledged, closed) | The text of its picture in [`evidence-text.json`](evidence-text.json). The test reports do not record it, so alerts without a picture show "Not recorded" |
 | User of an alert | The account in its published source event, also from `evidence-text.json` |
 | Pictures and evidence register | [`evidence-register.json`](evidence-register.json) and `screenshots/` |
+| Sanitised alert records | [`alert-records.json`](alert-records.json), made from the private originals by `scripts/extract-alert-records.py`; `--check` compares it with the public reports |
 | Explanation of each PARTIAL rule | `OPEN` in `scripts/build-public-dashboard.py` |
 
 ## After collecting new evidence

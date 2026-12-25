@@ -162,10 +162,23 @@ describe('adversary simulation', () => {
 describe('evidence', () => {
   const pictures = data.evidence.flatMap((e) => e.images.map((p) => p.file));
   const hash = (f: string) => createHash('sha256').update(readFileSync(new URL(f, repo))).digest('hex');
-  it('contains 24 items with the 45 approved pictures, unchanged', () => {
-    expect([data.evidence.length, pictures.length, new Set(pictures).size]).toEqual([24, 45, 45]);
+  it('contains 43 items with the 85 pictures, unchanged', () => {
+    expect([data.evidence.length, pictures.length, new Set(pictures).size]).toEqual([43, 85, 85]);
     expect(readdirSync(new URL('dashboard/screenshots/', repo)).sort()).toEqual([...pictures].sort());
     for (const p of pictures) expect(hash(`dashboard/screenshots/${p}`), p).toBe(hash(`docs/screenshots/${p}`));
+  });
+  it('shows eight sanitised alert records that belong to their evidence item', () => {
+    expect(data.records.length).toBe(8);
+    for (const r of data.records) {
+      const item = data.evidence.find((e) => e.id === r.evidenceId)!; const alert = data.alerts.find((x) => x.id === r.alertId)!;
+      expect([item.ruleId, item.alertId, item.runId, item.scenario, alert.timestamp, alert.traced], r.id).toEqual([r.ruleId, r.alertId, r.runId, r.scenario, r.timestamp, true]);
+      expect(r.severity, r.id).toBe(data.rules.find((x) => x.id === r.ruleId)!.severity);
+      expect(JSON.stringify(r.fields), r.id).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-|S-1-5-21-|([0-9a-f]{2}[:-]){5}[0-9a-f]{2}|[0-9a-f]{32}/i);
+      expect(Object.entries(r.fields).filter(([k]) => ['agent.id', 'host.id', 'host.mac'].includes(k)).every(([, v]) => String(v).startsWith('[REDACTED')), r.id).toBe(true);
+      expect(r.fields, r.id).not.toHaveProperty(['user.id']);
+      for (const [k, v] of Object.entries(r.fields)) expect(typeof v, `${r.id} ${k}`).toBe(/\.(port|status_code|count)$/.test(k) ? 'number' : 'string');
+    }
+    expect(data).not.toHaveProperty('withheld');
   });
   it('contains no demonstration events', () => {
     expect(new Set(data.events.map((e) => e.basis))).toEqual(new Set(['captured', 'traced']));

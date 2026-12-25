@@ -3,13 +3,14 @@ import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-reac
 import { useApp } from '../context';
 import { SNAPSHOT_TEXT, SNAPSHOT_TITLE } from '../disclaimer';
 import { checks, executionsIn, GROUPS, resultCounts, RESULTS } from '../dataset/selectors';
-import type { EvidenceItem } from '../dataset/types';
+import type { AlertRecord, EvidenceItem } from '../dataset/types';
 import { fmtDay, fmtTime, GROUP_LABEL, href, RESULT_HELP, shortRule, type Route } from '../lib';
 import { DataTable } from '../components/DataTable';
 import { DetectionTag } from '../components/DetectionTag';
 import { Doc, DocTable, Rich } from '../components/Doc';
 import { TextTable } from '../components/TextTable';
-import { CheckMark, Fields, Missing, Mono, PageHead, Panel, Segmented, SeverityTag, StatusTag, Tabs } from '../components/ui';
+import { SOURCE } from '../components/Contact';
+import { CheckMark, Code, Fields, Missing, Mono, PageHead, Panel, Segmented, SeverityTag, StatusTag, Tabs } from '../components/ui';
 
 const TABS: [string, string, string][] = [
   ['architecture', 'Architecture', href('evidence')], ['validation', 'Validation matrix', href('evidence/validation')],
@@ -39,7 +40,7 @@ function Architecture() {
         </div>
         <div className="gap"><span><b>{SNAPSHOT_TITLE}</b><br />{SNAPSHOT_TEXT}</span></div>
         <div className="flow">
-          <div className="flow-item"><div className="stage"><h3>Repository</h3><ul><li>Rules, test reports and evidence register</li><li>One script turns them into this dataset</li></ul></div><ArrowRight size={18} aria-hidden /></div>
+          <div className="flow-item"><div className="stage"><h3>Repository</h3><ul><li>Rules, test reports and evidence register</li><li>One script turns them into this dataset</li><li><a href={SOURCE} target="_blank" rel="noopener noreferrer">View source on GitHub<span className="sr">, opens in a new tab</span></a></li></ul></div><ArrowRight size={18} aria-hidden /></div>
           <div className="flow-item"><div className="stage"><h3>This dashboard</h3><ul><li>Static files, no backend</li><li>No credentials or outbound requests</li></ul></div></div>
         </div>
       </Panel>
@@ -99,7 +100,7 @@ function Matrix() {
 }
 
 /** Shorter wording for the page. The register in docs/ keeps the full sentence. */
-const SHORT_LIMIT: Record<string, string> = { 'EV-02': 'Shows that rules run, not that they are validated. The yellow notice reports gaps in rule runs, probably while the lab was off.' };
+const SHORT_LIMIT: Record<string, string> = { 'EV-02': 'Shows that rules run, not that they are validated. On 24 December the page also reported gaps in rule runs, probably while the lab was off.' };
 const limitOf = (e: EvidenceItem) => SHORT_LIMIT[e.id] ?? e.limit;
 /** In a pair the alert comes first and the event that caused it second. */
 const pictureLabel = (e: EvidenceItem, i: number) => (e.images.length > 1 ? `${i + 1}  ${e.images[i].label}` : e.images[i].label);
@@ -129,6 +130,25 @@ function RegisterDetail({ e, show }: { e: EvidenceItem; show: (e: EvidenceItem, 
   );
 }
 
+function RecordDetail({ r }: { r: AlertRecord }) {
+  const { data } = useApp();
+  return (
+    <div className="cols">
+      <div>
+        <Fields items={[
+          ['Why it matched', <Rich key="w" text={r.trigger} />], ['Outcome', `Scheduled alert, traced to the test. Rule result: ${data.rules.find((x) => x.id === r.ruleId)!.result}`],
+          ['First source event', <Mono key="e">{fmtTime(r.eventTime)}</Mono>], ['Test', `${r.scenario}, ${data.scenarios[r.scenario]}`],
+          ['Test run', <a key="r" className="mono" href={href('simulation', { run: r.runId })}>{r.runId}</a>], ['Alert', <a key="a" className="mono" href={href('investigations', { alert: r.alertId })}>{r.alertId}</a>],
+        ]} />
+      </div>
+      <div>
+        <h4>Alert document, {r.shown} of {r.original} fields</h4>
+        <Code>{JSON.stringify(r.fields, null, 2)}</Code>
+      </div>
+    </div>
+  );
+}
+
 function Register({ focus }: { focus: string | null }) {
   const { data } = useApp();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -137,7 +157,9 @@ function Register({ focus }: { focus: string | null }) {
   useEffect(() => { const e = data.evidence.find((x) => x.id === focus); if (e) show(e); }, [focus, data]);
   const ruleOf = new Map(data.rules.map((r) => [r.id, r]));
   const pictures = data.evidence.reduce((n, e) => n + e.images.length, 0);
-  const without = data.rules.filter((r) => r.result === 'PASS' && !r.evidenceId);
+  const proven = data.rules.filter((r) => r.result === 'PASS');
+  const itemOf = new Map(data.evidence.filter((e) => e.ruleId).map((e) => [e.ruleId, e]));
+  const pictured = proven.filter((r) => itemOf.has(r.id)).length;
   const slides = data.evidence.flatMap((e) => e.images.map((_p, at) => ({ item: e, at })));
   const move = (by: number) => { if (open) { const i = slides.findIndex((s) => s.item.id === open.item.id && s.at === open.at); const to = slides[i + by]; if (to) setOpen(to); } };
   const index = open ? slides.findIndex((s) => s.item.id === open.item.id && s.at === open.at) : 0;
@@ -154,7 +176,7 @@ function Register({ focus }: { focus: string | null }) {
   const item = open?.item; const picture = open && item!.images[open.at];
   return (
     <>
-      <Panel title="Platform overview" sub={`${pictures} approved pictures in total. Names and private addresses in them are aliases.`}>
+      <Panel title="Platform overview" sub={`${pictures} pictures in total. Names and private addresses in them are aliases or covered.`}>
         <div className="shots">{data.evidence.filter((e) => e.kind === 'overview').map(card)}</div>
       </Panel>
       {GROUPS.map((g) => {
@@ -172,13 +194,27 @@ function Register({ focus }: { focus: string | null }) {
           { key: 'p', header: 'Pictures', cell: (e) => <span className="links">{e.images.map((p, i) => <button key={p.file} type="button" className="link" onClick={() => show(e, i)}>{p.label}</button>)}</span> },
         ]} />
       </Panel>
-      <Panel title="Validated rules without a picture" sub={`${without.length} rules, proven by their traced alerts in the test reports`} flush>
-        <DocTable label="Validated rules without a picture" table={{ type: 'table', head: ['Rule', 'Similar evidence', 'Deciding test run'], rows: without.map((r) => [shortRule(r.name), r.similarEvidence ?? '—', `\`${r.resultRun}\``]) }} />
+      <Panel title="Proof of each validated rule" sub={`${pictured} rules with a picture of one alert, ${proven.length - pictured} proven only by a traced alert in a test report`} flush>
+        <DataTable label="Proof of each validated rule" rows={proven} rowKey={(r) => r.id} pageSize={12} columns={[
+          { key: 'n', header: 'Rule', main: true, sort: (r) => r.name, cell: (r) => <a className="cell-title" href={href('detections', { rule: r.id })}>{shortRule(r.name)}</a> },
+          { key: 'p', header: 'Proof', sort: (r) => (itemOf.has(r.id) ? 0 : 1), cell: (r) => (itemOf.has(r.id) ? 'Alert picture and test report' : 'Test report only') },
+          { key: 'e', header: 'Picture', sort: (r) => r.evidenceId, cell: (r) => { const e = itemOf.get(r.id); return e ? <button type="button" className="link" onClick={() => show(e)}>{e.id}</button> : <Missing why="No picture was made" />; } },
+          { key: 'w', header: 'Run in the picture', sort: (r) => itemOf.get(r.id)?.runId ?? null, cell: (r) => { const e = itemOf.get(r.id); return e ? <Mono>{e.runId}</Mono> : <Missing why="No picture was made" />; } },
+          { key: 'd', header: 'Run that decides', sort: (r) => r.resultRun, cell: (r) => <a className="mono" href={href('simulation', { run: r.resultRun! })}>{r.resultRun}</a> },
+        ]} />
+        <p className="note pad">A rule counts as validated because a test report traces its alert to the test, not because of a picture. A picture shows one alert. Where the two runs differ, the picture is from an earlier test that was traced as well.</p>
       </Panel>
-      <details className="panel fold">
-        <summary><h2>Withheld evidence</h2><span>{data.withheld.length} items kept private, with the reason</span></summary>
-        <DocTable label="Withheld evidence" table={{ type: 'table', head: ['ID', 'Item', 'Reason'], rows: data.withheld.map((w) => [`\`${w.id}\``, w.title, w.reason]) }} />
-      </details>
+      <Panel title="Sanitised alert records" sub={`${data.records.length} original alert documents, selected from different log sources and rule types.`} flush>
+        <DataTable label="Sanitised alert records" rows={data.records} rowKey={(r) => r.id} pageSize={10} expand={(r) => <RecordDetail r={r} />} columns={[
+          { key: 'i', header: 'ID', sort: (r) => r.id, cell: (r) => <Mono>{r.id}</Mono> },
+          { key: 'n', header: 'Rule', main: true, sort: (r) => ruleOf.get(r.ruleId)!.name, cell: (r) => <b className="cell-title">{shortRule(ruleOf.get(r.ruleId)!.name)}</b> },
+          { key: 'v', header: 'Severity', sort: (r) => ruleOf.get(r.ruleId)!.riskScore, cell: (r) => <SeverityTag value={r.severity} /> },
+          { key: 't', header: 'Alert raised (UTC)', sort: (r) => r.timestamp, cell: (r) => <Mono>{fmtTime(r.timestamp)}</Mono> },
+          { key: 's', header: 'Test', sort: (r) => r.scenario, cell: (r) => <span title={data.scenarios[r.scenario]}><Mono>{r.scenario}</Mono></span> },
+          { key: 'e', header: 'Picture', sort: (r) => r.evidenceId, cell: (r) => <button type="button" className="link" onClick={() => show(data.evidence.find((e) => e.id === r.evidenceId)!)}>{r.evidenceId}</button> },
+        ]} />
+        <p className="note pad">Endpoint identity metadata, infrastructure identifiers and other raw security telemetry are excluded on purpose, as part of responsible evidence handling.</p>
+      </Panel>
       <dialog ref={dialog} aria-label={item?.title} className={picture && picture.height > picture.width * 2.5 && item?.kind === 'detection' ? 'portrait' : undefined} onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}
         onKeyDown={(e) => { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1); }}>
         {item && picture && (
@@ -191,7 +227,7 @@ function Register({ focus }: { focus: string | null }) {
               <button type="button" className="icon-btn" aria-label="Close" onClick={() => dialog.current?.close()}><X size={18} /></button>
             </header>
             <div className="shot-view">
-              <div className="shot-full" tabIndex={0} key={picture.file}><img key={picture.file} src={`./screenshots/${picture.file}`} width={picture.width} height={picture.height} alt={`${picture.label} in Kibana: ${item.title}. ${item.text.replaceAll('`', '')}`} /></div>
+              <div className="shot-full" tabIndex={0} key={picture.file}><img key={picture.file} src={`./screenshots/${picture.file}`} width={picture.width} height={picture.height} alt={`${picture.label}: ${item.title}. ${item.text.replaceAll('`', '')}`} /></div>
               <Fields items={[['Shows', <Rich key="s" text={item.text} />], ['Does not show', <Rich key="d" text={limitOf(item)} />], ['Validation', item.validation], ...(item.runId ? [['Test run', <Mono key="r">{item.runId}</Mono>]] as [string, React.ReactNode][] : [])]} />
             </div>
           </>
@@ -215,14 +251,14 @@ function Anonymisation() {
   ];
   return (
     <>
-      <Panel title="How identifiers are handled" sub="Replaced before an event is stored, so rules, alerts and pictures only ever see aliases" flush>
+      <Panel title="How identifiers are handled" sub="Replaced before an event is stored, so rules, alerts and stored events only ever see aliases" flush>
         <TextTable label="How identifiers are handled" head={['Data', 'Treatment', 'Appears as']} rows={rows.map(([a, b, c]) => ({ key: a, cells: [<b className="cell-title">{a}</b>, b, <Mono>{c}</Mono>] }))} />
       </Panel>
       <Panel title="What is preserved">
         <p>The same machine always has the same alias, so links between alerts, rules, endpoints, users and times stay intact. This is pseudonymisation: the private list of aliases could reverse it. That list is not part of this application or the repository.</p>
       </Panel>
       <Panel title="What it does not cover">
-        <p>MAC addresses and internal host IDs are not replaced in stored events. They are covered in published pictures. An account name that nobody registered stays readable, because nothing shows that it is private.</p>
+        <p>MAC addresses and internal host IDs are not replaced in stored events. They are left out of the published evidence. An account name that nobody registered stays readable, because nothing shows that it is private.</p>
         <p>Automatic checks search the text of every file, including the transcribed text of the pictures. They cannot read the pictures themselves, so each one was also reviewed by eye.</p>
       </Panel>
     </>

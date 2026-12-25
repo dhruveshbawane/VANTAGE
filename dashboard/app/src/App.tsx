@@ -7,7 +7,7 @@ import { AppContext } from './context';
 import { href, remember, runLabel, THEMES, useRoute, useTheme } from './lib';
 import { Mark } from './components/Brand';
 import { SNAPSHOT_TEXT, SNAPSHOT_TITLE } from './disclaimer';
-import { Contact, ContactLinks } from './components/Contact';
+import { Contact } from './components/Contact';
 import { GlobalSearch } from './components/GlobalSearch';
 import { Popover } from './components/Popover';
 import { Select } from './components/ui';
@@ -137,9 +137,8 @@ export function App() {
           </header>
           <div className="scope-row"><Select label="Alerts from" value={scope} onChange={setScope} options={scopes} /></div>
           <main id="main" tabIndex={-1} key={page.id}><View route={route} /></main>
-          <ContactLinks />
         </div>
-        <Contact />
+        {!menu && <Contact />}
       </div>
     </AppContext>
   );

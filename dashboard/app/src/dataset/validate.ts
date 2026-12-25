@@ -7,7 +7,7 @@ export function findProblems(d: Dataset): string[] {
   const out: string[] = [];
   if (d?.meta?.schemaVersion !== SCHEMA_VERSION) return [`Unsupported schema version: ${d?.meta?.schemaVersion}`];
   if (d.meta.classification !== 'evidence') out.push('Dataset is not classified as evidence.');
-  for (const key of ['runs', 'endpoints', 'rules', 'alerts', 'events', 'volume', 'attacks', 'executions', 'simulationGaps', 'machines', 'operatorFacts', 'misses', 'investigations', 'evidence', 'withheld', 'retired', 'limitations'] as const) {
+  for (const key of ['runs', 'endpoints', 'rules', 'alerts', 'events', 'volume', 'attacks', 'executions', 'simulationGaps', 'machines', 'operatorFacts', 'misses', 'investigations', 'evidence', 'records', 'retired', 'limitations'] as const) {
     if (!Array.isArray(d[key])) return [...out, `Missing list: ${key}`];
   }
   const ids = (list: { id: string }[], name: string) => {

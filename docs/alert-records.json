@@ -1,0 +1,220 @@
+[
+ {
+  "id": "AR-01",
+  "evidence": "EV-12",
+  "rule": "Linux SSH Authentication Failure",
+  "type": "query",
+  "severity": "low",
+  "alert": "b1b0240a2372",
+  "alert_time": "2026-12-24T05:48:51.059Z",
+  "event_time": "2026-12-24T05:45:18.697Z",
+  "scenario": "S22",
+  "run": "c20261224-054432",
+  "trigger": "The rule matches every authentication message of `sshd-session` that reports a failed password. One refused password is enough, so the severity is low.",
+  "fields": {
+   "event.dataset": "system.auth",
+   "event.category": "authentication",
+   "event.action": "ssh_login",
+   "event.outcome": "failure",
+   "host.name": "ENDPOINT-03",
+   "user.name": "LAB-TEST-USER-09",
+   "source.ip": "192.0.2.10",
+   "process.name": "sshd-session",
+   "system.auth.ssh.method": "password"
+  },
+  "redacted": {
+   "agent.id": "[REDACTED — AGENT IDENTIFIER]",
+   "host.id": "[REDACTED — DEVICE IDENTIFIER]",
+   "host.mac": "[REDACTED — INFRASTRUCTURE IDENTIFIER]"
+  },
+  "original_fields": 153
+ },
+ {
+  "id": "AR-02",
+  "evidence": "EV-06",
+  "rule": "Windows Failed Logons by Source",
+  "type": "threshold",
+  "severity": "medium",
+  "alert": "8d6e9d8efc3d",
+  "alert_time": "2026-12-24T08:09:07.632Z",
+  "event_time": "2026-12-24T08:06:27.666Z",
+  "scenario": "S02",
+  "run": "c20261224-054432",
+  "trigger": "The rule counts failed logons for each `source.ip`. Six came from one address within its time window; five are needed.",
+  "fields": {
+   "source.ip": "192.0.2.12",
+   "kibana.alert.threshold_result.count": 6,
+   "kibana.alert.threshold_result.from": "2026-12-24T08:06:27.666Z"
+  },
+  "redacted": {},
+  "original_fields": 106
+ },
+ {
+  "id": "AR-03",
+  "evidence": "EV-08",
+  "rule": "Windows Security Group Membership Changed",
+  "type": "query",
+  "severity": "high",
+  "alert": "a66171eff6b3",
+  "alert_time": "2026-12-24T08:08:46.572Z",
+  "event_time": "2026-12-24T08:06:08.768Z",
+  "scenario": "S03",
+  "run": "c20261224-054432",
+  "trigger": "Windows event 4728: the account in `user.target.name` was added to the group in `group.name`. The rule matches each new member of a security group, except in the default group of all domain users.",
+  "fields": {
+   "event.dataset": "system.security",
+   "event.code": "4728",
+   "event.action": "added-member-to-group",
+   "event.outcome": "success",
+   "host.name": "AD-SERVER-01",
+   "user.name": "AD-SERVER-01$",
+   "user.target.name": "LAB-TEST-USER-09",
+   "group.name": "LAB-TEST-USER-09-grp"
+  },
+  "redacted": {
+   "agent.id": "[REDACTED — AGENT IDENTIFIER]",
+   "host.id": "[REDACTED — DEVICE IDENTIFIER]",
+   "host.mac": "[REDACTED — INFRASTRUCTURE IDENTIFIER]"
+  },
+  "original_fields": 182
+ },
+ {
+  "id": "AR-04",
+  "evidence": "EV-16",
+  "rule": "SQL Injection Pattern in a Web Request",
+  "type": "eql",
+  "severity": "medium",
+  "alert": "7ab4e0149463",
+  "alert_time": "2026-12-24T08:28:37.686Z",
+  "event_time": "2026-12-24T08:26:48.000Z",
+  "scenario": "S10",
+  "run": "t20261224-082358",
+  "trigger": "The rule searches `url.query` for typical SQL injection text. Here it found `' or 1=1--`.",
+  "fields": {
+   "event.dataset": "iis.access",
+   "host.name": "ENDPOINT-02",
+   "source.ip": "192.0.2.10",
+   "destination.ip": "192.0.2.12",
+   "destination.port": 80,
+   "http.request.method": "GET",
+   "http.response.status_code": 200,
+   "url.path": "/default.aspx",
+   "url.query": "id=1' or 1=1--",
+   "user_agent.original": "detection-test/1.0"
+  },
+  "redacted": {
+   "agent.id": "[REDACTED — AGENT IDENTIFIER]",
+   "host.id": "[REDACTED — DEVICE IDENTIFIER]",
+   "host.mac": "[REDACTED — INFRASTRUCTURE IDENTIFIER]"
+  },
+  "original_fields": 170
+ },
+ {
+  "id": "AR-05",
+  "evidence": "EV-18",
+  "rule": "Web Server Process Started a Shell",
+  "type": "eql",
+  "severity": "high",
+  "alert": "3c81a11ac1ca",
+  "alert_time": "2026-12-24T08:28:46.709Z",
+  "event_time": "2026-12-24T08:26:48.520Z",
+  "scenario": "S09",
+  "run": "t20261224-082358",
+  "trigger": "The rule matches a shell whose parent is a web server process: `process.parent.name` is `w3wp.exe` and `process.name` is `cmd.exe`.",
+  "fields": {
+   "event.dataset": "windows.sysmon_operational",
+   "event.code": "1",
+   "event.action": "Process creation",
+   "host.name": "ENDPOINT-02",
+   "user.name": "detection-test",
+   "process.parent.name": "w3wp.exe",
+   "process.name": "cmd.exe",
+   "process.command_line": "\"cmd.exe\" /c echo detection-test & whoami & hostname",
+   "winlog.event_data.IntegrityLevel": "High"
+  },
+  "redacted": {
+   "agent.id": "[REDACTED — AGENT IDENTIFIER]",
+   "host.id": "[REDACTED — DEVICE IDENTIFIER]",
+   "host.mac": "[REDACTED — INFRASTRUCTURE IDENTIFIER]"
+  },
+  "original_fields": 205
+ },
+ {
+  "id": "AR-06",
+  "evidence": "EV-42",
+  "rule": "System Discovery From a Web Server Shell",
+  "type": "eql",
+  "severity": "high",
+  "alert": "cb36ea91ff72",
+  "alert_time": "2026-12-24T08:28:37.682Z",
+  "event_time": "2026-12-24T08:26:48.520Z",
+  "scenario": "S09",
+  "run": "t20261224-082358",
+  "trigger": "The rule needs two events in order within one minute: a web server process starts a shell, and that shell starts a discovery command, here `whoami`. The document keeps only the values that both events share, so it names no single process.",
+  "fields": {
+   "event.dataset": "windows.sysmon_operational",
+   "event.code": "1",
+   "event.action": "Process creation",
+   "host.name": "ENDPOINT-02",
+   "user.name": "detection-test",
+   "process.args": "whoami"
+  },
+  "redacted": {
+   "agent.id": "[REDACTED — AGENT IDENTIFIER]",
+   "host.id": "[REDACTED — DEVICE IDENTIFIER]",
+   "host.mac": "[REDACTED — INFRASTRUCTURE IDENTIFIER]"
+  },
+  "original_fields": 187
+ },
+ {
+  "id": "AR-07",
+  "evidence": "EV-19",
+  "rule": "Web Server Process Wrote a Script or Program",
+  "type": "eql",
+  "severity": "high",
+  "alert": "e8b110af6841",
+  "alert_time": "2026-12-24T08:28:43.643Z",
+  "event_time": "2026-12-24T08:26:48.640Z",
+  "scenario": "S09",
+  "run": "t20261224-082358",
+  "trigger": "The rule matches a script or program file written by a web server process: `process.name` is `w3wp.exe` and `file.extension` is `aspx`.",
+  "fields": {
+   "event.dataset": "windows.sysmon_operational",
+   "event.code": "11",
+   "event.action": "FileCreate",
+   "host.name": "ENDPOINT-02",
+   "user.name": "detection-test",
+   "process.name": "w3wp.exe",
+   "file.path": "C:\\inetpub\\detection-test\\uploads\\detection-test-upload.aspx",
+   "file.extension": "aspx"
+  },
+  "redacted": {
+   "agent.id": "[REDACTED — AGENT IDENTIFIER]",
+   "host.id": "[REDACTED — DEVICE IDENTIFIER]",
+   "host.mac": "[REDACTED — INFRASTRUCTURE IDENTIFIER]"
+  },
+  "original_fields": 184
+ },
+ {
+  "id": "AR-08",
+  "evidence": "EV-17",
+  "rule": "IDS Web Attack Pattern",
+  "type": "threshold",
+  "severity": "medium",
+  "alert": "f578c9f262a2",
+  "alert_time": "2026-12-24T08:29:04.721Z",
+  "event_time": "2026-12-24T08:26:48.767Z",
+  "scenario": "S10",
+  "run": "t20261224-082358",
+  "trigger": "The network IDS matched its signature for Log4Shell text in a web address. The rule raises one alert for each source, target and signature.",
+  "fields": {
+   "source.ip": "192.0.2.10",
+   "destination.ip": "192.0.2.12",
+   "rule.name": "Lab IDS Log4Shell lookup in a web request address",
+   "kibana.alert.threshold_result.count": 1,
+   "kibana.alert.threshold_result.from": "2026-12-24T08:26:48.767Z"
+  },
+  "redacted": {},
+  "original_fields": 105
+ }
+]

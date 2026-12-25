@@ -67,6 +67,12 @@ export interface EvidenceItem {
   ruleId: string | null; runId: string | null; scenario: string | null; alertRef: string | null; alertId: string | null;
 }
 
+/** An original alert document, reduced to the fields that explain the detection. */
+export interface AlertRecord {
+  id: string; evidenceId: string; ruleId: string; alertId: string; runId: string; scenario: string; severity: Severity; timestamp: string; eventTime: string;
+  trigger: string; fields: Record<string, string | number>; shown: number; original: number;
+}
+
 export interface Dataset {
   meta: {
     schemaVersion: number; classification: 'evidence'; resultsDate: string; contentHash: string;
@@ -75,7 +81,7 @@ export interface Dataset {
   runs: Run[]; scenarios: Record<string, string>; endpoints: Endpoint[]; rules: Rule[]; alerts: Alert[]; events: TelemetryEvent[]; volume: Volume[];
   attacks: Attack[]; executions: Execution[]; simulationGaps: { title: string; text: string }[];
   machines: SimulationMachine[]; operatorFacts: { fact: string; status: string; basis: string }[]; misses: Miss[];
-  investigations: Investigation[]; evidence: EvidenceItem[]; withheld: { id: string; title: string; reason: string }[];
+  investigations: Investigation[]; evidence: EvidenceItem[]; records: AlertRecord[];
   /** Rules that no longer belong to the catalogue. They are never counted. */
   retired: { name: string; file: string; date: string; reason: string; last: string; replacedBy: string }[];
   detectionContent: { name: string; implemented: string; tested: string; live: string; limits: string }[];

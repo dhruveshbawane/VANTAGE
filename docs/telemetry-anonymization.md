@@ -123,5 +123,5 @@ Do not run rules manually over a period before the pipeline was active, and chec
 - MAC addresses and opaque agent and host IDs are not replaced.
 - Credential redaction covers common patterns only. It can also remove harmless words: "Failed password for" is stored as "Failed password [REDACTED]".
 - Rejected events are lost unless the sender retries. About 124,000 metric events were rejected during one hour of the migration to the registry.
-- Fleet management pages in Kibana show original hostnames and must not appear in public screenshots.
+- Fleet management pages in Kibana show original hostnames. A public screenshot must hide them, as [EV-31](evidence-register.md#ev-31) does.
 - Values stored under the old hash scheme may contain collisions that cannot be undone.

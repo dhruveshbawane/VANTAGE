@@ -164,7 +164,6 @@ VANTAGE does not respond automatically. Six cases show the workflow: [failed log
 
 | Evidence | Condition |
 |---|---|
-| Alert and event pictures of the 16 validated rules without one ([list](evidence-register.md#rules-without-a-picture)) | Their alerts are stored; no new test is needed |
 | Failed logon with event 4776 alone | A test for this event |
 | Result of a clean installation and of a full restore | Both must be carried out |
 

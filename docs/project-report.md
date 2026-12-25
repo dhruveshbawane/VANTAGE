@@ -62,7 +62,7 @@ See [detection engineering](detection-engineering.md).
 
 | Other result | Value |
 |---|---|
-| Evidence pictures | 20 validated rules, each with alert and source event ([register](evidence-register.md)) |
+| Evidence pictures | One alert with its source events for each of the 36 rules ([register](evidence-register.md)) |
 | Privacy scan of stored data | 2,725,133 documents of the private dataset without a finding in the checked categories |
 | Recovery | One index of 124,342 documents restored and compared by sample; no full restore |
 

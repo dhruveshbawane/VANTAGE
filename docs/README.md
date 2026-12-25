@@ -2,7 +2,7 @@
 
 | If you want to know | Read |
 |---|---|
-| What was built, why, and what was learned | [Project report (PDF)](../VANTAGE-Project-Report.pdf), [short version](project-report.md) |
+| What was built, why, and what was learned | [Project report (PDF, preliminary version 0.9)](../VANTAGE-Project-Report.pdf), [short version](project-report.md) |
 | How it fits together | [Architecture](architecture.md) |
 | How detections are written and tested | [Detection engineering](detection-engineering.md) |
 | What does not work or was not tested | [Limitations](limitations.md) |
@@ -16,6 +16,7 @@
 | [Updating the dashboard](updating-the-dashboard.md) | Where its numbers come from and how to rebuild it with new evidence |
 | [Rule validation matrix](rule-validation-matrix.md) | All 36 rules with their result |
 | [Evidence register](evidence-register.md) | Pictures of real alerts and their source events |
+| [Sanitised alert records](alert-records.md) | Eight original alert documents, reduced to the fields that explain the detection |
 | [Detection-to-test mapping](detection-test-mapping.md) | What every rule needs, and which test proves it |
 | [Core rules in detail](detection-validation-matrix.md), [one-page status](detection-coverage.md) | Logic, evidence, false positives and weaknesses |
 | [Web attacks and vulnerabilities](vulnerability-coverage.md) | 16 rules, and what they cannot prove |

@@ -12,7 +12,7 @@ import { Investigations } from '../src/views/Investigations';
 import { Simulation } from '../src/views/Simulation';
 import { Telemetry } from '../src/views/Telemetry';
 import { Evidence } from '../src/views/Evidence';
-import { CONTACT, Contact } from '../src/components/Contact';
+import { CONTACT, Contact, SOURCE } from '../src/components/Contact';
 import { Mark } from '../src/components/Brand';
 import favicon from '../public/favicon.svg?raw';
 
@@ -46,7 +46,7 @@ it.each([['Detection Centre', <Detections route={route('detections')} />], ['Val
 
 it('marks the nine core rules', () => expect(html(<Detections route={route('detections')} />).match(/class="tag core"/g)).toHaveLength(9));
 
-it('shows all 45 pictures in the evidence register', () => {
+it('shows all 85 pictures in the evidence register', () => {
   const out = html(<Evidence route={route('evidence/register')} />);
   for (const p of data.evidence.flatMap((e) => e.images)) expect(out).toContain(`src="./screenshots/${p.file}"`);
 });
@@ -106,7 +106,7 @@ it('opens every alert in the workspace with its own rule, times and missing fiel
 it('alert page shows the published totals and never invents a status', () => {
   const out = html(<Alerts route={route('alerts')} />);
   expect(out).toContain('290 of 522 stored alerts'); expect(out).toContain('<h2>290 alerts</h2>');
-  expect(out).toContain('— no value (269)'); expect(out).toContain('Open (21)');
+  expect(out).toContain('— no value (253)'); expect(out).toContain('Open (37)');
   expect(html(<Alerts route={route('alerts?endpoint=ENDPOINT-01')} />)).toContain('<h2>19 alerts</h2>');
   expect(html(<Alerts route={route(`alerts?alert=${data.alerts[0].id}`)} />)).toContain(`aria-label="Alert ${data.alerts[0].id}"`);
 });
@@ -122,6 +122,11 @@ it('contact links open safely in a new tab', () => {
   const links = [...html(<Contact />).matchAll(/<a [^>]*>/g)].map(([a]) => a);
   expect(links).toHaveLength(3);
   for (const [i, a] of links.entries()) { expect(a).toContain(`href="${CONTACT[i][1]}"`); expect(a).toContain('target="_blank"'); expect(a).toContain('rel="noopener noreferrer"'); }
+});
+
+it('links the source once, on the architecture tab, and not in the profile menu', () => {
+  expect(html(<Evidence route={route('evidence')} />).split(`href="${SOURCE}"`)).toHaveLength(2);
+  expect(html(<Contact />)).not.toContain(`href="${SOURCE}"`);
 });
 
 describe('brand mark', () => {

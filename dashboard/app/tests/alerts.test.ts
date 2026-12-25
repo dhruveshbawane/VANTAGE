@@ -18,7 +18,7 @@ describe('alert fields come only from the dataset', () => {
     }
   });
   it('knows a status only where a picture shows it', () => {
-    expect(countBy(rows, 'status')).toEqual({ known: [{ value: 'open', count: 21 }], absent: 269 });
+    expect(countBy(rows, 'status')).toEqual({ known: [{ value: 'open', count: 37 }], absent: 253 });
     const broken = structuredClone(data); broken.alerts.find((a) => !a.evidenceId)!.status = 'closed';
     expect(findProblems(broken).join()).toMatch(/status without a picture/);
   });

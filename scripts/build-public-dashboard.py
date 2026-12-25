@@ -233,8 +233,9 @@ def events_of(item, text):
         need(len(values) == len(columns), f"{item}: {len(values)} values for {len(columns)} columns")
         event = dict(zip(columns, values))
         day, clock = stamp.match(event.pop("@timestamp")).groups()
-        if "destination.port" in event:
-            event["destination.port"] = event["destination.port"].replace(",", "")
+        for port in ("source.port", "destination.port"):      # Kibana writes 8081 as 8,081
+            if port in event:
+                event[port] = event[port].replace(",", "")
         yield f"2026-12-{day}T{clock}Z", event
 
 def build():
@@ -293,7 +294,7 @@ def build():
             "result": result, "resultRun": next(r["id"] for r in runs if r["folder"] == run[1]) if run else None, "resultNote": re.sub(r"^Campaign:? ?", "", plain(evidence)),
             "storedEvents": stored["events"], "storedAlerts": stored["scheduled_alerts"], "tracedAlerts": traced, "checkedAlerts": checked, "attributionBasis": basis,
             "currentVersion": {"alerts": current["rules"][stem]["scheduled_alerts"], "traced": current["rules"][stem]["attributed_alerts"]} if core else None,
-            "testRan": short(name) in ran, "evidenceId": evidence_of[name]["id"] if name in evidence_of else None, "similarEvidence": register["similar"].get(name, "None").replace("None", "") or None,
+            "testRan": short(name) in ran, "evidenceId": evidence_of[name]["id"] if name in evidence_of else None, "similarEvidence": register["similar"].get(name),
             "open": dict(zip(("implemented", "live", "needed"), (t.format(sweep=sweep) for t in OPEN[name]))) if name in OPEN else None,
         })
     need(len(rules) == sum(len(list((ROOT / "rules" / g).glob("*.json"))) for g in GROUPS), "the matrix does not list every rule file")
@@ -318,7 +319,7 @@ def build():
 
     events, evidence = [], []
     for i in register["overview"]:
-        evidence.append({"id": i["id"], "kind": "overview", "title": i["name"], "captured": i["captured"], "images": [{"label": "Dashboard" if i["id"] != "EV-02" else "Rule list", **picture(i["picture"])}],
+        evidence.append({"id": i["id"], "kind": "overview", "title": i["name"], "captured": i["captured"], "images": [{"label": p["label"], **picture(p["file"])} for p in i.get("pictures") or [{"file": i["picture"], "label": {"EV-02": "Rule list", "EV-31": "Agent health"}.get(i["id"], "Dashboard")}]],
                          "text": plain(i["text"]), "limit": plain(i["limit"]), "validation": plain(i["validation"]), "ruleId": None, "runId": None, "scenario": None, "alertRef": None, "alertId": None})
     for i in register["detections"]:
         rule, base = by_name[i["rule"]], f"{i['id'].lower()}-{i['slug']}"
@@ -339,6 +340,12 @@ def build():
             rule = next(r for r in rules if r["id"] == a["ruleId"])
             events.append({"id": f"T-{a['id'][2:]}", "basis": "traced", "category": rule["category"], "timestamp": a["eventTime"], "endpointId": a["endpointId"], "count": a["sourceEvents"], "ruleId": a["ruleId"], "alertId": a["id"], "evidenceId": None,
                            "fields": {k: v for k, v in {"host.name": a["endpointId"], "source.ip": a["sourceIp"], "destination.ip": a["destinationIp"]}.items() if v}})
+    records = []
+    for r in load(DOCS / "alert-records.json"):      # checked against the reports by extract-alert-records.py --check
+        item = next(e for e in evidence if e["id"] == r["evidence"])
+        need((item["title"], item["alertRef"], item["runId"], item["scenario"]) == (r["rule"], r["alert"], r["run"], r["scenario"]), f"{r['id']}: does not match its evidence item")
+        records.append({"id": r["id"], "evidenceId": r["evidence"], "ruleId": item["ruleId"], "alertId": item["alertId"], "runId": r["run"], "scenario": r["scenario"], "severity": r["severity"], "timestamp": r["alert_time"], "eventTime": r["event_time"],
+                        "trigger": r["trigger"], "fields": {**r["fields"], **r["redacted"]}, "shown": len(r["fields"]), "original": r["original_fields"]})
     files = [i["file"] for e in evidence for i in e["images"]]
     need(sorted(files) == sorted(p.name for p in PICTURES.glob("*.png")), "the register and docs/screenshots do not list the same pictures")
 
@@ -394,10 +401,10 @@ def build():
     ]
     volume = [{"dataset": k, "category": CATEGORY[k], "events": v["events"], "p50": v["p50"], "p95": v["p95"], "late": v["over_60_seconds"]} for k, v in sorted(snapshot["arrival_delay_seconds_last_hour"].items(), key=lambda x: -x[1]["events"])]
     data = {
-        "meta": {"schemaVersion": 4, "classification": "evidence", "resultsDate": register["captured"], "contentHash": "",
+        "meta": {"schemaVersion": 4, "classification": "evidence", "resultsDate": register["results"], "contentHash": "",
                  "alertsSince": snapshot["since"], "alertsUntil": snapshot["measured"].replace("Z", ":00Z"), "coreTracedAt": every["generated"].replace("Z", ":00Z"), "coreCurrentSince": current["evidence_since"]},
         "runs": runs, "scenarios": scenarios, "endpoints": endpoints, "rules": rules, "alerts": alerts, "events": events, "volume": volume,
-        "attacks": attacks, "executions": executions, "simulationGaps": gaps, **read_story(runs, rules, executions, endpoints), "investigations": cases, "evidence": evidence, "withheld": [{"id": i["id"], "title": plain(i["name"]), "reason": plain(i["reason"])} for i in register["withheld"]],
+        "attacks": attacks, "executions": executions, "simulationGaps": gaps, **read_story(runs, rules, executions, endpoints), "investigations": cases, "evidence": evidence, "records": records,
         "detectionContent": content, "retired": [{"name": n, "file": f"rules/retired/{f}", "date": d, "reason": plain(w), "last": plain(l), "replacedBy": pathlib.Path(b).stem} for n, f, d, w, l, b in re.findall(r"^\| \[(.+?)\]\((.+?)\) \| (.+?) \| (.+?) \| (.+?) \| \[.+?\]\((.+?)\) \|$", read(ROOT / "rules/retired/README.md"), re.M)], "trust": table_of(architecture["Trust boundaries"]), "sources": table_of(architecture["Telemetry sources"]),
         "limitations": [{"title": t, "content": [b for b in c if not b.get("text", "").startswith("Details: ")]} for t, c in sections("limitations.md").items()],
     }

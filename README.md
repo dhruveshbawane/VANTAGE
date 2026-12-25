@@ -12,7 +12,7 @@
 
 | Start here | |
 |---|---|
-| [Project report (PDF)](VANTAGE-Project-Report.pdf) | The whole project in 17 pages |
+| [Project report (PDF)](VANTAGE-Project-Report.pdf) | Preliminary version 0.9, 17 pages. It is older than the [evidence register](docs/evidence-register.md), which has the current pictures and records |
 | [Dashboard](dashboard/) | Clone the repository and open `dashboard/index.html` in a browser. It is a static page and needs no server |
 | [Setup guide](docs/setup.md) | How the lab was built |
 | [All documents](docs/README.md) | Architecture, detections, evidence and operation |
@@ -107,7 +107,8 @@ A rule gets **PASS** only if its alert is traced to the event of the test. Tests
 | <img src="docs/screenshots/ev-18-web-server-shell-alert.png" alt="Kibana alert: web server process started a shell" width="330"> | ![Sysmon event: w3wp.exe started cmd.exe](docs/screenshots/ev-18-web-server-shell-event.png) |
 
 - [Rule validation matrix](docs/rule-validation-matrix.md): the result of every rule
-- [Evidence register](docs/evidence-register.md): pictures for 20 rules, and a list of the 16 rules without one
+- [Evidence register](docs/evidence-register.md): one real alert with its source events for each of the 36 rules
+- [Sanitised alert records](docs/alert-records.md): eight original alert documents without identifiers
 - Investigations: [failed logons](docs/investigation-example.md), [new administrator](docs/investigation-admin-account.md), [port scan](docs/investigation-network-scan.md), [Nessus scan](docs/investigation-vulnerability-scan.md), [new Linux service](docs/investigation-linux-service.md), [scan from an unregistered machine](docs/investigation-unregistered-scan.md)
 
 ## Known limitations

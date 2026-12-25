@@ -93,7 +93,7 @@ On 24 December 2026 the operator started one scan by hand, with safe checks and 
 | Observation | Value |
 |---|---|
 | Traffic seen by the sensor | 12:47 to 12:55 UTC, about 3,300 records, 95% of them to port 5985 |
-| Result in Nessus, read through its API | Completed, 12:47:07 to 12:55:32 UTC, 1 host, safe checks, no credentials. 32 findings, all of the level "Info" ([private report](evidence-register.md#withheld), EV-26) |
+| Result in Nessus, read through its API | Completed, 12:47:07 to 12:55:32 UTC, 1 host, safe checks, no credentials. 32 findings, all of the level "Info" ([pictures](evidence-register.md#ev-26), EV-26; the result files stay private) |
 | Scanner recognised by name | Signatures "ET SCAN Nessus User Agent" and a local one for names in web requests |
 | Alerts of IDS Vulnerability Scanner Identified | 4, all traced to the scan ([report](validation/runs/campaign-t20261224-130132-20261224T130207Z/summary.md)) |
 | Other alerts in the same minutes | 81: known attack signatures, web attack patterns and port scan, all caused by the scan's own test requests, and 2 for one refused logon on the domain controller, whose user name was a Nessus test text |
