@@ -12,7 +12,7 @@
 
 | Start here | |
 |---|---|
-| [Project report (PDF)](VANTAGE-Project-Report.pdf) | Preliminary version 0.9, 17 pages. It is older than the [evidence register](docs/evidence-register.md), which has the current pictures and records |
+| [Project report (PDF)](VANTAGE-Project-Report.pdf) | The full report, 38 pages: architecture, detection rules, test results, investigations and limitations. The [evidence register](docs/evidence-register.md) has the records behind it |
 | [Dashboard](dashboard/) | Clone the repository and open `dashboard/index.html` in a browser. It is a static page and needs no server |
 | [Setup guide](docs/setup.md) | How the lab was built |
 | [All documents](docs/README.md) | Architecture, detections, evidence and operation |

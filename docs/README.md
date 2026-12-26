@@ -2,7 +2,7 @@
 
 | If you want to know | Read |
 |---|---|
-| What was built, why, and what was learned | [Project report (PDF, preliminary version 0.9)](../VANTAGE-Project-Report.pdf), [short version](project-report.md) |
+| What was built, why, and what was learned | [Project report (PDF)](../VANTAGE-Project-Report.pdf), [short version](project-report.md) |
 | How it fits together | [Architecture](architecture.md) |
 | How detections are written and tested | [Detection engineering](detection-engineering.md) |
 | What does not work or was not tested | [Limitations](limitations.md) |
